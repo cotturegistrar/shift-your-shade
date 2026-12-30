@@ -69,12 +69,28 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 360px;
+      height: 380px;
       pointer-events: none;
       z-index: 0;
       background:
-        radial-gradient(ellipse 68% 58% at 92% 6%, rgba(125, 82, 165, 0.14) 0%, rgba(62, 118, 182, 0.09) 34%, rgba(226, 116, 55, 0.06) 62%, rgba(14, 14, 16, 0) 100%),
-        linear-gradient(180deg, rgba(126, 20, 34, 0.28) 0%, rgba(126, 20, 34, 0.10) 40%, rgba(14, 14, 16, 0) 100%);
+        radial-gradient(ellipse 68% 58% at 92% 6%, rgba(125, 82, 165, 0.16) 0%, rgba(62, 118, 182, 0.10) 34%, rgba(226, 116, 55, 0.06) 62%, rgba(14, 14, 16, 0) 100%),
+        linear-gradient(180deg, rgba(126, 20, 34, 0.30) 0%, rgba(126, 20, 34, 0.11) 42%, rgba(14, 14, 16, 0) 100%);
+    }
+
+    /* Subtle geometric refraction arcs behind hero */
+    .hero-rings {
+      position: fixed;
+      top: -90px;
+      right: -120px;
+      width: 340px;
+      height: 340px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.22;
+      background:
+        radial-gradient(circle, transparent 42%, rgba(245, 243, 239, 0.16) 42.6%, transparent 43.2%),
+        radial-gradient(circle, transparent 58%, rgba(245, 243, 239, 0.10) 58.6%, transparent 59.2%),
+        radial-gradient(circle, transparent 74%, rgba(126, 20, 34, 0.38) 74.6%, transparent 75.2%);
     }
 
     /* Subtle print/poster grain texture */
@@ -96,7 +112,7 @@
 
     .hidden { display: none !important; }
 
-    /* Topbar: Case of Thammasat logo + name only */
+    /* Topbar */
     .topbar {
       position: sticky;
       top: 0;
@@ -252,8 +268,8 @@
     /* Editorial Hero Header */
     .hero {
       position: relative;
-      padding-bottom: 16px;
-      margin-bottom: 16px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
     }
     .hero-top {
       display: flex;
@@ -275,6 +291,7 @@
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--text-soft);
+      white-space: nowrap;
     }
     .pill {
       display: inline-flex;
@@ -306,7 +323,6 @@
       border-color: rgba(56, 159, 114, 0.48);
       color: #a9e5cb;
     }
-    /* Both Shift Your Shade & Registration stand out prominently */
     .project-kicker {
       font-family: var(--font-en);
       font-size: 27px;
@@ -333,7 +349,7 @@
     }
     .reg-subhead {
       margin-top: 5px;
-      font-size: 14px;
+      font-size: 13.8px;
       font-weight: 500;
       color: var(--muted);
       letter-spacing: -0.005em;
@@ -343,8 +359,12 @@
       height: 62px;
       flex-shrink: 0;
       margin-top: 4px;
+      filter: drop-shadow(0 0 18px rgba(125, 82, 165, 0.18));
     }
+
+    /* Spectrum rule (with dynamic fill on registration flow) */
     .spectrum-rule {
+      position: relative;
       height: 2px;
       width: 100%;
       margin: 14px 0 10px;
@@ -352,11 +372,24 @@
       background: linear-gradient(90deg, var(--crimson) 0%, var(--orange) 20%, var(--yellow) 40%, var(--green) 60%, var(--blue) 80%, var(--purple) 100%);
       opacity: 0.85;
     }
+    .spectrum-rule.tracked {
+      background: rgba(245, 243, 239, 0.10);
+      opacity: 1;
+      overflow: hidden;
+    }
+    .spectrum-rule-fill {
+      height: 100%;
+      width: 25%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--crimson) 0%, var(--orange) 22%, var(--yellow) 44%, var(--green) 64%, var(--blue) 82%, var(--purple) 100%);
+      transition: width 0.5s var(--ease);
+    }
+
     .hero-tagline {
       margin: 0;
       font-family: var(--font-serif);
       font-style: italic;
-      font-size: 16px;
+      font-size: 16.5px;
       line-height: 1.3;
       color: var(--text-soft);
       letter-spacing: 0.01em;
@@ -368,64 +401,99 @@
       line-height: 1.5;
     }
 
-    /* Project Intro Box on Entry (Step 1) */
-    .intro-card {
-      position: relative;
-      background: linear-gradient(155deg, rgba(28, 28, 35, 0.94) 0%, rgba(17, 17, 21, 0.96) 100%);
-      border: 1px solid var(--line);
-      border-left: 3px solid var(--cot-crimson);
-      border-radius: var(--radius-lg);
-      padding: 15px 16px;
-      margin-bottom: 14px;
+    /* Integrated Opening Intro (Always Visible on Step 1 — No Floating Box) */
+    .intro-open {
+      margin: 0 0 20px;
     }
-    .intro-title {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--text);
-      margin: 0 0 6px;
+    .intro-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px 14px;
+      align-items: center;
+      padding: 9px 12px;
+      border-radius: 11px;
+      background: rgba(245, 243, 239, 0.04);
+      border: 1px solid rgba(245, 243, 239, 0.10);
+      margin-bottom: 12px;
     }
-    .intro-desc {
-      margin: 0;
+    .intro-strip-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-soft);
+      line-height: 1.35;
+    }
+    .intro-strip-item svg {
+      width: 14px;
+      height: 14px;
+      color: #df8291;
+      flex-shrink: 0;
+    }
+    .intro-copy {
+      margin: 0 0 12px;
       font-size: 12.8px;
       line-height: 1.58;
       color: var(--text-soft);
     }
-    .intro-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px 12px;
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid rgba(245, 243, 239, 0.08);
-      font-size: 12px;
-      color: var(--muted);
-    }
-    .intro-meta strong {
-      color: var(--text-soft);
-      font-weight: 600;
-    }
     .intro-zones {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      margin-top: 10px;
+      gap: 8px;
     }
-    .zone-chip {
-      padding: 7px 9px;
-      border-radius: 10px;
-      background: var(--field-bg);
+    .zone-tile {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 10px 10px 10px 10px;
+      border-radius: 12px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.035) 0%, rgba(16, 16, 20, 0.72) 100%);
       border: 1px solid rgba(245, 243, 239, 0.09);
-      font-size: 11.4px;
-      line-height: 1.38;
-      color: var(--text-soft);
+      overflow: hidden;
     }
-    .zone-chip strong {
+    .zone-tile::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--z-color, var(--line-strong));
+      opacity: 0.78;
+    }
+    .zone-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--z-bg, rgba(245, 243, 239, 0.06));
+      color: var(--z-color, var(--text));
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .zone-icon svg {
+      width: 14px;
+      height: 14px;
+      display: block;
+    }
+    .zone-body { min-width: 0; }
+    .zone-body strong {
       display: block;
       font-family: var(--font-en);
       font-size: 11px;
       font-weight: 700;
       color: var(--text);
-      margin-bottom: 1px;
+      line-height: 1.25;
+      margin-bottom: 2px;
+    }
+    .zone-body span {
+      display: block;
+      font-size: 10.6px;
+      line-height: 1.36;
+      color: var(--muted);
     }
 
     /* 4-Step Stepper */
@@ -514,35 +582,31 @@
       background: linear-gradient(180deg, rgba(16, 16, 20, 0.96), rgba(13, 13, 17, 0.96));
       border: 1px solid var(--line);
       border-radius: var(--radius-lg);
-      padding: 13px 14px;
+      padding: 14px 15px;
       margin-bottom: 16px;
     }
-    .consent-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding-bottom: 8px;
-      margin-bottom: 5px;
-      border-bottom: 1px solid var(--line);
-    }
-    .consent-head strong {
+    .consent-prose {
+      margin: 0;
       font-size: 12.8px;
-      font-weight: 600;
-      color: var(--text);
-    }
-    .check-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 11px;
-      padding: 10px 0;
-      cursor: pointer;
-      font-size: 13px;
-      line-height: 1.54;
+      line-height: 1.66;
       color: var(--text-soft);
     }
-    .check-row + .check-row {
-      border-top: 1px solid rgba(245, 243, 239, 0.06);
+    .consent-link-row {
+      margin: 10px 0 0;
+      font-size: 12.4px;
+      color: var(--muted);
+    }
+    .consent-agree-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-top: 14px;
+      padding-top: 13px;
+      border-top: 1px solid rgba(245, 243, 239, 0.09);
+      cursor: pointer;
+      font-size: 13.8px;
+      font-weight: 600;
+      color: var(--text);
     }
     .check-box-standalone {
       display: flex;
@@ -563,7 +627,7 @@
       -webkit-appearance: none;
       width: 18px;
       height: 18px;
-      margin: 2px 0 0;
+      margin: 0;
       border-radius: 5px;
       border: 1.5px solid var(--line-strong);
       background: var(--surface);
@@ -571,6 +635,9 @@
       position: relative;
       cursor: pointer;
       transition: background 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+    .check-box-standalone input[type="checkbox"] {
+      margin-top: 2px;
     }
     input[type="checkbox"]:checked {
       background: var(--text);
@@ -746,7 +813,7 @@
     .summary-row .k { color: var(--muted); flex-shrink: 0; }
     .summary-row .v { color: var(--text); font-weight: 500; text-align: right; word-break: break-word; }
 
-    /* Buttons: high-contrast editorial matte off-white primary */
+    /* Buttons */
     .btn {
       width: 100%;
       padding: 13.5px 16px;
@@ -790,7 +857,7 @@
       text-decoration: underline;
       text-underline-offset: 3px;
       font-family: inherit;
-      font-size: 11.8px;
+      font-size: inherit;
       font-weight: 500;
       cursor: pointer;
     }
@@ -877,33 +944,77 @@
       transition: background 0.5s var(--ease);
     }
     .badge-head {
-      padding: 18px 20px 16px;
+      position: relative;
+      overflow: hidden;
+      padding: 15px 18px 15px;
+      background: linear-gradient(148deg, rgba(126, 20, 34, 0.24) 0%, rgba(23, 23, 27, 0) 64%);
+      transition: background 0.55s var(--ease);
+    }
+    /* Subtle foil sweep strictly inside badge header (QR stays pure crisp) */
+    .badge-head::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -80%;
+      width: 52%;
+      height: 200%;
+      background: linear-gradient(105deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.065) 50%, rgba(255,255,255,0) 100%);
+      transform: rotate(12deg);
+      pointer-events: none;
+      animation: foilSweep 6.5s var(--ease) infinite;
+    }
+    @keyframes foilSweep {
+      0%, 18% { left: -80%; }
+      48%, 100% { left: 145%; }
+    }
+    .badge-top-row {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(245, 243, 239, 0.08);
+    }
+    .badge-eyebrow {
+      font-family: var(--font-en);
+      font-size: 10.2px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .badge-date {
+      font-family: var(--font-en);
+      font-size: 10.2px;
+      font-weight: 600;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .badge-main-row {
+      position: relative;
+      z-index: 1;
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 12px;
-      background: linear-gradient(148deg, rgba(126, 20, 34, 0.24) 0%, rgba(23, 23, 27, 0) 64%);
-      transition: background 0.55s var(--ease);
-    }
-    .badge-eyebrow {
-      font-family: var(--font-en);
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 6px;
     }
     .badge-name {
-      font-size: 25px;
+      font-size: 24px;
       font-weight: 700;
       margin: 0;
-      line-height: 1.15;
+      line-height: 1.16;
       letter-spacing: -0.02em;
       color: var(--text);
     }
     .badge-sub {
-      font-size: 12.4px;
+      font-size: 12.2px;
       color: var(--muted);
       margin-top: 4px;
       line-height: 1.4;
@@ -911,7 +1022,7 @@
     .badge-right { text-align: right; flex-shrink: 0; }
     .badge-code {
       font-family: var(--font-en);
-      font-size: 17.5px;
+      font-size: 16.5px;
       font-weight: 800;
       letter-spacing: 0.04em;
       color: var(--text);
@@ -924,7 +1035,7 @@
       justify-content: flex-end;
       gap: 5px;
       margin-top: 6px;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
     }
     .copy-code-btn {
       padding: 2px 8.5px;
@@ -996,6 +1107,8 @@
       text-align: center;
     }
     .qr-frame {
+      position: relative;
+      z-index: 2;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -1108,6 +1221,77 @@
     }
     .spec-pill.lit { color: var(--text); font-weight: 600; }
 
+    /* Expert Guide & Status */
+    .exp-status-box {
+      padding: 13px 14px;
+      border-radius: var(--radius-md);
+      background: var(--field-bg);
+      border: 1px solid var(--line);
+      margin-bottom: 14px;
+    }
+    .exp-status-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .exp-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .exp-metrics.single { grid-template-columns: 1fr; }
+    .exp-metric {
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .exp-metric.done {
+      border-color: rgba(56, 159, 114, 0.45);
+      background: rgba(56, 159, 114, 0.10);
+    }
+    .exp-m-lbl { font-size: 11.4px; color: var(--muted); }
+    .exp-m-val { font-size: 13px; font-weight: 700; color: var(--text); }
+    .exp-metric.done .exp-m-val { color: #a9e5cb; }
+    .exp-steps {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .exp-step-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 12.6px;
+      line-height: 1.48;
+      color: var(--text-soft);
+    }
+    .exp-step-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(245, 243, 239, 0.08);
+      border: 1px solid var(--line-strong);
+      color: var(--text);
+      font-family: var(--font-en);
+      font-size: 10.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
     /* Lists */
     .list-item {
       padding: 13px 0;
@@ -1165,17 +1349,11 @@
       font-weight: 600;
       color: var(--text);
     }
-    .pdpa-sec p, .pdpa-sec li {
+    .pdpa-sec p {
       margin: 0;
       font-size: 12.6px;
       color: var(--text-soft);
-      line-height: 1.58;
-    }
-    .pdpa-sec ul {
-      margin: 4px 0 0;
-      padding-left: 18px;
-      display: grid;
-      gap: 3px;
+      line-height: 1.62;
     }
 
     /* Quiet Org Footer with Official Social Links */
@@ -1229,13 +1407,6 @@
       width: 16px;
       height: 16px;
       display: block;
-    }
-    .social-handle {
-      margin-top: 9px;
-      font-family: var(--font-en);
-      font-size: 10.5px;
-      letter-spacing: 0.04em;
-      color: var(--muted-dim);
     }
 
     /* Bottom Navigation */
@@ -1344,21 +1515,23 @@
       inset: 0;
       z-index: 40;
       background: rgba(0, 0, 0, 0.74);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
       display: flex;
-      align-items: flex-end;
+      align-items: center;
       justify-content: center;
-      padding: 10px;
+      padding: 18px;
     }
-    .modal-bg.center { align-items: center; padding: 18px; }
     .modal-box {
       width: 100%;
-      max-width: 460px;
-      max-height: 84vh;
+      max-width: 440px;
+      max-height: 82vh;
       overflow-y: auto;
       background: var(--surface);
       border: 1px solid var(--line-strong);
       border-radius: 20px;
       padding: 20px 18px;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.5);
     }
     .modal-head {
       display: flex;
@@ -1389,10 +1562,15 @@
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
+    @media (prefers-reduced-motion: reduce) {
+      .badge-head::after { animation: none; }
+      .fade-in { animation: none; }
+    }
   </style>
 </head>
 <body>
   <div class="hero-wash" aria-hidden="true"></div>
+  <div class="hero-rings" aria-hidden="true"></div>
   <div class="grain-layer" aria-hidden="true"></div>
   <div id="toast" class="toast hidden"></div>
   <div id="busy" class="busy-overlay hidden">
@@ -1426,6 +1604,7 @@
         <button type="button" class="pv-chip" data-pv="reg" onclick="openPreviewReg('PRE')">Pre-register</button>
         <button type="button" class="pv-chip" data-pv="walkin" onclick="openPreviewReg('WALK_IN')">Walk-in</button>
         <button type="button" class="pv-chip" data-pv="white" onclick="applyPreviewPreset('white')">ยังไม่เช็กอิน</button>
+        <button type="button" class="pv-chip" data-pv="skip" onclick="applyPreviewPreset('skip')">ข้ามลำดับ</button>
         <button type="button" class="pv-chip" data-pv="mid" onclick="applyPreviewPreset('mid')">3/7 กำลังสำรวจ</button>
         <button type="button" class="pv-chip" data-pv="vivid" onclick="applyPreviewPreset('vivid')">5/7 จองได้</button>
         <button type="button" class="pv-chip" data-pv="full" onclick="applyPreviewPreset('full')">7/7 ครบแล้ว</button>
@@ -1434,51 +1613,35 @@
     </div>
   </div>
 
-  <!-- PDPA Privacy Notice Modal -->
+  <!-- PDPA Information Modal -->
   <div id="pdpaModal" class="modal-bg hidden" onclick="if(event.target===this)togglePdpa(false)">
     <div class="modal-box">
       <div class="modal-head">
-        <h3>ประกาศความเป็นส่วนตัว (Privacy Notice)</h3>
+        <h3>รายละเอียดการคุ้มครองข้อมูลส่วนบุคคล (PDPA)</h3>
         <button type="button" class="modal-close" onclick="togglePdpa(false)" aria-label="ปิด">×</button>
       </div>
 
       <div class="pdpa-sec">
-        <h4>1. ผู้ควบคุมข้อมูลส่วนบุคคล</h4>
+        <h4>ผู้จัดเก็บข้อมูล</h4>
         <p>ชุมนุม <strong>Case of Thammasat (COT)</strong> มหาวิทยาลัยธรรมศาสตร์ ผู้จัดโครงการ <strong>Shift Your Shade</strong></p>
       </div>
 
       <div class="pdpa-sec">
-        <h4>2. ข้อมูลส่วนบุคคลที่จัดเก็บ</h4>
-        <p>ชื่อ-นามสกุล ชื่อเล่น ข้อมูลการศึกษาหรือสังกัด อีเมล เบอร์โทรศัพท์ ช่องทางโซเชียล (กรณีกรอก) LINE User ID ประวัติการเข้าร่วมกิจกรรมและแต้มสะสม คำตอบแบบสอบถาม รวมถึงภาพถ่ายและวิดีโอบรรยากาศภายในงาน</p>
+        <h4>ขอบเขตและวัตถุประสงค์</h4>
+        <p>ข้อมูลส่วนบุคคลของท่านจะถูกนำไปใช้ในกระบวนการขึ้นทะเบียนผู้เข้าร่วม บันทึกลงฐานข้อมูลกิจกรรม ยืนยันตัวตน ดำเนินกิจกรรมภายในงาน ติดต่อประสานงาน รวมถึงการบันทึกภาพถ่ายและวิดีโอบรรยากาศภายในงานสำหรับการประชาสัมพันธ์และสรุปผลโครงการ Shift Your Shade เท่านั้น และจะไม่ถูกนำไปใช้ในจุดประสงค์อื่นโดยไม่ได้รับความยินยอม</p>
       </div>
 
       <div class="pdpa-sec">
-        <h4>3. วัตถุประสงค์การประมวลผลข้อมูล</h4>
-        <ul>
-          <li><strong>การลงทะเบียนและดำเนินกิจกรรม:</strong> ยืนยันสิทธิ์ ออก QR Code เช็กอิน บันทึกแต้มสะสม จองรอบพูดคุยกับผู้เชี่ยวชาญ และแจ้งข้อมูลสำคัญของงาน</li>
-          <li><strong>การบันทึกภาพและวิดีโอบรรยากาศงาน:</strong> ใช้เพื่อประชาสัมพันธ์และสรุปผลโครงการ หากไม่ประสงค์ให้เผยแพร่ภาพเจาะจง สามารถแจ้งทีมงานประจำจุดลงทะเบียนหรือทักแชตได้</li>
-          <li><strong>การแลกเปลี่ยนข้อมูลเมื่อ Connect (สมัครใจ):</strong> แสดงชื่อเล่น คณะ และช่องทางติดต่อ (IG / LINE ID) เฉพาะผู้ที่สแกน Connect กัน และเฉพาะผู้ที่กดยินยอมเท่านั้น</li>
-          <li><strong>การวิเคราะห์และสรุปผลโครงการ:</strong> นำคำตอบแบบสอบถามไปประมวลผลเป็นข้อมูลเชิงสถิติภาพรวมโดยไม่ระบุตัวตน</li>
-        </ul>
+        <h4>สิทธิของเจ้าของข้อมูลส่วนบุคคล</h4>
+        <p>ตามพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 ท่านมีสิทธิขอเข้าถึง ขอรับสำเนา ขอแก้ไข ขอให้ลบ ขอระงับการใช้ คัดค้าน หรือถอนความยินยอมได้ทุกเมื่อ โดยไม่กระทบต่อการดำเนินการที่ได้ทำไปก่อนการถอนความยินยอม รวมถึงสิทธิร้องเรียนต่อสำนักงานคณะกรรมการคุ้มครองข้อมูลส่วนบุคคล (สคส.)</p>
       </div>
 
       <div class="pdpa-sec">
-        <h4>4. การเปิดเผยข้อมูลส่วนบุคคล</h4>
-        <p>จัดเก็บและประมวลผลผ่านระบบที่จำเป็นต่อการจัดงาน ได้แก่ <strong>LINE</strong> และ <strong>Google Workspace</strong> ไม่มีการจำหน่ายข้อมูลส่วนบุคคลเพื่อการตลาด</p>
+        <h4>ช่องทางติดต่อ</h4>
+        <p>ทีมงานผู้จัดโครงการ Shift Your Shade (<strong>@152rmnfm</strong>)</p>
       </div>
 
-      <div class="pdpa-sec">
-        <h4>5. สิทธิของเจ้าของข้อมูลส่วนบุคคล</h4>
-        <p>ตาม พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 ท่านมีสิทธิขอเข้าถึง ขอรับสำเนา ขอแก้ไข ขอให้ลบหรือทำลาย ขอระงับการใช้ คัดค้าน ถอนความยินยอมได้ทุกเมื่อ (ไม่กระทบต่อการประมวลผลที่ได้ดำเนินการไปก่อนถอนความยินยอม) รวมถึงสิทธิร้องเรียนต่อสำนักงานคณะกรรมการคุ้มครองข้อมูลส่วนบุคคล (สคส.)</p>
-      </div>
-
-      <div class="pdpa-sec">
-        <h4>6. ช่องทางติดต่อ</h4>
-        <p>ติดต่อทีมงานผู้ควบคุมข้อมูลได้ที่แชต LINE OA <strong>@152rmnfm</strong></p>
-      </div>
-
-      <p class="caption" style="margin:10px 0 14px;">ดำเนินการตามหลักการของพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA)</p>
-      <button type="button" class="btn btn-primary" onclick="togglePdpa(false)">รับทราบ</button>
+      <button type="button" class="btn btn-primary" style="margin-top:14px;" onclick="togglePdpa(false)">รับทราบ</button>
     </div>
   </div>
 
@@ -1495,7 +1658,7 @@
   </div>
 
   <!-- Custom Confirm Modal -->
-  <div id="confirmModal" class="modal-bg center hidden" onclick="if(event.target===this)closeConfirm(false)">
+  <div id="confirmModal" class="modal-bg hidden" onclick="if(event.target===this)closeConfirm(false)">
     <div class="modal-box" style="max-width:360px;">
       <div class="modal-head" style="margin-bottom:10px;padding-bottom:10px;">
         <h3 id="confirmTitle">ยืนยันการทำรายการ</h3>
@@ -1602,26 +1765,68 @@
             <circle cx="46" cy="34" r="3.4" fill="#f5f3ef" fill-opacity="0.32"/>
           </svg>
         </div>
-        <div class="spectrum-rule"></div>
+        <div class="spectrum-rule tracked"><div class="spectrum-rule-fill" id="regSpectrumFill" style="width:25%;"></div></div>
         <p class="hero-tagline">Your potential is worth the wait</p>
         <p class="hero-lead">ช้าลงอีกนิด เปิดมุมมองใหม่ และค่อย ๆ ค้นหาศักยภาพในแบบของคุณไปด้วยกัน</p>
       </div>
 
-      <!-- Project Intro (shown on Step 1 entry) -->
-      <section id="projectIntro" class="intro-card">
-        <p class="intro-title">เกี่ยวกับโครงการ Shift Your Shade</p>
-        <p class="intro-desc">
-          กิจกรรมโดย <strong>Case of Thammasat (COT)</strong> ที่ชวนทุกคนมาค้นหาตัวตน เปิดมุมมองด้านศักยภาพและเส้นทางอนาคต ผ่านการลงมือเล่นกิจกรรมจริง แลกเปลี่ยนกับเพื่อนใหม่ และพูดคุยใกล้ชิดกับผู้เชี่ยวชาญจากหลากหลายวงการ
-        </p>
-        <div class="intro-zones">
-          <div class="zone-chip"><strong>Identity Test</strong>สำรวจตัวตนและมุมมองของตัวเอง</div>
-          <div class="zone-chip"><strong>Interactive Zones</strong>Last-Minute Pitch · Wild Persona · Fail &amp; Fix</div>
-          <div class="zone-chip"><strong>Connect with Yourself</strong>นิทรรศการและกล่อง Mailbox สะท้อนตัวเอง</div>
-          <div class="zone-chip"><strong>People &amp; Experts</strong>สะสมแต้มแลกรอบพูดคุยกับผู้เชี่ยวชาญ</div>
+      <!-- Integrated Opening Overview (always visible on Step 1) -->
+      <section id="projectIntro" class="intro-open">
+        <div class="intro-strip">
+          <span class="intro-strip-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            เสาร์ที่ 30 ม.ค. 2570
+          </span>
+          <span class="intro-strip-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            อาคารเรียนรวมสังคมศาสตร์ 3 (SC3) มธ. ศูนย์รังสิต
+          </span>
         </div>
-        <div class="intro-meta">
-          <span><strong>วันงาน:</strong> เสาร์ที่ 30 ม.ค. 2570</span>
-          <span><strong>สถานที่:</strong> อาคารเรียนรวมสังคมศาสตร์ 3 (SC3) มธ. ศูนย์รังสิต</span>
+
+        <p class="intro-copy">
+          งานโดย <strong>Case of Thammasat (COT)</strong> ชวนมาสำรวจตัวตน เปิดมุมมองด้านศักยภาพและเส้นทางอนาคต ผ่านกิจกรรมลงมือทำจริง แลกเปลี่ยนกับเพื่อนใหม่ และพูดคุยกับผู้เชี่ยวชาญจากหลากหลายวงการ
+        </p>
+
+        <div class="intro-zones">
+          <div class="zone-tile" style="--z-color:#7d52a5;--z-bg:rgba(125,82,165,0.16);">
+            <span class="zone-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 19 21 12 17 5 21 12 2"/></svg>
+            </span>
+            <div class="zone-body">
+              <strong>Identity Test</strong>
+              <span>ค้นพบเฉดสีและตัวตน</span>
+            </div>
+          </div>
+
+          <div class="zone-tile" style="--z-color:#e27437;--z-bg:rgba(226,116,55,0.16);">
+            <span class="zone-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </span>
+            <div class="zone-body">
+              <strong>Interactive Zones</strong>
+              <span>Pitch · Persona · Fail &amp; Fix</span>
+            </div>
+          </div>
+
+          <div class="zone-tile" style="--z-color:#389f72;--z-bg:rgba(56,159,114,0.16);">
+            <span class="zone-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            </span>
+            <div class="zone-body">
+              <strong>Connect Yourself</strong>
+              <span>นิทรรศการ &amp; กล่อง Mailbox</span>
+            </div>
+          </div>
+
+          <div class="zone-tile" style="--z-color:#3e76b6;--z-bg:rgba(62,118,182,0.16);">
+            <span class="zone-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </span>
+            <div class="zone-body">
+              <strong>People &amp; Experts</strong>
+              <span>สะสมแต้มแลกรอบพูดคุย</span>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -1634,28 +1839,23 @@
 
       <div id="regErr" class="inline-err hidden"></div>
 
-      <!-- Step 1: PDPA & Consent Only -->
+      <!-- Step 1: PDPA Consent Only -->
       <div id="regStep1" class="card">
         <div class="card-head">
-          <h2 class="card-title">ความยินยอมก่อนลงทะเบียน</h2>
+          <h2 class="card-title">แบบยินยอมการใช้ข้อมูลส่วนบุคคล</h2>
           <span class="step-counter">01 / 04</span>
         </div>
-        <p class="muted" style="margin:0 0 14px;">
-          กรุณาอ่านและกดยินยอมข้อตกลงด้านล่างก่อนเข้าสู่หน้ากรอกข้อมูลผู้เข้าร่วม
-        </p>
 
         <div class="consent-panel">
-          <div class="consent-head">
-            <strong>หนังสือความยินยอม (PDPA)</strong>
-            <button type="button" class="link-btn" onclick="togglePdpa(true)">อ่านประกาศฯ เต็ม</button>
-          </div>
-          <label class="check-row">
+          <p class="consent-prose">
+            แบบยินยอมการใช้ข้อมูลส่วนบุคคลตามพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 หรือ Personal Data Protection Act B.E. 2019 (PDPA) ที่มีผลบังคับใช้เมื่อวันที่ 1 มิถุนายน 2565 ที่ว่าด้วยการให้สิทธิกับเจ้าของข้อมูลส่วนบุคคล สร้างมาตรฐานการรักษาข้อมูลส่วนบุคคลให้ปลอดภัย และนำไปใช้ให้ถูกวัตถุประสงค์ตามคำยินยอมที่เจ้าของข้อมูลส่วนบุคคลอนุญาต ทางคณะผู้จัดมีความจำเป็นต้องใช้ข้อมูลส่วนบุคคลของท่านในกระบวนการขึ้นทะเบียนผู้เข้าร่วม บันทึกลงฐานข้อมูลกิจกรรม ยืนยันตัวตน ดำเนินกิจกรรมภายในงาน ติดต่อประสานงาน รวมถึงการบันทึกภาพถ่ายและวิดีโอบรรยากาศภายในงานสำหรับการประชาสัมพันธ์และสรุปผลโครงการ <strong>Shift Your Shade</strong> โดยข้อมูลส่วนบุคคลของท่านจะถูกใช้ตามวัตถุประสงค์ที่ระบุข้างต้นเท่านั้น ผู้จัดเก็บข้อมูลไม่มีสิทธิและจะไม่นำไปใช้ในจุดประสงค์อื่นโดยไม่ได้รับความยินยอม
+          </p>
+          <p class="consent-link-row">
+            ท่านสามารถศึกษา <button type="button" class="link-btn" onclick="togglePdpa(true)">พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562</button> ได้โดยคลิกที่นี่
+          </p>
+          <label class="consent-agree-row">
             <input id="cPdpa" type="checkbox" />
-            <span><span class="req">*</span> ยินยอมให้ชุมนุม Case of Thammasat จัดเก็บและใช้ข้อมูลส่วนบุคคลเพื่อการลงทะเบียน เข้าร่วมกิจกรรม และสรุปผลโครงการในภาพรวมแบบไม่ระบุตัวตน</span>
-          </label>
-          <label class="check-row">
-            <input id="cPhoto" type="checkbox" />
-            <span><span class="req">*</span> ยินยอมให้บันทึกภาพและวิดีโอบรรยากาศภายในงานเพื่อประชาสัมพันธ์และสรุปโครงการ (แจ้งทีมงานได้หากไม่ประสงค์ให้เผยแพร่ภาพเจาะจง)</span>
+            <span>ยินยอม</span>
           </label>
         </div>
 
@@ -1690,7 +1890,7 @@
             </select>
           </div>
           <div class="field">
-            <label for="fFullName">ชื่อ-นามสกุล<span class="req">*</span></label>
+            <label for="fFullName">ชื่อ - สกุล<span class="req">*</span></label>
             <input id="fFullName" type="text" placeholder="ไม่ต้องใส่คำนำหน้า" />
           </div>
         </div>
@@ -1848,16 +2048,21 @@
           <div class="badge-slot-wrap"><div class="badge-slot"></div></div>
           <div class="badge-accent" id="ticketAccentLine"></div>
           <div class="badge-head" id="ticketHead">
-            <div style="min-width:0;">
-              <div class="badge-eyebrow">Shift Your Shade · 30 Jan 2027</div>
-              <p class="badge-name" id="pNickname">-</p>
-              <div class="badge-sub" id="pFaculty">-</div>
+            <div class="badge-top-row">
+              <span class="badge-eyebrow">Shift Your Shade</span>
+              <span class="badge-date">30 Jan 2027</span>
             </div>
-            <div class="badge-right">
-              <div class="badge-code" id="pCode">SYS-----</div>
-              <div class="badge-right-actions">
-                <div id="pCheckinBadge"></div>
-                <button type="button" class="copy-code-btn" id="btnCopyCode" onclick="copyParticipantCode()">คัดลอก</button>
+            <div class="badge-main-row">
+              <div style="min-width:0;">
+                <p class="badge-name" id="pNickname">-</p>
+                <div class="badge-sub" id="pFaculty">-</div>
+              </div>
+              <div class="badge-right">
+                <div class="badge-code" id="pCode">SYS-----</div>
+                <div class="badge-right-actions">
+                  <div id="pCheckinBadge"></div>
+                  <button type="button" class="copy-code-btn" id="btnCopyCode" onclick="copyParticipantCode()">คัดลอก</button>
+                </div>
               </div>
             </div>
           </div>
@@ -1962,7 +2167,28 @@
           <div class="hero-meta"><span class="meta-date">Blend Your Shade</span></div>
           <h1 style="font-size:26px;">Connect with Experts</h1>
           <div class="spectrum-rule" style="margin:10px 0 8px;"></div>
-          <p class="hero-lead">ใช้แต้มสะสมแลกรอบพูดคุยแลกเปลี่ยนมุมมองแบบใกล้ชิด</p>
+          <p class="hero-lead">พื้นที่พูดคุยแลกเปลี่ยนมุมมองแบบใกล้ชิดกับผู้เชี่ยวชาญและรุ่นพี่จากหลากหลายสายอาชีพ</p>
+        </div>
+
+        <div class="card">
+          <div class="card-head" style="margin-bottom:12px;padding-bottom:10px;">
+            <h2 class="card-title" style="font-size:15.5px;">วิธีใช้สิทธิ์เข้าคุยกับผู้เชี่ยวชาญ</h2>
+          </div>
+          <div id="expertStatusBox" class="exp-status-box"></div>
+          <div class="exp-steps">
+            <div class="exp-step-row">
+              <span class="exp-step-num">1</span>
+              <span>ร่วมกิจกรรมในงานและสแกน Connect เพื่อนให้ครบเงื่อนไขด้านบน</span>
+            </div>
+            <div class="exp-step-row">
+              <span class="exp-step-num">2</span>
+              <span>เลือกรอบพูดคุยที่ยังว่างด้านล่าง แล้วกด <strong>"จองรอบนี้"</strong> เพื่อใช้แต้มแลกสิทธิ์</span>
+            </div>
+            <div class="exp-step-row">
+              <span class="exp-step-num">3</span>
+              <span>นำรหัสสิทธิ์ในหัวข้อ <strong>"รอบที่คุณจองไว้"</strong> ไปแสดงให้ทีมงานหน้าห้องก่อนเริ่มรอบ</span>
+            </div>
+          </div>
         </div>
 
         <div class="card">
@@ -1974,8 +2200,8 @@
 
         <div class="card">
           <div class="card-head" style="margin-bottom:10px;padding-bottom:10px;">
-            <h2 class="card-title" style="font-size:15.5px;">รอบที่เปิดให้จอง</h2>
-            <button type="button" class="link-btn" onclick="loadSlots()">อัปเดต</button>
+            <h2 class="card-title" style="font-size:15.5px;">รอบพูดคุยกับผู้เชี่ยวชาญที่เปิดให้จอง</h2>
+            <button type="button" class="link-btn" style="font-size:11.8px;" onclick="loadSlots()">อัปเดต</button>
           </div>
           <p class="muted" style="margin:0 0 12px;" id="expertRuleText">ใช้ 60 แต้ม เพื่อแลกรอบพูดคุย</p>
           <div id="slotsList"><div class="muted">กำลังโหลดรอบว่าง...</div></div>
@@ -2100,8 +2326,7 @@
         SOCIAL_LINKS.map(s =>
           `<a class="social-link" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(s.name)}" title="${esc(s.name)}" onclick="return openExternal(this.href, event)">${s.svg}</a>`
         ).join('') +
-        '</div>' +
-        '<div class="social-handle">@caseofthammasat</div>';
+        '</div>';
       document.querySelectorAll('[data-social-footer]').forEach(el => { el.innerHTML = html; });
     }
 
@@ -2276,10 +2501,12 @@
 
     function renderFaqContent() {
       const cfg = state.config || {};
+      const minConn = Number(cfg.expertMinConnect || 0);
+      const minConnText = minConn > 0 ? ` และ Connect กับเพื่อนอย่างน้อย ${minConn} คน` : '';
       const items = [
         ['ลงทะเบียนเสร็จแล้วต้องทำอย่างไรต่อ?', 'กลับมาเปิดดูบัตรและ QR Code ได้ตลอดผ่านเมนูในแชต LINE OA @152rmnfm และนำมาให้ทีมงานสแกนเช็กอินในวันงาน'],
         ['สะสมแต้มในงานได้จากไหนบ้าง?', `ร่วมกิจกรรมตามจุดต่าง ๆ ในงาน และสแกน QR Connect กับเพื่อน (+${cfg.connectPoints || 10} แต้มทั้งสองฝ่าย ถ้าเฉดสีต่างกันรับเพิ่ม +${cfg.diffShadeBonus || 5} แต้ม สูงสุด ${cfg.connectPaidCap || 10} คนแรก)`],
-        ['ต้องมีกี่แต้มถึงจะจองคุยกับ Expert ได้?', `ใช้ ${cfg.expertCost || 60} แต้ม และ Connect กับเพื่อนอย่างน้อย ${cfg.expertMinConnect || 0} คน`],
+        ['ต้องมีกี่แต้มถึงจะจองคุยกับ Expert ได้?', `ใช้ ${cfg.expertCost || 60} แต้ม${minConnText}`],
         ['ติดปัญหาการใช้งานติดต่อใคร?', 'ทักแชต LINE OA @152rmnfm หรือสอบถามทีมงานประจำจุดลงทะเบียนหน้างานได้เลย']
       ];
       $('faqBody').innerHTML = items.map(([q, a]) => `<div class="faq-item"><p class="faq-q">${esc(q)}</p><p class="faq-a">${esc(a)}</p></div>`).join('');
@@ -2349,6 +2576,7 @@
       }];
       const presets = {
         white: { checkedIn: false, currentRays: 10, totalEarned: 10, identityShade: '', connectCount: 0, litActs: {}, friends: [], redemptions: [] },
+        skip:  { checkedIn: false, currentRays: 40, totalEarned: 40, identityShade: state.previewShade, connectCount: 1, litActs: { GAME_PITCH: true, GAME_FAILFIX: true, SPONSOR_1: true }, friends: sampleFriends, redemptions: [] },
         mid:   { checkedIn: true, currentRays: 40, totalEarned: 40, identityShade: state.previewShade, connectCount: 2, litActs: { CHECKIN: true, IDENTITY: true, GAME_PITCH: true }, friends: sampleFriends, redemptions: [] },
         vivid: { checkedIn: true, currentRays: 70, totalEarned: 70, identityShade: state.previewShade, connectCount: 3, litActs: { CHECKIN: true, IDENTITY: true, GAME_PITCH: true, GAME_PERSONA: true, GAME_FAILFIX: true }, friends: sampleFriends, redemptions: [{ houseCode: 'B', slotId: 'R2', redeemId: 'EX-104', cost: 60, status: 'READY' }] },
         full:  { checkedIn: true, currentRays: 55, totalEarned: 115, identityShade: state.previewShade, connectCount: 5, litActs: { CHECKIN: true, IDENTITY: true, GAME_PITCH: true, GAME_PERSONA: true, GAME_FAILFIX: true, SELF_MAILBOX: true, SPONSOR_1: true }, friends: sampleFriends, redemptions: [{ houseCode: 'A', slotId: 'R1', redeemId: 'EX-209', cost: 60, status: 'ENTERED' }] }
@@ -2428,12 +2656,11 @@
     }
     function validateConsent() {
       if (!$('cPdpa').checked) return 'กรุณากดยินยอมการใช้ข้อมูลส่วนบุคคลก่อนดำเนินการต่อ';
-      if (!$('cPhoto').checked) return 'กรุณากดยินยอมการบันทึกภาพและวิดีโอบรรยากาศงานก่อนดำเนินการต่อ';
       return '';
     }
     function validateStep2() {
       if (!$('fTitle').value) return 'กรุณาเลือกคำนำหน้า';
-      if (!$('fFullName').value.trim()) return 'กรุณากรอกชื่อ-นามสกุล';
+      if (!$('fFullName').value.trim()) return 'กรุณากรอกชื่อ - สกุล';
       if (!$('fNickname').value.trim()) return 'กรุณากรอกชื่อเล่น';
       const isTU = state.group === 'นักศึกษามหาวิทยาลัยธรรมศาสตร์';
       const isOther = state.group === 'นักศึกษามหาวิทยาลัยอื่น ๆ';
@@ -2458,9 +2685,9 @@
       const isTU = state.group === 'นักศึกษามหาวิทยาลัยธรรมศาสตร์';
       const isOther = state.group === 'นักศึกษามหาวิทยาลัยอื่น ๆ';
       const rows = [
-        ['ความยินยอม PDPA และภาพถ่าย', 'ยินยอมแล้ว'],
+        ['ความยินยอม (PDPA)', 'ยินยอมแล้ว'],
         ['ประเภทผู้เข้าร่วม', state.group],
-        ['ชื่อ-นามสกุล', $('fTitle').value + ' ' + $('fFullName').value.trim()],
+        ['ชื่อ - สกุล', $('fTitle').value + ' ' + $('fFullName').value.trim()],
         ['ชื่อเล่น', $('fNickname').value.trim()],
         ['สังกัด', isTU ? 'มหาวิทยาลัยธรรมศาสตร์' : (isOther ? $('fInstitution').value.trim() : $('fOrg').value.trim())]
       ];
@@ -2502,6 +2729,7 @@
         renderStep4Summary();
       }
       $('projectIntro').classList.toggle('hidden', step !== 1);
+      $('regSpectrumFill').style.width = (step * 25) + '%';
       [1, 2, 3, 4].forEach(n => {
         $('regStep' + n).classList.toggle('hidden', n !== step);
         $('stepLbl' + n).className = 'step-item' + (n === step ? ' active' : (n < step ? ' done' : ''));
@@ -2538,7 +2766,7 @@
           studentId: (isTU || isOther) ? $('fStudentId').value.trim() : '-',
           email: $('fEmail').value.trim(), phone: $('fPhone').value.replace(/\D/g, ''),
           igContact: contacts.join(' | '), shareContactConsent: $('cShare').checked,
-          photoConsent: $('cPhoto').checked, pdpaConsent: $('cPdpa').checked,
+          photoConsent: $('cPdpa').checked, pdpaConsent: $('cPdpa').checked,
           q1: state.answers.q1, q2: state.answers.q2, q3: state.answers.q3,
           q4: state.answers.q4, q5: state.answers.q5, q6: state.answers.q6
         });
@@ -2574,7 +2802,11 @@
       $('mainView').classList.remove('hidden');
       $('bottomNav').classList.remove('hidden');
 
-      const p = state.profile, cfg = state.config || {}, goal = Number(cfg.expertCost || 60);
+      const p = state.profile, cfg = state.config || {};
+      const goal = Number(cfg.expertCost || 60);
+      const minConn = Number(cfg.expertMinConnect || 0);
+      const minConnText = minConn > 0 ? ` และ Connect กับเพื่อนอย่างน้อย ${minConn} คน` : '';
+
       if (state.justRegistered) {
         $('regSuccessDetail').textContent = state.receiptSent
           ? `รหัสผู้เข้าร่วมของคุณคือ ${p.shadeCode} ส่งบัตรเข้าแชต LINE OA @152rmnfm ให้แล้ว`
@@ -2634,7 +2866,29 @@
             return `<div class="list-item"><div class="info"><div class="title">${esc(f.nickname)} <span class="caption num">${esc(f.shadeCode)}</span></div><div class="sub">${esc(f.faculty)}${f.yearLevel && f.yearLevel !== '-' ? ' · ' + esc(f.yearLevel) : ''}${dot ? ' · ' + dot : ''}</div>${f.igContact ? `<div class="sub" style="color:var(--text-soft);font-weight:500;">${esc(f.igContact)}</div>` : ''}</div></div>`;
           }).join('');
 
-      $('expertRuleText').textContent = `ใช้ ${goal} แต้ม และ Connect อย่างน้อย ${cfg.expertMinConnect || 0} คน เพื่อแลกรอบพูดคุย`;
+      const curPts = Number(p.currentRays || 0);
+      const curConn = Number(p.connectCount || 0);
+      const ptsOk = curPts >= goal;
+      const connOk = curConn >= minConn;
+      const canBook = ptsOk && connOk;
+      $('expertStatusBox').innerHTML = `
+        <div class="exp-status-head">
+          <span>สถานะสิทธิ์ของคุณ</span>
+          <span class="pill ${canBook ? 'ok' : 'warn'}">${canBook ? 'พร้อมจองแล้ว' : 'ยังไม่ครบเงื่อนไข'}</span>
+        </div>
+        <div class="exp-metrics ${minConn > 0 ? '' : 'single'}">
+          <div class="exp-metric ${ptsOk ? 'done' : ''}">
+            <span class="exp-m-lbl">แต้มคงเหลือ</span>
+            <span class="exp-m-val num">${curPts} / ${goal}</span>
+          </div>
+          ${minConn > 0 ? `
+          <div class="exp-metric ${connOk ? 'done' : ''}">
+            <span class="exp-m-lbl">Connect เพื่อน</span>
+            <span class="exp-m-val num">${curConn} / ${minConn}</span>
+          </div>` : ''}
+        </div>`;
+
+      $('expertRuleText').textContent = `ใช้ ${goal} แต้ม${minConnText} เพื่อแลกรอบพูดคุย`;
       const reds = p.redemptions || [];
       $('myTickets').innerHTML = reds.length === 0
         ? '<p class="muted" style="margin:0;">ยังไม่มีรอบที่จองไว้</p>'
@@ -2695,7 +2949,21 @@
     }
     async function loadSlots() {
       if (state.preview) {
-        $('slotsList').innerHTML = `<div class="list-item"><div class="info"><div class="title">บ้าน A (ตัวอย่างรอบพูดคุย)</div><div class="sub num">13:30 - 14:00 · ใช้ 60 แต้ม · ว่าง 4/6 ที่</div></div><button type="button" class="btn btn-primary btn-sm" onclick="showToast('โหมด Preview ไม่มีการจองจริง','')">จองรอบนี้</button></div>`;
+        $('slotsList').innerHTML = `
+          <div class="list-item">
+            <div class="info">
+              <div class="title">บ้าน A (ตัวอย่างรอบพูดคุย)</div>
+              <div class="sub num">13:30 - 14:00 · ใช้ 60 แต้ม · ว่าง <strong>4/6</strong> ที่</div>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="showToast('โหมด Preview ไม่มีการจองจริง','')">จองรอบนี้</button>
+          </div>
+          <div class="list-item">
+            <div class="info">
+              <div class="title">บ้าน B (ตัวอย่างรอบเต็ม)</div>
+              <div class="sub num">14:00 - 14:30 · ใช้ 60 แต้ม · ว่าง <strong>0/6</strong> ที่</div>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" disabled>เต็มแล้ว</button>
+          </div>`;
         return;
       }
       $('slotsList').innerHTML = '<div class="muted">กำลังอัปเดตที่นั่งว่าง...</div>';
@@ -2735,6 +3003,13 @@
 
       if (getParam('preview')) {
         state.preview = true;
+        state.config = {
+          expertCost: 60,
+          expertMinConnect: 2,
+          connectPoints: 10,
+          diffShadeBonus: 5,
+          connectPaidCap: 10
+        };
         buildPreviewShadeChips();
         $('previewBar').classList.remove('hidden');
         return openPreviewReg('PRE');
