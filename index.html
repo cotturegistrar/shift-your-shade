@@ -3,490 +3,1356 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#080a0f" />
+  <meta name="theme-color" content="#0e0e10" />
   <title>Shift Your Shade | COT</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
     :root {
       color-scheme: dark;
-      --bg: #080a0f;
-      --surface: rgba(255, 255, 255, 0.055);
-      --surface-strong: rgba(255, 255, 255, 0.09);
-      --surface-solid: #0f131d;
-      --border: rgba(255, 255, 255, 0.13);
-      --border-strong: rgba(255, 255, 255, 0.24);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --muted-dim: #64748b;
-      --crimson: #be123c;
-      --orange: #f97316;
-      --yellow: #facc15;
-      --green: #10b981;
-      --blue: #3b82f6;
-      --purple: #8b5cf6;
-      --prism: linear-gradient(90deg, #be123c, #f97316, #facc15, #10b981, #3b82f6, #8b5cf6);
-      --prism-btn: linear-gradient(120deg, #be123c 0%, #8b5cf6 52%, #3b82f6 100%);
-      --radius-lg: 18px;
+      --bg: #0e0e10;
+      --bg-elevated: #141417;
+      --surface: #18181c;
+      --surface-2: #202025;
+      --field-bg: #111114;
+      --line: rgba(245, 243, 239, 0.11);
+      --line-strong: rgba(245, 243, 239, 0.22);
+      --text: #f5f3ef;
+      --text-soft: #d6d3cd;
+      --muted: #9e9b95;
+      --muted-dim: #73706b;
+
+      /* COT org crimson + 6 spectral shades from Shift Your Shade deck */
+      --cot-crimson: #7e1422;
+      --crimson: #8f2232;
+      --orange: #e27437;
+      --yellow: #f0c352;
+      --green: #389f72;
+      --blue: #3e76b6;
+      --purple: #7d52a5;
+
+      --radius-xl: 20px;
+      --radius-lg: 16px;
       --radius-md: 12px;
-      --font-th: 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-num: 'Space Grotesk', 'IBM Plex Sans Thai', sans-serif;
+      --radius-sm: 8px;
+
+      --font-th: 'Anuphan', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-en: 'Plus Jakarta Sans', 'Anuphan', sans-serif;
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
     html, body {
-      margin: 0; padding: 0; min-height: 100%;
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
       background-color: var(--bg);
-      background-image:
-        radial-gradient(ellipse 80% 45% at 15% -5%, rgba(139, 92, 246, 0.22), transparent 62%),
-        radial-gradient(ellipse 65% 40% at 92% 8%, rgba(190, 18, 60, 0.18), transparent 58%),
-        radial-gradient(ellipse 70% 45% at 50% 102%, rgba(59, 130, 246, 0.16), transparent 65%);
-      background-attachment: fixed;
       color: var(--text);
       font-family: var(--font-th);
-      font-size: 15px; line-height: 1.55;
+      font-size: 15px;
+      line-height: 1.58;
       -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
       overflow-x: hidden;
     }
 
-    .num { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+    .num {
+      font-family: var(--font-en);
+      font-variant-numeric: tabular-nums;
+    }
+
     .hidden { display: none !important; }
 
+    /* Topbar: authentic COT seal + hairline */
     .topbar {
-      position: sticky; top: 0; z-index: 20;
-      background: rgba(8, 10, 15, 0.78);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(14, 14, 16, 0.94);
+      border-bottom: 1px solid var(--line);
     }
-    .topbar-accent { height: 2px; background: var(--prism); opacity: 0.9; }
     .topbar-inner {
-      max-width: 480px; margin: 0 auto; padding: 11px 16px;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
-    .brand-mark {
-      display: flex; align-items: center; gap: 8px;
-      font-family: var(--font-num); font-size: 12px; font-weight: 700;
-      letter-spacing: 0.1em; text-transform: uppercase; color: var(--text);
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
     }
-    .brand-gem {
-      width: 10px; height: 10px; border-radius: 3px; background: var(--prism);
-      transform: rotate(45deg); box-shadow: 0 0 10px rgba(139, 92, 246, 0.6); flex-shrink: 0;
+    .cot-seal {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--cot-crimson);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid rgba(245, 243, 239, 0.16);
+    }
+    .cot-seal svg {
+      width: 20px;
+      height: 10px;
+      display: block;
+    }
+    .brand-copy {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+    .brand-code {
+      font-family: var(--font-en);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text);
+    }
+    .brand-full {
+      font-family: var(--font-en);
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 2px;
     }
     .topbar-faq {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 999px; padding: 4px 12px;
-      font-family: var(--font-num); font-size: 12px; font-weight: 600;
-      color: var(--text); cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+      background: transparent;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-family: var(--font-en);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--text-soft);
+      cursor: pointer;
+      transition: background 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease);
+    }
+    .topbar-faq:hover {
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--text);
     }
 
-    .preview-bar { max-width: 480px; margin: 12px auto 0; padding: 0 16px; }
+    /* Discrete organizer preview bar (?preview=1) */
+    .preview-bar {
+      max-width: 480px;
+      margin: 12px auto 0;
+      padding: 0 18px;
+    }
     .preview-inner {
-      background: rgba(15, 19, 29, 0.92);
-      border: 1px dashed rgba(250, 204, 21, 0.55);
-      border-radius: 14px; padding: 11px 12px;
+      background: #141417;
+      border: 1px dashed rgba(240, 195, 82, 0.45);
+      border-radius: 12px;
+      padding: 10px 12px;
     }
     .preview-head {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      margin-bottom: 8px; font-size: 11.5px; color: var(--yellow); font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--yellow);
     }
-    .preview-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .preview-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
     .pv-chip {
-      padding: 4px 9px; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--surface); color: var(--muted);
-      font-family: inherit; font-size: 11px; font-weight: 600; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
-    .pv-chip.active { border-color: var(--text); background: var(--surface-strong); color: var(--text); }
-    .pv-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
-
-    .app { max-width: 480px; margin: 0 auto; padding: 20px 16px 108px; }
-    .page-head { margin-bottom: 18px; }
-    .eyebrow {
-      font-family: var(--font-num); font-size: 11px; font-weight: 600;
-      letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px;
+    .pv-chip.active {
+      border-color: var(--text);
+      background: var(--text);
+      color: var(--bg);
+      font-weight: 600;
     }
-    .page-head h1 {
-      margin: 0; font-size: 25px; font-weight: 700; line-height: 1.25; letter-spacing: -0.02em;
-    }
-    .accent-text {
-      background: linear-gradient(95deg, #f8fafc 12%, #fda4af 42%, #c4b5fd 74%, #93c5fd 100%);
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-    }
-    .meta-row { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); }
-
-    .badge {
-      display: inline-flex; align-items: center; gap: 5px;
-      font-size: 11.5px; font-weight: 600; padding: 3px 10px; border-radius: 999px;
-      background: var(--surface); border: 1px solid var(--border); color: var(--text);
-    }
-    .badge.accent { background: rgba(190, 18, 60, 0.18); border-color: rgba(190, 18, 60, 0.45); color: #fda4af; }
-    .badge.ok { background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.42); color: #6ee7b7; }
-    .badge.warn { background: rgba(249, 115, 22, 0.16); border-color: rgba(249, 115, 22, 0.42); color: #fdba74; }
-    .badge.stage-pill {
-      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(139, 92, 246, 0.5);
-      color: #f8fafc; box-shadow: 0 0 14px rgba(139, 92, 246, 0.25);
+    .pv-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
     }
 
-    .stepper { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; }
+    /* Main Container */
+    .app {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 22px 18px 104px;
+    }
+
+    /* Editorial Hero Header */
+    .hero {
+      position: relative;
+      padding-bottom: 20px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .meta-date {
+      font-family: var(--font-en);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--text-soft);
+      white-space: nowrap;
+    }
+    .pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+    .pill.accent {
+      background: rgba(143, 34, 50, 0.22);
+      border-color: rgba(210, 100, 118, 0.45);
+      color: #f3c6cd;
+    }
+    .pill.warn {
+      background: rgba(226, 116, 55, 0.16);
+      border-color: rgba(226, 116, 55, 0.48);
+      color: #f7c3a3;
+    }
+    .pill.ok {
+      background: rgba(56, 159, 114, 0.16);
+      border-color: rgba(56, 159, 114, 0.48);
+      color: #a9e5cb;
+    }
+    .hero-prism {
+      width: 78px;
+      height: 48px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .hero h1 {
+      margin: 0;
+      font-family: var(--font-en);
+      font-size: 27px;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+    .hero h1 .h1-suffix {
+      display: block;
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: -0.005em;
+      margin-top: 4px;
+    }
+    .hero-tagline {
+      margin: 10px 0 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 17.5px;
+      line-height: 1.3;
+      color: var(--text-soft);
+      letter-spacing: 0.01em;
+    }
+    .hero-lead {
+      margin: 6px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Clean segmented spectral hairline */
+    .spectrum-rule {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      height: 3px;
+      width: 100%;
+      overflow: hidden;
+    }
+    .spectrum-rule span:nth-child(1) { background: var(--crimson); }
+    .spectrum-rule span:nth-child(2) { background: var(--orange); }
+    .spectrum-rule span:nth-child(3) { background: var(--yellow); }
+    .spectrum-rule span:nth-child(4) { background: var(--green); }
+    .spectrum-rule span:nth-child(5) { background: var(--blue); }
+    .spectrum-rule span:nth-child(6) { background: var(--purple); }
+
+    /* Stepper */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
     .step-item {
-      padding-top: 8px; border-top: 2px solid var(--border);
-      font-size: 12px; color: var(--muted-dim); font-weight: 500;
+      padding-top: 9px;
+      border-top: 2px solid var(--line);
+      font-size: 12px;
+      color: var(--muted-dim);
+      font-weight: 500;
+      transition: color 0.3s var(--ease), border-color 0.3s var(--ease);
     }
-    .step-item .s-num { font-family: var(--font-num); font-size: 11px; font-weight: 700; margin-right: 4px; }
-    .step-item.active { border-image: var(--prism) 1; color: var(--text); font-weight: 600; }
-    .step-item.done { border-top-color: var(--green); color: #6ee7b7; }
+    .step-item .s-num {
+      font-family: var(--font-en);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      display: block;
+      margin-bottom: 1px;
+    }
+    .step-item.active {
+      border-top-color: var(--text);
+      color: var(--text);
+      font-weight: 600;
+    }
+    .step-item.done {
+      border-top-color: var(--green);
+      color: #a9e5cb;
+    }
 
+    /* Flat Editorial Card */
     .card {
       background: var(--surface);
-      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--border); border-radius: var(--radius-lg);
-      padding: 20px 18px; margin-bottom: 14px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.26);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 20px 18px;
+      margin-bottom: 14px;
     }
     .card-head {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding-bottom: 12px; margin-bottom: 16px; border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--line);
     }
-    .card-title { margin: 0; font-size: 16.5px; font-weight: 700; color: var(--text); }
-    .muted { color: var(--muted); font-size: 13px; }
-    .caption { color: var(--muted); font-size: 12px; }
+    .card-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+    .muted { color: var(--muted); font-size: 13.5px; }
+    .caption { color: var(--muted); font-size: 12px; line-height: 1.45; }
 
+    /* Consent Panel */
     .consent-panel {
-      background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border);
-      border-radius: 14px; padding: 14px; margin-bottom: 20px;
+      background: var(--field-bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      margin-bottom: 22px;
     }
-    .consent-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
-    .consent-head strong { font-size: 13px; font-weight: 700; color: var(--text); }
+    .consent-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 9px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+    }
+    .consent-head strong {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
     .check-row {
-      display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; cursor: pointer;
-      font-size: 12.8px; line-height: 1.5; color: #e2e8f0;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 9px 0;
+      cursor: pointer;
+      font-size: 12.8px;
+      line-height: 1.52;
+      color: var(--text-soft);
     }
-    .check-row + .check-row { border-top: 1px solid var(--border); }
-    .check-row input[type="checkbox"] { width: 17px; height: 17px; margin: 2px 0 0; accent-color: var(--purple); flex-shrink: 0; }
+    .check-row + .check-row {
+      border-top: 1px solid rgba(245, 243, 239, 0.06);
+    }
     .check-box-standalone {
-      display: flex; align-items: flex-start; gap: 10px; padding: 12px 13px;
-      border-radius: var(--radius-md); background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border); cursor: pointer; font-size: 12.8px; line-height: 1.5;
-      color: #e2e8f0; margin-bottom: 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 13px 14px;
+      border-radius: var(--radius-md);
+      background: var(--field-bg);
+      border: 1px solid var(--line);
+      cursor: pointer;
+      font-size: 12.8px;
+      line-height: 1.52;
+      color: var(--text-soft);
+      margin-bottom: 20px;
     }
-    .check-box-standalone input { width: 17px; height: 17px; margin: 2px 0 0; accent-color: var(--purple); flex-shrink: 0; }
+    /* Crisp custom checkbox */
+    input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      margin: 2px 0 0;
+      border-radius: 5px;
+      border: 1.5px solid var(--line-strong);
+      background: var(--surface);
+      flex-shrink: 0;
+      position: relative;
+      cursor: pointer;
+      transition: background 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+    input[type="checkbox"]:checked {
+      background: var(--text);
+      border-color: var(--text);
+    }
+    input[type="checkbox"]:checked::after {
+      content: '';
+      position: absolute;
+      left: 5px;
+      top: 1.5px;
+      width: 5px;
+      height: 9px;
+      border: solid var(--bg);
+      border-width: 0 2px 2px 0;
+      transform: rotate(42deg);
+    }
+    .opt-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 500;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0 7px;
+      margin-right: 5px;
+      line-height: 1.6;
+      vertical-align: middle;
+    }
 
-    .section-divider { height: 1px; background: var(--border); margin: 18px 0 16px; }
+    /* Form Fields */
+    .section-divider {
+      height: 1px;
+      background: var(--line);
+      margin: 20px 0 18px;
+    }
+    .section-kicker {
+      font-family: var(--font-en);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted-dim);
+      margin: 0 0 12px;
+    }
     .field { margin-bottom: 14px; }
-    .field label { display: block; font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
-    .req { color: #fb7185; margin-left: 2px; font-weight: 700; }
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-soft);
+      margin-bottom: 6px;
+    }
+    .req {
+      color: #d97a89;
+      margin-left: 3px;
+      font-weight: 600;
+    }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .grid-prefix { display: grid; grid-template-columns: 106px 1fr; gap: 10px; }
+    .grid-prefix { display: grid; grid-template-columns: 104px 1fr; gap: 10px; }
 
     input[type="text"], input[type="email"], input[type="tel"], select {
-      width: 100%; padding: 11px 12px; border-radius: var(--radius-md);
-      background: rgba(8, 10, 15, 0.65); color: var(--text);
-      border: 1px solid var(--border); font-family: inherit; font-size: 16px;
-      line-height: 1.4; outline: none;
+      width: 100%;
+      padding: 12px 13px;
+      border-radius: var(--radius-md);
+      background: var(--field-bg);
+      color: var(--text);
+      border: 1px solid var(--line);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 1.35;
+      outline: none;
+      transition: border-color 0.25s var(--ease), background 0.25s var(--ease);
     }
     select {
-      appearance: none; -webkit-appearance: none; padding-right: 34px;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-      background-repeat: no-repeat; background-position: right 10px center;
+      appearance: none;
+      -webkit-appearance: none;
+      padding-right: 34px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='%239e9b95' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 11px center;
     }
-    select option { background-color: #0f131d; color: #f8fafc; }
-    input::placeholder { color: #64748b; font-size: 14.5px; }
-    input:focus, select:focus { border-color: var(--purple); box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.25); }
+    select option { background: #18181c; color: #f5f3ef; }
+    input::placeholder { color: var(--muted-dim); font-size: 14px; }
+    input:focus, select:focus {
+      border-color: var(--text);
+      background: #141418;
+    }
 
+    /* Group Radio Cards */
     .group-grid { display: grid; gap: 8px; }
     .choice-btn {
-      width: 100%; text-align: left; padding: 11px 13px; border-radius: var(--radius-md);
-      background: rgba(8, 10, 15, 0.45); color: #cbd5e1; border: 1px solid var(--border);
-      font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer;
-      display: flex; align-items: center; gap: 10px;
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--field-bg);
+      color: var(--muted);
+      border: 1px solid var(--line);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      transition: border-color 0.22s var(--ease), color 0.22s var(--ease), background 0.22s var(--ease);
     }
     .choice-btn::before {
-      content: ''; width: 14px; height: 14px; border-radius: 50%;
-      border: 1.5px solid var(--muted-dim); flex-shrink: 0;
+      content: '';
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      border: 1.5px solid var(--muted-dim);
+      flex-shrink: 0;
+      transition: all 0.22s var(--ease);
     }
     .choice-btn.selected {
-      border-color: var(--purple); background: rgba(139, 92, 246, 0.16);
-      color: var(--text); font-weight: 600;
+      border-color: var(--text);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 600;
     }
-    .choice-btn.selected::before { border-color: var(--purple); border-width: 4.5px; background: #fff; }
+    .choice-btn.selected::before {
+      border-color: var(--text);
+      border-width: 5px;
+      background: var(--bg);
+    }
 
-    .q-card { padding: 14px 0; border-bottom: 1px solid var(--border); }
-    .q-card:last-child { border-bottom: none; }
-    .q-card p { margin: 0 0 10px; font-size: 14.5px; font-weight: 500; color: var(--text); }
+    /* Survey Yes/No */
+    .q-card {
+      padding: 15px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .q-card:last-child { border-bottom: none; padding-bottom: 4px; }
+    .q-card p {
+      margin: 0 0 11px;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.52;
+    }
     .yn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .yn-btn {
-      padding: 10px; border-radius: var(--radius-md); font-family: inherit;
-      font-size: 14px; font-weight: 500; background: rgba(8, 10, 15, 0.5);
-      color: var(--muted); border: 1px solid var(--border); cursor: pointer;
+      padding: 11px;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      background: var(--field-bg);
+      color: var(--muted);
+      border: 1px solid var(--line);
+      cursor: pointer;
+      transition: all 0.22s var(--ease);
     }
     .yn-btn.selected {
-      background: var(--prism-btn); color: #fff; border-color: transparent;
-      font-weight: 600; box-shadow: 0 4px 14px rgba(139, 92, 246, 0.35);
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+      font-weight: 600;
     }
 
+    /* Step 3 Summary */
     .summary-row {
-      display: flex; justify-content: space-between; align-items: flex-start; gap: 14px;
-      padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 13.5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 13.5px;
     }
     .summary-row:last-child { border-bottom: none; }
     .summary-row .k { color: var(--muted); flex-shrink: 0; }
     .summary-row .v { color: var(--text); font-weight: 500; text-align: right; word-break: break-word; }
 
+    /* Buttons: editorial matte off-white primary */
     .btn {
-      width: 100%; padding: 13px 16px; border-radius: var(--radius-md);
-      border: 1px solid transparent; font-family: inherit; font-size: 14.5px; font-weight: 600;
-      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: opacity 0.2s var(--ease), background 0.22s var(--ease), border-color 0.22s var(--ease), transform 0.12s var(--ease);
     }
-    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
-    .btn-primary { background: var(--prism-btn); color: #fff; box-shadow: 0 6px 20px rgba(139, 92, 246, 0.28); }
-    .btn-secondary { background: var(--surface-strong); color: var(--text); border-color: var(--border-strong); }
-    .btn-sm { padding: 8px 13px; font-size: 13px; width: auto; }
-    .btn-row { display: grid; grid-template-columns: 112px 1fr; gap: 10px; margin-top: 18px; }
+    .btn:active { transform: scale(0.985); }
+    .btn:disabled { opacity: 0.36; cursor: not-allowed; transform: none; }
+    .btn-primary {
+      background: var(--text);
+      color: var(--bg);
+    }
+    .btn-primary:hover:not(:disabled) { background: #e8e5de; }
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--line-strong);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-2);
+      border-color: var(--text-soft);
+    }
+    .btn-crimson {
+      background: var(--cot-crimson);
+      color: var(--text);
+      border-color: rgba(245, 243, 239, 0.12);
+    }
+    .btn-sm { padding: 8px 13px; font-size: 12.8px; width: auto; }
+    .btn-row { display: grid; grid-template-columns: 106px 1fr; gap: 10px; margin-top: 20px; }
     .link-btn {
-      background: none; border: none; padding: 0; color: #c4b5fd;
-      text-decoration: underline; text-underline-offset: 3px;
-      font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--text-soft);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
     }
 
+    /* Inline Notices */
     .inline-err {
-      padding: 11px 13px; border-radius: var(--radius-md); margin-bottom: 14px;
-      font-size: 13px; font-weight: 500;
-      background: rgba(190, 18, 60, 0.18); border: 1px solid rgba(190, 18, 60, 0.5); color: #fecdd3;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      margin-bottom: 14px;
+      font-size: 13px;
+      font-weight: 500;
+      background: rgba(143, 34, 50, 0.2);
+      border: 1px solid rgba(217, 122, 137, 0.45);
+      color: #f6ccd3;
     }
     .success-banner {
-      padding: 14px 15px; border-radius: 14px; margin-bottom: 16px;
-      background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.42);
-      display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+      padding: 14px 15px;
+      border-radius: var(--radius-lg);
+      margin-bottom: 16px;
+      background: rgba(56, 159, 114, 0.13);
+      border: 1px solid rgba(56, 159, 114, 0.4);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
     }
     .success-banner .s-lead {
-      display: flex; align-items: center; gap: 7px; color: #6ee7b7;
-      font-weight: 700; font-size: 14.5px; margin-bottom: 2px;
+      color: #a9e5cb;
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 2px;
     }
-    .success-banner p { margin: 0; font-size: 13px; color: #d1fae5; line-height: 1.45; }
-    .success-banner .close-x { background: none; border: none; color: #6ee7b7; cursor: pointer; font-size: 18px; line-height: 1; }
+    .success-banner p { margin: 0; font-size: 12.8px; color: #d8f3e7; line-height: 1.5; }
+    .success-banner .close-x {
+      background: none;
+      border: none;
+      color: #a9e5cb;
+      cursor: pointer;
+      font-size: 18px;
+      line-height: 1;
+      padding: 0 2px;
+    }
 
-    .ticket {
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.08) 0%, rgba(15, 19, 29, 0.85) 100%);
-      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--border-strong); border-radius: 20px;
-      overflow: hidden; margin-bottom: 14px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.42);
+    /* Digital Lanyard Event Badge */
+    .badge-pass {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 22px;
+      overflow: hidden;
+      margin-bottom: 14px;
     }
-    .ticket-prism-bar { height: 4px; background: var(--prism); }
-    .ticket-head { padding: 18px 18px 14px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-    .ticket-eyebrow { font-family: var(--font-num); font-size: 10.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
-    .ticket-name { font-size: 22px; font-weight: 700; margin: 0; line-height: 1.25; }
-    .ticket-sub { font-size: 12.5px; color: #cbd5e1; margin-top: 2px; }
-    .ticket-code-wrap { text-align: right; flex-shrink: 0; }
-    .ticket-code { font-family: var(--font-num); font-size: 18px; font-weight: 700; letter-spacing: 0.06em; }
-    .ticket-status { display: inline-block; margin-top: 6px; padding: 2px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 600; }
-    .ticket-status.checked { background: rgba(16, 185, 129, 0.22); border: 1px solid rgba(16, 185, 129, 0.5); color: #6ee7b7; }
-    .ticket-status.pending { background: rgba(255, 255, 255, 0.08); border: 1px solid var(--border); color: #cbd5e1; }
-    .ticket-divider { margin: 0 18px; border-top: 1px dashed rgba(255, 255, 255, 0.2); }
-    .ticket-body { padding: 16px 18px 18px; text-align: center; }
+    .badge-slot-wrap {
+      display: flex;
+      justify-content: center;
+      padding: 11px 0 9px;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--line);
+    }
+    .badge-slot {
+      width: 52px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--line-strong);
+    }
+    .badge-accent {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      height: 4px;
+      width: 100%;
+    }
+    .badge-head {
+      padding: 18px 20px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .badge-eyebrow {
+      font-family: var(--font-en);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .badge-name {
+      font-size: 24px;
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .badge-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+    .badge-right { text-align: right; flex-shrink: 0; }
+    .badge-code {
+      font-family: var(--font-en);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--text);
+    }
+    .badge-status {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 600;
+    }
+    .badge-status.checked {
+      background: rgba(56, 159, 114, 0.18);
+      border: 1px solid rgba(56, 159, 114, 0.48);
+      color: #a9e5cb;
+    }
+    .badge-status.pending {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    /* Perforated tear line with side notches */
+    .badge-perf {
+      position: relative;
+      height: 20px;
+      display: flex;
+      align-items: center;
+    }
+    .badge-perf::before, .badge-perf::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 1px solid var(--line-strong);
+      transform: translateY(-50%);
+    }
+    .badge-perf::before { left: -10px; }
+    .badge-perf::after { right: -10px; }
+    .badge-perf-line {
+      width: 100%;
+      margin: 0 18px;
+      border-top: 1px dashed var(--line-strong);
+    }
+
+    .badge-qr-sec {
+      padding: 8px 20px 20px;
+      text-align: center;
+    }
     .qr-frame {
-      display: inline-flex; align-items: center; justify-content: center;
-      background: #fff; padding: 12px; border-radius: 14px; margin: 0 auto 10px;
-      box-shadow: 0 0 24px rgba(139, 92, 246, 0.22);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      padding: 12px;
+      border-radius: 14px;
+      margin: 0 auto 12px;
     }
-    .qr-frame img, .qr-frame canvas { width: 168px !important; height: 168px !important; display: block; }
-    .ticket-metrics { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--border); background: rgba(8, 10, 15, 0.45); }
-    .metric-cell { padding: 13px 8px; text-align: center; }
-    .metric-cell + .metric-cell { border-left: 1px solid var(--border); }
-    .metric-val { font-family: var(--font-num); font-size: 20px; font-weight: 700; line-height: 1.2; }
-    .metric-val.th { font-family: var(--font-th); font-size: 13.5px; padding-top: 4px; }
-    .metric-lbl { font-size: 11px; color: var(--muted); margin-top: 3px; }
+    .qr-frame img, .qr-frame canvas {
+      width: 168px !important;
+      height: 168px !important;
+      display: block;
+    }
 
-    .pts-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; }
-    .pts-big { font-family: var(--font-num); font-size: 32px; font-weight: 700; line-height: 1.05; }
-    .pts-unit { font-family: var(--font-th); font-size: 13px; font-weight: 600; color: var(--muted); margin-left: 4px; }
-    .progress-track { height: 8px; border-radius: 99px; background: rgba(255, 255, 255, 0.08); overflow: hidden; margin-top: 12px; }
-    .progress-fill { height: 100%; border-radius: 99px; background: var(--prism); transition: width 0.45s ease; }
-    .stage-scale { display: flex; justify-content: space-between; margin-top: 6px; font-family: var(--font-num); font-size: 10px; color: var(--muted-dim); }
+    .badge-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line);
+      background: var(--bg-elevated);
+    }
+    .metric-cell {
+      padding: 13px 6px;
+      text-align: center;
+    }
+    .metric-cell + .metric-cell { border-left: 1px solid var(--line); }
+    .metric-val {
+      font-family: var(--font-en);
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text);
+    }
+    .metric-val.th {
+      font-family: var(--font-th);
+      font-size: 13px;
+      font-weight: 600;
+      padding-top: 3px;
+    }
+    .metric-lbl {
+      font-size: 10.8px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
 
-    .spectrum-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+    /* Points & Progress */
+    .pts-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+    }
+    .pts-big {
+      font-family: var(--font-en);
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+    .pts-unit {
+      font-family: var(--font-th);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-left: 5px;
+    }
+    .progress-track {
+      height: 6px;
+      border-radius: 99px;
+      background: var(--field-bg);
+      border: 1px solid var(--line);
+      overflow: hidden;
+      margin-top: 14px;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--crimson), var(--orange), var(--yellow), var(--green), var(--blue), var(--purple));
+      transition: width 0.65s var(--ease);
+    }
+    .stage-scale {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 7px;
+      font-family: var(--font-en);
+      font-size: 10px;
+      color: var(--muted-dim);
+    }
+
+    /* 7 Activity Dots */
+    .spectrum-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 4px;
+    }
     .spec-pill {
-      padding: 9px 2px; border-radius: 10px; text-align: center; font-size: 9.8px;
-      border: 1px solid var(--border); background: rgba(8, 10, 15, 0.42);
-      color: var(--muted-dim); font-weight: 500;
+      padding: 9px 1px;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 8.8px;
+      letter-spacing: -0.015em;
+      border: 1px solid var(--line);
+      background: var(--field-bg);
+      color: var(--muted-dim);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      transition: border-color 0.45s var(--ease), color 0.45s var(--ease), background 0.45s var(--ease);
     }
-    .spec-dot { width: 13px; height: 13px; border-radius: 50%; margin: 0 auto 6px; background: rgba(255, 255, 255, 0.14); }
+    .spec-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      margin: 0 auto 6px;
+      border: 1.5px solid var(--muted-dim);
+      background: transparent;
+      transition: background 0.45s var(--ease), border-color 0.45s var(--ease);
+    }
     .spec-pill.lit { color: var(--text); font-weight: 600; }
 
+    /* List Items */
     .list-item {
-      padding: 13px 0; border-bottom: 1px solid var(--border);
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
     }
-    .list-item:last-child { border-bottom: none; }
+    .list-item:last-child { border-bottom: none; padding-bottom: 2px; }
     .list-item .info { min-width: 0; }
-    .list-item .title { font-weight: 600; font-size: 14.5px; }
+    .list-item .title { font-weight: 600; font-size: 14.5px; color: var(--text); }
     .list-item .sub { font-size: 12.5px; color: var(--muted); word-break: break-word; margin-top: 2px; }
-    .shade-chip { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+    .shade-chip {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
 
     .redeem-card {
-      padding: 13px 14px; border-radius: 12px; margin-bottom: 10px;
-      background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.34);
-      border-left: 3.5px solid var(--green);
+      padding: 13px 14px;
+      border-radius: var(--radius-md);
+      margin-bottom: 10px;
+      background: var(--field-bg);
+      border: 1px solid rgba(56, 159, 114, 0.36);
+      border-left: 3px solid var(--green);
     }
-    .input-inline { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 10px; }
+    .redeem-card:last-child { margin-bottom: 0; }
+    .input-inline {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin-top: 10px;
+    }
 
-    .faq-item { border-bottom: 1px solid var(--border); padding: 12px 0; }
+    /* FAQ */
+    .faq-item {
+      border-bottom: 1px solid var(--line);
+      padding: 13px 0;
+    }
     .faq-item:last-child { border-bottom: none; }
-    .faq-q { font-size: 14px; font-weight: 600; margin: 0 0 4px; }
-    .faq-a { font-size: 13px; color: var(--muted); margin: 0; line-height: 1.55; }
+    .faq-q { font-size: 14px; font-weight: 600; color: var(--text); margin: 0 0 5px; }
+    .faq-a { font-size: 13px; color: var(--muted); margin: 0; line-height: 1.58; }
 
+    /* Quiet Org Footer */
+    .org-footer {
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+      color: var(--muted-dim);
+    }
+    .org-footer .f-org {
+      font-family: var(--font-en);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .org-footer .f-motto {
+      font-size: 11.5px;
+      margin-top: 3px;
+    }
+
+    /* Bottom Navigation */
     .bottom-nav {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 20;
-      background: rgba(8, 10, 15, 0.88); backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--border);
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      background: rgba(14, 14, 16, 0.96);
+      border-top: 1px solid var(--line);
       padding: 6px 12px max(10px, env(safe-area-inset-bottom));
     }
-    .bottom-nav-inner { max-width: 480px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+    .bottom-nav-inner {
+      max-width: 480px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+    }
     .nav-btn {
-      background: none; border: none; color: var(--muted-dim); padding: 7px 6px;
-      border-radius: 10px; font-family: inherit; font-size: 11.5px; font-weight: 500;
-      cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px;
+      position: relative;
+      background: none;
+      border: none;
+      color: var(--muted-dim);
+      padding: 8px 6px 6px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: color 0.25s var(--ease);
     }
-    .nav-btn svg { width: 20px; height: 20px; stroke-width: 1.75; }
-    .nav-btn.active { color: var(--text); font-weight: 600; background: var(--surface); }
+    .nav-btn svg { width: 19px; height: 19px; stroke-width: 1.75; }
+    .nav-btn.active { color: var(--text); font-weight: 600; }
+    .nav-btn.active::before {
+      content: '';
+      position: absolute;
+      top: -6px;
+      left: 28%;
+      right: 28%;
+      height: 2px;
+      background: var(--text);
+      border-radius: 99px;
+    }
 
-    .loading-screen { min-height: 75vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; }
-    .spinner { width: 28px; height: 28px; border-radius: 50%; border: 2.5px solid var(--border); border-top-color: var(--purple); animation: spin 0.75s linear infinite; margin-bottom: 12px; }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    .busy-overlay { position: fixed; inset: 0; z-index: 50; background: rgba(8, 10, 15, 0.84); backdrop-filter: blur(6px); display: flex; flex-direction: column; align-items: center; justify-content: center; }
-    .toast {
-      position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 60;
-      width: calc(100% - 32px); max-width: 440px; padding: 12px 14px;
-      border-radius: 12px; font-size: 13.5px; font-weight: 500;
-      background: var(--surface-solid); color: var(--text);
-      border: 1px solid var(--border-strong); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    /* Loading, Overlay, Toast & Modals */
+    .loading-screen {
+      min-height: 70vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
     }
-    .toast.ok { background: #064e3b; border-color: rgba(16, 185, 129, 0.6); color: #ecfdf5; }
-    .toast.err { background: #881337; border-color: rgba(251, 113, 133, 0.6); color: #fff1f2; }
-    .modal-bg { position: fixed; inset: 0; z-index: 40; background: rgba(0, 0, 0, 0.68); backdrop-filter: blur(4px); display: flex; align-items: flex-end; justify-content: center; padding: 10px; }
-    .modal-box { width: 100%; max-width: 460px; max-height: 82vh; overflow-y: auto; background: var(--surface-solid); border: 1px solid var(--border-strong); border-radius: 20px; padding: 20px 18px; }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--border); }
-    .modal-head h3 { margin: 0; font-size: 16.5px; font-weight: 700; }
-    .modal-close { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; font-size: 18px; color: var(--text); cursor: pointer; }
-    .modal-box p, .modal-box li { font-size: 13px; color: #cbd5e1; line-height: 1.6; }
+    .spinner {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--line-strong);
+      border-top-color: var(--text);
+      animation: spin 0.85s linear infinite;
+      margin-bottom: 12px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .busy-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(14, 14, 16, 0.88);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .toast {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      width: calc(100% - 32px);
+      max-width: 440px;
+      padding: 12px 15px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 500;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--line-strong);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.52);
+    }
+    .toast.ok { background: #142a21; border-color: rgba(56, 159, 114, 0.55); color: #dcf5e9; }
+    .toast.err { background: #2c1318; border-color: rgba(217, 122, 137, 0.55); color: #f9d6dc; }
+
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(0, 0, 0, 0.72);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 10px;
+    }
+    .modal-bg.center { align-items: center; padding: 18px; }
+    .modal-box {
+      width: 100%;
+      max-width: 460px;
+      max-height: 82vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 20px;
+      padding: 20px 18px;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    .modal-head h3 { margin: 0; font-size: 16px; font-weight: 600; color: var(--text); }
+    .modal-close {
+      background: transparent;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      color: var(--text-soft);
+      cursor: pointer;
+    }
+    .modal-box p { font-size: 13.5px; color: var(--text-soft); line-height: 1.6; }
+
+    .fade-in { animation: fadeUp 0.45s var(--ease) both; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
   </style>
 </head>
 <body>
   <div id="toast" class="toast hidden"></div>
   <div id="busy" class="busy-overlay hidden">
     <div class="spinner"></div>
-    <div id="busyText" style="font-size:13.5px;font-weight:500;">กำลังบันทึกข้อมูล...</div>
+    <div id="busyText" style="font-size:13px;color:var(--text-soft);">กำลังบันทึกข้อมูล...</div>
   </div>
 
+  <!-- Top Header -->
   <header class="topbar">
-    <div class="topbar-accent"></div>
     <div class="topbar-inner">
-      <div class="brand-mark"><span class="brand-gem"></span><span>COT</span></div>
+      <div class="brand">
+        <span class="cot-seal" aria-hidden="true">
+          <svg viewBox="0 0 38 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <text x="1" y="13.5" fill="#f5f3ef" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="800" letter-spacing="0.5">COT</text>
+          </svg>
+        </span>
+        <div class="brand-copy">
+          <span class="brand-code">COT</span>
+          <span class="brand-full">Case of Thammasat</span>
+        </div>
+      </div>
       <button type="button" class="topbar-faq" onclick="toggleFaq(true)">FAQ</button>
     </div>
   </header>
 
+  <!-- Organizer Preview Controls (?preview=1 only) -->
   <div id="previewBar" class="preview-bar hidden">
     <div class="preview-inner">
       <div class="preview-head">
-        <span>Preview Mode (ไม่แตะ Google Sheets)</span>
+        <span>Preview Mode</span>
         <button type="button" class="link-btn" style="color:var(--yellow);font-size:11px;" onclick="exitPreview()">ออก</button>
       </div>
       <div class="preview-chips" id="pvStageChips">
-        <button type="button" class="pv-chip" data-pv="reg" onclick="openPreviewReg()">ฟอร์ม</button>
-        <button type="button" class="pv-chip" data-pv="white" onclick="applyPreviewPreset('white')">0/7 เริ่มต้น</button>
+        <button type="button" class="pv-chip" data-pv="reg" onclick="openPreviewReg()">หน้าฟอร์ม</button>
+        <button type="button" class="pv-chip" data-pv="white" onclick="applyPreviewPreset('white')">ยังไม่เช็กอิน</button>
         <button type="button" class="pv-chip" data-pv="mid" onclick="applyPreviewPreset('mid')">3/7 กำลังสำรวจ</button>
-        <button type="button" class="pv-chip" data-pv="vivid" onclick="applyPreviewPreset('vivid')">5/7 ปลดล็อกสิทธิ์</button>
-        <button type="button" class="pv-chip" data-pv="full" onclick="applyPreviewPreset('full')">7/7 ครบทุกเฉด</button>
+        <button type="button" class="pv-chip" data-pv="vivid" onclick="applyPreviewPreset('vivid')">5/7 จองได้</button>
+        <button type="button" class="pv-chip" data-pv="full" onclick="applyPreviewPreset('full')">7/7 ครบแล้ว</button>
       </div>
-      <div class="preview-chips" id="pvShadeChips" style="margin-top:7px;"></div>
+      <div class="preview-chips" id="pvShadeChips" style="margin-top:6px;"></div>
     </div>
   </div>
 
+  <!-- PDPA Modal -->
   <div id="pdpaModal" class="modal-bg hidden" onclick="if(event.target===this)togglePdpa(false)">
     <div class="modal-box">
       <div class="modal-head">
-        <h3>นโยบายความเป็นส่วนตัว (PDPA)</h3>
-        <button type="button" class="modal-close" onclick="togglePdpa(false)">×</button>
+        <h3>นโยบายความเป็นส่วนตัว</h3>
+        <button type="button" class="modal-close" onclick="togglePdpa(false)" aria-label="ปิด">×</button>
       </div>
-      <p>โครงการ <strong>Shift Your Shade</strong> โดย <strong>Case of Thammasat (COT)</strong> เก็บข้อมูลส่วนบุคคลของคุณเท่าที่จำเป็น เพื่อการลงทะเบียน คำนวณแต้มสะสมในกิจกรรม แลกสิทธิ์คุยกับ Expert และสรุปแบบสอบถามภาพรวม (Q1-Q6) แบบไม่ระบุชื่อ รวมถึงบันทึกภาพและวิดีโอบรรยากาศงานเพื่อประชาสัมพันธ์และสรุปผลโครงการ</p>
-      <p>หากต้องการตรวจสอบ แก้ไข หรือขอลบข้อมูล ติดต่อได้ที่ LINE OA <strong>@152rmnfm</strong></p>
-      <p class="caption" id="pdpaVerText">เวอร์ชันเอกสาร: v1.0</p>
-      <button type="button" class="btn btn-primary" onclick="togglePdpa(false)">ปิดหน้าต่าง</button>
+      <p>โครงการ <strong>Shift Your Shade</strong> โดย <strong>Case of Thammasat (COT)</strong> เก็บข้อมูลส่วนบุคคลเท่าที่จำเป็นเพื่อใช้ลงทะเบียน คำนวณแต้มกิจกรรม จองสิทธิ์พูดคุยกับผู้เชี่ยวชาญ และสรุปผลคำตอบภาพรวมโดยไม่ระบุชื่อ รวมถึงการบันทึกภาพและวิดีโอบรรยากาศงานเพื่อประชาสัมพันธ์และสรุปผลโครงการ</p>
+      <p>หากต้องการตรวจสอบ แก้ไข หรือขอลบข้อมูล สามารถติดต่อทีมงานได้ทางแชต LINE OA <strong>@152rmnfm</strong></p>
+      <p class="caption" id="pdpaVerText" style="margin-bottom:14px;">เวอร์ชันเอกสาร v1.0</p>
+      <button type="button" class="btn btn-primary" onclick="togglePdpa(false)">เข้าใจแล้ว</button>
     </div>
   </div>
 
+  <!-- FAQ Modal -->
   <div id="faqModal" class="modal-bg hidden" onclick="if(event.target===this)toggleFaq(false)">
     <div class="modal-box">
       <div class="modal-head">
-        <h3>คำถามที่พบบ่อย (FAQ)</h3>
-        <button type="button" class="modal-close" onclick="toggleFaq(false)">×</button>
+        <h3>คำถามที่พบบ่อย</h3>
+        <button type="button" class="modal-close" onclick="toggleFaq(false)" aria-label="ปิด">×</button>
       </div>
       <div id="faqBody"></div>
-      <button type="button" class="btn btn-secondary" style="margin-top:14px;" onclick="toggleFaq(false)">ปิดหน้าต่าง</button>
+      <button type="button" class="btn btn-secondary" style="margin-top:16px;" onclick="toggleFaq(false)">ปิดหน้าต่าง</button>
+    </div>
+  </div>
+
+  <!-- Custom Confirm Modal -->
+  <div id="confirmModal" class="modal-bg center hidden" onclick="if(event.target===this)closeConfirm(false)">
+    <div class="modal-box" style="max-width:360px;">
+      <div class="modal-head" style="margin-bottom:10px;padding-bottom:10px;">
+        <h3 id="confirmTitle">ยืนยันการทำรายการ</h3>
+        <button type="button" class="modal-close" onclick="closeConfirm(false)" aria-label="ปิด">×</button>
+      </div>
+      <p id="confirmMsg" style="margin:0 0 18px;"></p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <button type="button" class="btn btn-secondary" onclick="closeConfirm(false)">ยกเลิก</button>
+        <button type="button" class="btn btn-primary" id="confirmOkBtn" onclick="closeConfirm(true)">ยืนยัน</button>
+      </div>
     </div>
   </div>
 
   <main class="app">
+    <!-- Loading View -->
     <div id="bootView" class="loading-screen">
       <div class="spinner"></div>
-      <div class="muted" id="bootText">กำลังเชื่อมต่อระบบ...</div>
+      <div class="muted" id="bootText">กำลังเปิดหน้างาน...</div>
     </div>
 
-    <div id="noticeView" class="hidden">
-      <div class="page-head">
-        <div class="eyebrow">30 Jan 2027 · COT</div>
-        <h1 class="accent-text">Shift Your Shade</h1>
+    <!-- Notice / Closed View -->
+    <div id="noticeView" class="hidden fade-in">
+      <div class="hero">
+        <div class="hero-top">
+          <div>
+            <div class="hero-meta"><span class="meta-date">30 Jan 2027</span></div>
+            <h1>Shift Your Shade</h1>
+            <p class="hero-tagline">Your potential is worth the wait</p>
+          </div>
+          <svg class="hero-prism" viewBox="0 0 88 54" fill="none" aria-hidden="true">
+            <line x1="2" y1="29" x2="21" y2="29" stroke="#f5f3ef" stroke-width="1.4" stroke-opacity="0.7" stroke-linecap="round"/>
+            <polygon points="31,6 13,44 49,44" fill="#232328" stroke="rgba(245,243,239,0.22)" stroke-width="1"/>
+            <line x1="39" y1="24" x2="84" y2="11" stroke="#8f2232" stroke-width="2.1" stroke-linecap="round"/>
+            <line x1="40" y1="26" x2="85" y2="18" stroke="#e27437" stroke-width="2.1" stroke-linecap="round"/>
+            <line x1="41" y1="28" x2="86" y2="25" stroke="#f0c352" stroke-width="2.1" stroke-linecap="round"/>
+            <line x1="42" y1="30" x2="85" y2="32" stroke="#389f72" stroke-width="2.1" stroke-linecap="round"/>
+            <line x1="43" y1="32" x2="84" y2="39" stroke="#3e76b6" stroke-width="2.1" stroke-linecap="round"/>
+            <line x1="44" y1="34" x2="82" y2="46" stroke="#7d52a5" stroke-width="2.1" stroke-linecap="round"/>
+          </svg>
+        </div>
       </div>
       <div class="card">
-        <h2 id="noticeTitle" style="margin:0 0 8px;font-size:18px;">ยังไม่สามารถดำเนินการได้</h2>
+        <h2 id="noticeTitle" style="margin:0 0 8px;font-size:17.5px;font-weight:600;">ยังไม่สามารถดำเนินการได้</h2>
         <p id="noticeMsg" class="muted" style="margin:0 0 18px;">-</p>
-        <button type="button" class="btn btn-secondary" onclick="location.reload()">ลองโหลดใหม่อีกครั้ง</button>
+        <button type="button" class="btn btn-secondary" onclick="location.reload()">ลองใหม่อีกครั้ง</button>
       </div>
+      <footer class="org-footer">
+        <div class="f-org">Case of Thammasat</div>
+        <div class="f-motto">Together, we build a better tomorrow.</div>
+      </footer>
     </div>
 
-    <div id="regView" class="hidden">
-      <div class="page-head">
-        <div class="eyebrow">30 Jan 2027 · COT</div>
-        <h1 class="accent-text">Shift Your Shade - Registration</h1>
-        <div class="meta-row"><span id="regModeBadge" class="badge accent">ลงทะเบียนล่วงหน้า (Pre-Reg)</span></div>
+    <!-- Registration View -->
+    <div id="regView" class="hidden fade-in">
+      <div class="hero">
+        <div class="hero-top">
+          <div style="min-width:0;">
+            <div class="hero-meta">
+              <span class="meta-date">30 Jan 2027</span>
+              <span id="regModeBadge" class="pill accent">ลงทะเบียนล่วงหน้า</span>
+            </div>
+            <h1>Shift Your Shade <span class="h1-suffix">- Registration</span></h1>
+          </div>
+          <svg class="hero-prism" viewBox="0 0 88 54" fill="none" aria-hidden="true">
+            <line x1="2" y1="29" x2="21" y2="29" stroke="#f5f3ef" stroke-width="1.4" stroke-opacity="0.7" stroke-linecap="round"/>
+            <polygon points="31,6 13,44 49,44" fill="#232328" stroke="rgba(245,243,239,0.22)" stroke-width="1"/>
+            <line x1="39" y1="24" x2="84" y2="11" stroke="#8f2232" stroke-width="2.1" stroke-linecap="round"/>
+            <line x1="40" y1="26" x2="85" y2="18" stroke="#e27437" stroke-width="2.1" stroke-linecap="round"/>
+            <line x1="41" y1="28" x2="86" y2="25" stroke="#f0c352" stroke-width="2.1" stroke-linecap="round"/>
+            <line x1="42" y1="30" x2="85" y2="32" stroke="#389f72" stroke-width="2.1" stroke-linecap="round"/>
+            <line x1="43" y1="32" x2="84" y2="39" stroke="#3e76b6" stroke-width="2.1" stroke-linecap="round"/>
+            <line x1="44" y1="34" x2="82" y2="46" stroke="#7d52a5" stroke-width="2.1" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <p class="hero-tagline">Your potential is worth the wait</p>
+        <p class="hero-lead">ช้าลงอีกนิด เปิดมุมมองใหม่ และค่อย ๆ ค้นหาศักยภาพในแบบของคุณไปด้วยกัน</p>
       </div>
 
       <div class="stepper">
-        <div id="stepLbl1" class="step-item active"><span class="s-num">01</span>ข้อมูล</div>
-        <div id="stepLbl2" class="step-item"><span class="s-num">02</span>แบบสอบถาม</div>
+        <div id="stepLbl1" class="step-item active"><span class="s-num">01</span>ข้อมูลส่วนตัว</div>
+        <div id="stepLbl2" class="step-item"><span class="s-num">02</span>คำถามก่อนเริ่มงาน</div>
         <div id="stepLbl3" class="step-item"><span class="s-num">03</span>ตรวจสอบ</div>
       </div>
 
       <div id="regErr" class="inline-err hidden"></div>
 
+      <!-- Step 1 -->
       <div id="regStep1" class="card">
         <div class="card-head">
           <h2 class="card-title">ข้อมูลผู้เข้าร่วม</h2>
-          <span class="caption num">1 / 3</span>
+          <span class="caption num">01 / 03</span>
         </div>
 
         <div class="consent-panel">
           <div class="consent-head">
-            <strong>ข้อตกลงและ PDPA</strong>
-            <button type="button" class="link-btn" onclick="togglePdpa(true)">อ่านฉบับเต็ม</button>
+            <strong>ความยินยอมก่อนลงทะเบียน</strong>
+            <button type="button" class="link-btn" onclick="togglePdpa(true)">อ่านรายละเอียด</button>
           </div>
           <label class="check-row">
             <input id="cPdpa" type="checkbox" />
-            <span><span class="req">*</span> ยินยอมให้เก็บข้อมูลเพื่อลงทะเบียน คำนวณแต้มสะสมในกิจกรรม และสรุปแบบสอบถามเป็นภาพรวมโดยไม่ระบุชื่อ</span>
+            <span><span class="req">*</span> ยินยอมให้เก็บข้อมูลเพื่อการลงทะเบียน กิจกรรมภายในงาน และสรุปผลภาพรวมโดยไม่ระบุชื่อ</span>
           </label>
           <label class="check-row">
             <input id="cPhoto" type="checkbox" />
-            <span><span class="req">*</span> รับทราบและยินยอมให้บันทึกภาพและวิดีโอบรรยากาศงานเพื่อประชาสัมพันธ์และสรุปผลโครงการ</span>
+            <span><span class="req">*</span> รับทราบและยินยอมให้บันทึกภาพและวิดีโอบรรยากาศงานเพื่อการประชาสัมพันธ์และสรุปโครงการ</span>
           </label>
         </div>
 
         <div class="field">
-          <label>ประเภทผู้เข้าร่วมกิจกรรม<span class="req">*</span></label>
+          <label>ประเภทผู้เข้าร่วม<span class="req">*</span></label>
           <div class="group-grid" id="groupPicker">
             <button type="button" class="choice-btn selected" data-group="นักศึกษามหาวิทยาลัยธรรมศาสตร์">นักศึกษามหาวิทยาลัยธรรมศาสตร์</button>
             <button type="button" class="choice-btn" id="grpOtherUni" data-group="นักศึกษามหาวิทยาลัยอื่น ๆ">นักศึกษามหาวิทยาลัยอื่น ๆ</button>
@@ -506,14 +1372,14 @@
             </select>
           </div>
           <div class="field">
-            <label for="fFullName">ชื่อ-สกุล<span class="req">*</span></label>
+            <label for="fFullName">ชื่อ-นามสกุล<span class="req">*</span></label>
             <input id="fFullName" type="text" placeholder="ไม่ต้องใส่คำนำหน้า" />
           </div>
         </div>
 
         <div class="field">
           <label for="fNickname">ชื่อเล่น<span class="req">*</span></label>
-          <input id="fNickname" type="text" placeholder="เช่น มิ้นท์ / บีม" />
+          <input id="fNickname" type="text" placeholder="เช่น มิ้นท์, บีม" />
         </div>
 
         <div id="secEdu" class="field">
@@ -548,10 +1414,10 @@
         </div>
         <div id="secGeneralOrg" class="field hidden">
           <label for="fOrg">หน่วยงานที่สังกัด<span class="req">*</span></label>
-          <input id="fOrg" type="text" placeholder="บริษัท / องค์กร / สถานะ" />
+          <input id="fOrg" type="text" placeholder="บริษัท องค์กร หรือสถานะ" />
         </div>
         <div id="secTuFaculty" class="field">
-          <label for="fTuFaculty">คณะ / สถาบัน / วิทยาลัย (มธ.)<span class="req">*</span></label>
+          <label for="fTuFaculty">คณะ / สถาบัน / วิทยาลัย<span class="req">*</span></label>
           <select id="fTuFaculty"></select>
         </div>
         <div id="secOtherFaculty" class="field hidden">
@@ -582,87 +1448,111 @@
         </div>
 
         <div class="section-divider"></div>
+        <p class="section-kicker">Contact</p>
 
         <div class="field">
-          <label for="fEmail">อีเมลที่ติดต่อได้<span class="req">*</span></label>
+          <label for="fEmail">อีเมล<span class="req">*</span></label>
           <input id="fEmail" type="email" placeholder="name@example.com" />
         </div>
         <div class="field">
           <label for="fPhone">เบอร์โทรศัพท์<span class="req">*</span></label>
           <input id="fPhone" type="tel" placeholder="เช่น 0812345678" />
         </div>
-        <div class="field">
-          <label for="fIg">Instagram (ไม่บังคับ)</label>
-          <input id="fIg" type="text" placeholder="เช่น @your.ig" />
-        </div>
-        <div class="field">
-          <label for="fLineId">LINE ID (ไม่บังคับ)</label>
-          <input id="fLineId" type="text" placeholder="เช่น yourlineid" />
+        <div class="grid-2">
+          <div class="field">
+            <label for="fIg">Instagram</label>
+            <input id="fIg" type="text" placeholder="@username" />
+          </div>
+          <div class="field">
+            <label for="fLineId">LINE ID</label>
+            <input id="fLineId" type="text" placeholder="ไม่บังคับ" />
+          </div>
         </div>
 
         <label class="check-box-standalone">
           <input id="cShare" type="checkbox" />
-          <span><strong>[ทางเลือก]</strong> แสดงชื่อเล่น คณะ และช่องทางติดต่อ (IG / LINE ID) ให้เฉพาะคนที่สแกน QR Connect กัน</span>
+          <span><span class="opt-tag">ไม่บังคับ</span>อนุญาตให้แสดงชื่อเล่น คณะ และช่องทางติดต่อ (IG / LINE ID) ให้เฉพาะคนที่สแกนแลกเปลี่ยนกันในงาน</span>
         </label>
 
-        <button type="button" class="btn btn-primary" onclick="goRegStep(2)">ถัดไป →</button>
+        <button type="button" class="btn btn-primary" onclick="goRegStep(2)">ถัดไป</button>
       </div>
 
+      <!-- Step 2 -->
       <div id="regStep2" class="card hidden">
         <div class="card-head">
-          <h2 class="card-title">แบบสอบถาม (Q1-Q6)</h2>
-          <span class="caption num">2 / 3</span>
+          <h2 class="card-title">คำถามก่อนเริ่มงาน</h2>
+          <span class="caption num">02 / 03</span>
         </div>
+        <p class="muted" style="margin:0 0 8px;">ตอบตามความรู้สึกตอนนี้ได้เลย ไม่มีคำตอบที่ถูกหรือผิด</p>
         <div id="qContainer"></div>
         <div class="btn-row">
-          <button type="button" class="btn btn-secondary" onclick="goRegStep(1)">← ย้อนกลับ</button>
-          <button type="button" class="btn btn-primary" onclick="goRegStep(3)">ถัดไป →</button>
+          <button type="button" class="btn btn-secondary" onclick="goRegStep(1)">ย้อนกลับ</button>
+          <button type="button" class="btn btn-primary" onclick="goRegStep(3)">ถัดไป</button>
         </div>
       </div>
 
+      <!-- Step 3 -->
       <div id="regStep3" class="card hidden">
         <div class="card-head">
           <h2 class="card-title">ตรวจสอบข้อมูลก่อนส่ง</h2>
-          <span class="caption num">3 / 3</span>
+          <span class="caption num">03 / 03</span>
         </div>
         <div id="regSummary"></div>
         <div class="btn-row">
-          <button type="button" class="btn btn-secondary" onclick="goRegStep(2)">← ย้อนกลับ</button>
+          <button type="button" class="btn btn-secondary" onclick="goRegStep(2)">ย้อนกลับ</button>
           <button type="button" class="btn btn-primary" onclick="submitRegistration()">ยืนยันลงทะเบียน</button>
         </div>
       </div>
+
+      <footer class="org-footer">
+        <div class="f-org">Case of Thammasat</div>
+        <div class="f-motto">Together, we build a better tomorrow.</div>
+      </footer>
     </div>
 
+    <!-- Main Participant Pass View -->
     <div id="mainView" class="hidden">
-      <div id="tabPass">
+      <!-- Tab: Pass -->
+      <div id="tabPass" class="fade-in">
         <div id="regSuccessBanner" class="success-banner hidden">
           <div>
-            <div class="s-lead">ลงทะเบียนสำเร็จแล้ว</div>
-            <p id="regSuccessDetail">บันทึกข้อมูลเรียบร้อย แสดง QR Code ด้านล่างให้สตาฟเช็กอินหน้างานได้เลย</p>
+            <div class="s-lead">ลงทะเบียนเรียบร้อยแล้ว</div>
+            <p id="regSuccessDetail">เก็บบัตรใบนี้ไว้แสดงให้ทีมงานตอนเช็กอินหน้างานได้เลย</p>
           </div>
-          <button type="button" class="close-x" onclick="$('regSuccessBanner').classList.add('hidden')">×</button>
+          <button type="button" class="close-x" onclick="$('regSuccessBanner').classList.add('hidden')" aria-label="ปิด">×</button>
         </div>
 
-        <div class="ticket" id="ticketCard">
-          <div class="ticket-prism-bar" id="ticketAccentLine"></div>
-          <div class="ticket-head">
-            <div>
-              <div class="ticket-eyebrow">Shift Your Shade · 30 Jan 2027</div>
-              <p class="ticket-name" id="pNickname">-</p>
-              <div class="ticket-sub" id="pFaculty">-</div>
+        <section class="badge-pass" id="ticketCard">
+          <div class="badge-slot-wrap"><div class="badge-slot"></div></div>
+          <div class="badge-accent" id="ticketAccentLine">
+            <span style="background:var(--crimson);"></span>
+            <span style="background:var(--orange);"></span>
+            <span style="background:var(--yellow);"></span>
+            <span style="background:var(--green);"></span>
+            <span style="background:var(--blue);"></span>
+            <span style="background:var(--purple);"></span>
+          </div>
+          <div class="badge-head">
+            <div style="min-width:0;">
+              <div class="badge-eyebrow">Shift Your Shade · 30 Jan 2027</div>
+              <p class="badge-name" id="pNickname">-</p>
+              <div class="badge-sub" id="pFaculty">-</div>
             </div>
-            <div class="ticket-code-wrap">
-              <div class="ticket-code" id="pCode">SS000</div>
+            <div class="badge-right">
+              <div class="badge-code" id="pCode">SS000</div>
               <div id="pCheckinBadge"></div>
             </div>
           </div>
-          <div class="ticket-divider"></div>
-          <div class="ticket-body">
+
+          <div class="badge-perf"><div class="badge-perf-line"></div></div>
+
+          <div class="badge-qr-sec">
             <div class="qr-frame"><div id="qrCanvas"></div></div>
-            <div class="caption">แสดง QR นี้ให้สตาฟเช็กอิน หรือให้เพื่อนสแกน Connect</div>
-            <button type="button" id="btnSendReceipt" class="btn btn-secondary btn-sm hidden" style="margin-top:11px;" onclick="sendReceiptToChat(false)">ส่งการ์ดบัตรเข้าแชต LINE</button>
+            <div class="caption">ใช้สแกนเช็กอินหน้างาน และแลกเปลี่ยนกับเพื่อนในงาน</div>
+            <button type="button" id="btnSendReceipt" class="btn btn-secondary btn-sm hidden" style="margin-top:12px;" onclick="sendReceiptToChat(false)">ส่งบัตรเข้าแชต LINE</button>
           </div>
-          <div class="ticket-metrics">
+
+          <div class="badge-metrics">
             <div class="metric-cell">
               <div class="metric-val" id="pEarned">0</div>
               <div class="metric-lbl">แต้มสะสมรวม</div>
@@ -676,17 +1566,17 @@
               <div class="metric-lbl">เฉดสีของคุณ</div>
             </div>
           </div>
-        </div>
+        </section>
 
         <div class="card">
           <div class="pts-row">
             <div>
               <div class="caption">แต้มคงเหลือ</div>
-              <div><span class="pts-big" id="pCurrentRays">0</span><span class="pts-unit">แต้ม</span></div>
+              <div style="margin-top:4px;"><span class="pts-big" id="pCurrentRays">0</span><span class="pts-unit">แต้ม</span></div>
             </div>
             <div style="text-align:right;">
-              <span class="badge stage-pill" id="pStage">เริ่มต้น</span>
-              <div class="caption" style="margin-top:6px;" id="pGoalHint">แลก Expert: 60 แต้ม</div>
+              <span class="pill" id="pStage">เริ่มต้น</span>
+              <div class="caption" style="margin-top:6px;" id="pGoalHint">จอง Expert ใช้ 60 แต้ม</div>
             </div>
           </div>
           <div class="progress-track"><div id="pProgress" class="progress-fill" style="width:0%;"></div></div>
@@ -694,75 +1584,90 @@
         </div>
 
         <div class="card">
-          <div class="card-head" style="margin-bottom:12px;padding-bottom:10px;">
-            <h2 class="card-title" style="font-size:15px;">ความคืบหน้ากิจกรรม</h2>
+          <div class="card-head" style="margin-bottom:13px;padding-bottom:10px;">
+            <h2 class="card-title" style="font-size:15px;">กิจกรรมภายในงาน</h2>
             <span class="caption num" id="pLitCount">0 / 7</span>
           </div>
           <div class="spectrum-grid" id="spectrumBar"></div>
         </div>
 
         <div class="card">
-          <div class="card-head" style="margin-bottom:12px;padding-bottom:10px;">
-            <h2 class="card-title" style="font-size:15px;">ลิงก์ในงาน</h2>
+          <div class="card-head" style="margin-bottom:13px;padding-bottom:10px;">
+            <h2 class="card-title" style="font-size:15px;">สำหรับวันงาน</h2>
           </div>
           <div style="display:grid;gap:9px;">
-            <button id="btnIdentity" class="btn btn-primary" onclick="openIdentityTest()">ทำ Identity Test (Session 2)</button>
+            <button id="btnIdentity" class="btn btn-primary" onclick="openIdentityTest()">ทำ Identity Test</button>
             <button id="btnBooklet" class="btn btn-secondary" onclick="openBooklet()">เปิด Digital Booklet</button>
           </div>
         </div>
+
+        <footer class="org-footer">
+          <div class="f-org">Case of Thammasat</div>
+          <div class="f-motto">Your potential is worth the wait</div>
+        </footer>
       </div>
 
-      <div id="tabConnect" class="hidden">
-        <div class="page-head" style="margin-bottom:16px;">
-          <div class="eyebrow">Networking</div>
-          <h1 class="accent-text" style="font-size:24px;">Connect</h1>
+      <!-- Tab: Connect -->
+      <div id="tabConnect" class="hidden fade-in">
+        <div class="hero" style="padding-bottom:16px;margin-bottom:16px;">
+          <div class="hero-meta"><span class="meta-date">Blend Your Shade</span></div>
+          <h1 style="font-size:24px;">Connect with People</h1>
+          <p class="hero-lead">ทำความรู้จักกับเพื่อนใหม่ต่างมุมมอง แล้วเก็บแต้มสะสมไปพร้อมกัน</p>
         </div>
+
         <div class="card">
           <p class="muted" style="margin:0 0 14px;">
-            สแกน QR รับ <strong id="cPtsInfo" style="color:var(--text);">+10 แต้มทั้งสองฝ่าย</strong> (คนละเฉดสี +<span id="cBonusInfo">5</span> แต้ม, สูงสุด <span id="cCapInfo">10</span> คนแรก)
+            สแกน QR ของเพื่อน รับ <strong id="cPtsInfo" style="color:var(--text);">+10 แต้มทั้งสองฝ่าย</strong>
+            (ถ้าเฉดสีต่างกันรับเพิ่ม +<span id="cBonusInfo">5</span> แต้ม สูงสุด <span id="cCapInfo">10</span> คนแรก)
           </p>
-          <button type="button" class="btn btn-primary" onclick="startScanConnect()">สแกน QR ด้วยกล้อง LINE</button>
+          <button type="button" class="btn btn-primary" onclick="startScanConnect()">สแกน QR ของเพื่อน</button>
           <div class="input-inline">
-            <input id="manualCodeInput" type="text" placeholder="กรอกรหัส เช่น SS012" />
+            <input id="manualCodeInput" type="text" placeholder="หรือกรอกรหัส เช่น SS012" />
             <button type="button" class="btn btn-secondary btn-sm" onclick="submitManualConnect()">Connect</button>
           </div>
         </div>
+
         <div class="card">
           <div class="card-head" style="margin-bottom:10px;padding-bottom:10px;">
-            <h2 class="card-title" style="font-size:15.5px;">รายชื่อที่ Connect แล้ว</h2>
-            <span class="badge num" id="netCountBadge">0 คน</span>
+            <h2 class="card-title" style="font-size:15.5px;">คนที่คุณทำความรู้จักแล้ว</h2>
+            <span class="pill num" id="netCountBadge">0 คน</span>
           </div>
           <div id="friendsList"></div>
         </div>
       </div>
 
-      <div id="tabExpert" class="hidden">
-        <div class="page-head" style="margin-bottom:16px;">
-          <div class="eyebrow">Zone 4</div>
-          <h1 class="accent-text" style="font-size:24px;">Expert</h1>
+      <!-- Tab: Expert -->
+      <div id="tabExpert" class="hidden fade-in">
+        <div class="hero" style="padding-bottom:16px;margin-bottom:16px;">
+          <div class="hero-meta"><span class="meta-date">Blend Your Shade</span></div>
+          <h1 style="font-size:24px;">Connect with Experts</h1>
+          <p class="hero-lead">ใช้แต้มสะสมแลกรอบพูดคุยแลกเปลี่ยนมุมมองแบบใกล้ชิด</p>
         </div>
+
         <div class="card">
           <div class="card-head" style="margin-bottom:10px;padding-bottom:10px;">
-            <h2 class="card-title" style="font-size:15.5px;">สิทธิ์ของฉัน</h2>
+            <h2 class="card-title" style="font-size:15.5px;">รอบที่คุณจองไว้</h2>
           </div>
           <div id="myTickets"></div>
         </div>
+
         <div class="card">
           <div class="card-head" style="margin-bottom:10px;padding-bottom:10px;">
-            <h2 class="card-title" style="font-size:15.5px;">รอบที่เปิดจอง</h2>
-            <button type="button" class="link-btn" onclick="loadSlots()">รีเฟรช</button>
+            <h2 class="card-title" style="font-size:15.5px;">รอบที่เปิดให้จอง</h2>
+            <button type="button" class="link-btn" onclick="loadSlots()">อัปเดต</button>
           </div>
-          <p class="muted" style="margin:0 0 12px;" id="expertRuleText">ใช้ 60 แต้ม เพื่อแลกสิทธิ์เข้าคุยกับ Expert</p>
+          <p class="muted" style="margin:0 0 12px;" id="expertRuleText">ใช้ 60 แต้ม เพื่อแลกรอบพูดคุย</p>
           <div id="slotsList"><div class="muted">กำลังโหลดรอบว่าง...</div></div>
         </div>
       </div>
     </div>
   </main>
 
+  <!-- Bottom Navigation -->
   <nav id="bottomNav" class="bottom-nav hidden">
     <div class="bottom-nav-inner">
       <button type="button" class="nav-btn active" data-tab="Pass" onclick="switchTab('Pass')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M9 7h6"/><circle cx="12" cy="13" r="3"/></svg>
         <span>บัตรเข้างาน</span>
       </button>
       <button type="button" class="nav-btn" data-tab="Connect" onclick="switchTab('Connect')">
@@ -800,23 +1705,24 @@
       '6. คุณเคยรู้สึกว่าตัวเอง "ยังดีไม่พอ" แม้จะพยายามอย่างเต็มที่แล้วใช่หรือไม่'
     ];
 
+    /* Exact spectral shades harmonized with Shift Your Shade prism deck */
     const SHADE_META = {
-      CRIMSON: { label: 'แดงเลือดหมู', eng: 'Crimson', color: '#be123c' },
-      ORANGE:  { label: 'ส้ม',        eng: 'Orange',  color: '#f97316' },
-      YELLOW:  { label: 'เหลือง',     eng: 'Yellow',  color: '#facc15' },
-      GREEN:   { label: 'เขียว',      eng: 'Green',   color: '#10b981' },
-      BLUE:    { label: 'น้ำเงิน',    eng: 'Blue',    color: '#3b82f6' },
-      PURPLE:  { label: 'ม่วง',       eng: 'Purple',  color: '#8b5cf6' }
+      CRIMSON: { label: 'แดงเลือดหมู', eng: 'Crimson', color: '#8f2232' },
+      ORANGE:  { label: 'ส้ม',        eng: 'Orange',  color: '#e27437' },
+      YELLOW:  { label: 'เหลือง',     eng: 'Yellow',  color: '#f0c352' },
+      GREEN:   { label: 'เขียว',      eng: 'Green',   color: '#389f72' },
+      BLUE:    { label: 'น้ำเงิน',    eng: 'Blue',    color: '#3e76b6' },
+      PURPLE:  { label: 'ม่วง',       eng: 'Purple',  color: '#7d52a5' }
     };
 
     const SPECTRUM_ITEMS = [
-      { id: 'CHECKIN',  label: 'Check-in', color: '#f8fafc', glow: 'rgba(248,250,252,0.35)', tint: 'rgba(248,250,252,0.12)', acts: ['CHECKIN'] },
-      { id: 'IDENTITY', label: 'Identity', color: '#8b5cf6', glow: 'rgba(139,92,246,0.45)',  tint: 'rgba(139,92,246,0.16)',  acts: ['IDENTITY'] },
-      { id: 'PITCH',    label: 'Pitch',    color: '#be123c', glow: 'rgba(190,18,60,0.45)',   tint: 'rgba(190,18,60,0.16)',   acts: ['GAME_PITCH'] },
-      { id: 'PERSONA',  label: 'Persona',  color: '#f97316', glow: 'rgba(249,115,22,0.45)',  tint: 'rgba(249,115,22,0.16)',  acts: ['GAME_PERSONA', 'BAR_ZONE'] },
-      { id: 'FAILFIX',  label: 'Fail&Fix', color: '#facc15', glow: 'rgba(250,204,21,0.42)',  tint: 'rgba(250,204,21,0.14)',  acts: ['GAME_FAILFIX'] },
-      { id: 'SELF',     label: 'Yourself', color: '#10b981', glow: 'rgba(16,185,129,0.45)',  tint: 'rgba(16,185,129,0.16)',  acts: ['SELF_MAILBOX'] },
-      { id: 'SPON',     label: 'Sponsor',  color: '#3b82f6', glow: 'rgba(59,130,246,0.45)',  tint: 'rgba(59,130,246,0.16)',  acts: ['SPONSOR_1', 'SPONSOR_2', 'SPONSOR_3'] }
+      { id: 'CHECKIN',  label: 'Check-in', color: '#f5f3ef', tint: 'rgba(245,243,239,0.10)', acts: ['CHECKIN'] },
+      { id: 'IDENTITY', label: 'Identity', color: '#7d52a5', tint: 'rgba(125,82,165,0.16)',  acts: ['IDENTITY'] },
+      { id: 'PITCH',    label: 'Pitch',    color: '#8f2232', tint: 'rgba(143,34,50,0.20)',   acts: ['GAME_PITCH'] },
+      { id: 'PERSONA',  label: 'Persona',  color: '#e27437', tint: 'rgba(226,116,55,0.16)',  acts: ['GAME_PERSONA', 'BAR_ZONE'] },
+      { id: 'FAILFIX',  label: 'Fail&Fix', color: '#f0c352', tint: 'rgba(240,195,82,0.14)',  acts: ['GAME_FAILFIX'] },
+      { id: 'SELF',     label: 'Yourself', color: '#389f72', tint: 'rgba(56,159,114,0.16)',  acts: ['SELF_MAILBOX'] },
+      { id: 'SPON',     label: 'Sponsor',  color: '#3e76b6', tint: 'rgba(62,118,182,0.16)',  acts: ['SPONSOR_1', 'SPONSOR_2', 'SPONSOR_3'] }
     ];
 
     const state = {
@@ -836,8 +1742,8 @@
 
     function resolveStage(earned) {
       const pts = Number(earned || 0);
-      if (pts >= 100) return 'ครบทุกเฉด';
-      if (pts >= 60) return 'ปลดล็อกสิทธิ์แล้ว';
+      if (pts >= 100) return 'สำรวจครบแล้ว';
+      if (pts >= 60) return 'พร้อมจอง Expert';
       if (pts >= 30) return 'กำลังสำรวจ';
       return 'เริ่มต้น';
     }
@@ -858,6 +1764,23 @@
 
     function togglePdpa(show) { $('pdpaModal').classList.toggle('hidden', !show); }
 
+    let confirmResolver = null;
+    function askConfirm(title, message, okLabel = 'ยืนยัน') {
+      $('confirmTitle').textContent = title;
+      $('confirmMsg').textContent = message;
+      $('confirmOkBtn').textContent = okLabel;
+      $('confirmModal').classList.remove('hidden');
+      return new Promise(resolve => { confirmResolver = resolve; });
+    }
+    function closeConfirm(result) {
+      $('confirmModal').classList.add('hidden');
+      if (confirmResolver) {
+        const fn = confirmResolver;
+        confirmResolver = null;
+        fn(Boolean(result));
+      }
+    }
+
     function canSendToChat() {
       if (state.preview) return false;
       try {
@@ -873,36 +1796,50 @@
         type: 'flex',
         altText: 'บัตรเข้างาน Shift Your Shade รหัส ' + code,
         contents: {
-          type: 'bubble', size: 'kilo',
+          type: 'bubble',
+          size: 'kilo',
           header: {
-            type: 'box', layout: 'vertical', backgroundColor: '#080a0f', paddingAll: '18px',
+            type: 'box',
+            layout: 'vertical',
+            backgroundColor: '#0e0e10',
+            paddingAll: '18px',
             contents: [
-              { type: 'text', text: 'SHIFT YOUR SHADE · 30 JAN 2027', size: 'xxs', color: '#94a3b8', weight: 'bold' },
-              { type: 'text', text: 'ลงทะเบียนสำเร็จแล้ว', size: 'lg', color: '#f8fafc', weight: 'bold', margin: 'sm' },
-              { type: 'text', text: 'รหัส ' + code, size: 'md', color: '#c4b5fd', weight: 'bold', margin: 'xs' }
+              { type: 'text', text: 'CASE OF THAMMASAT · 30 JAN 2027', size: 'xxs', color: '#9e9b95', weight: 'bold' },
+              { type: 'text', text: 'Shift Your Shade', size: 'xl', color: '#f5f3ef', weight: 'bold', margin: 'sm' },
+              { type: 'text', text: 'รหัสผู้เข้าร่วม ' + code, size: 'sm', color: '#d6d3cd', margin: 'xs' }
             ]
           },
           body: {
-            type: 'box', layout: 'vertical', backgroundColor: '#0f131d', paddingAll: '18px', spacing: 'sm',
+            type: 'box',
+            layout: 'vertical',
+            backgroundColor: '#18181c',
+            paddingAll: '18px',
+            spacing: 'sm',
             contents: [
               { type: 'box', layout: 'horizontal', contents: [
-                { type: 'text', text: 'ชื่อเล่น', size: 'sm', color: '#94a3b8', flex: 2 },
-                { type: 'text', text: String(p.nickname || p.fullName || '-').slice(0, 40), size: 'sm', color: '#f8fafc', weight: 'bold', align: 'end', flex: 4, wrap: true }
+                { type: 'text', text: 'ชื่อเล่น', size: 'sm', color: '#9e9b95', flex: 2 },
+                { type: 'text', text: String(p.nickname || p.fullName || '-').slice(0, 40), size: 'sm', color: '#f5f3ef', weight: 'bold', align: 'end', flex: 4, wrap: true }
               ]},
               { type: 'box', layout: 'horizontal', contents: [
-                { type: 'text', text: 'คณะ/สังกัด', size: 'sm', color: '#94a3b8', flex: 2 },
-                { type: 'text', text: String(p.faculty || '-').slice(0, 60), size: 'sm', color: '#f8fafc', align: 'end', flex: 4, wrap: true }
+                { type: 'text', text: 'คณะ/สังกัด', size: 'sm', color: '#9e9b95', flex: 2 },
+                { type: 'text', text: String(p.faculty || '-').slice(0, 60), size: 'sm', color: '#f5f3ef', align: 'end', flex: 4, wrap: true }
               ]},
               { type: 'box', layout: 'horizontal', contents: [
-                { type: 'text', text: 'สถานะ', size: 'sm', color: '#94a3b8', flex: 2 },
-                { type: 'text', text: p.checkedIn ? 'เช็กอินแล้ว' : 'รอเช็กอินหน้างาน', size: 'sm', color: p.checkedIn ? '#10b981' : '#f97316', weight: 'bold', align: 'end', flex: 4 }
+                { type: 'text', text: 'สถานะ', size: 'sm', color: '#9e9b95', flex: 2 },
+                { type: 'text', text: p.checkedIn ? 'เช็กอินแล้ว' : 'รอเช็กอินหน้างาน', size: 'sm', color: p.checkedIn ? '#389f72' : '#e27437', weight: 'bold', align: 'end', flex: 4 }
               ]}
             ]
           },
           footer: {
-            type: 'box', layout: 'vertical', backgroundColor: '#080a0f', paddingAll: '12px',
+            type: 'box',
+            layout: 'vertical',
+            backgroundColor: '#0e0e10',
+            paddingAll: '12px',
             contents: [{
-              type: 'button', style: 'primary', color: '#be123c', height: 'sm',
+              type: 'button',
+              style: 'primary',
+              color: '#7e1422',
+              height: 'sm',
               action: { type: 'uri', label: 'เปิดบัตรเข้างาน', uri: 'https://liff.line.me/' + LIFF_ID }
             }]
           }
@@ -913,16 +1850,16 @@
     async function sendReceiptToChat(silent = false) {
       if (state.preview || !state.profile) return false;
       if (!canSendToChat()) {
-        if (!silent) showToast('ใช้ได้เฉพาะเมื่อเปิดจากแชต LINE OA @152rmnfm', '');
+        if (!silent) showToast('ส่งเข้าแชตได้เมื่อเปิดผ่านแชต LINE OA @152rmnfm เท่านั้น', '');
         return false;
       }
       try {
         await liff.sendMessages([buildReceiptFlex(state.profile)]);
         state.receiptSent = true;
-        if (!silent) showToast('ส่งการ์ดบัตรเข้าแชต LINE เรียบร้อยแล้ว', 'ok');
+        if (!silent) showToast('ส่งบัตรเข้าแชต LINE เรียบร้อยแล้ว', 'ok');
         return true;
       } catch (e) {
-        if (!silent) showToast('ส่งเข้าแชตไม่สำเร็จ เช็กสิทธิ์ chat_message.write ใน LINE Developers', 'err');
+        if (!silent) showToast('ส่งเข้าแชตไม่สำเร็จ กรุณาแคปหน้าจอบัตรนี้เก็บไว้แทนนะ', 'err');
         return false;
       }
     }
@@ -930,15 +1867,17 @@
     function renderFaqContent() {
       const cfg = state.config || {};
       const items = [
-        ['ลงทะเบียนเสร็จแล้วต้องทำยังไงต่อ?', 'เปิดดูบัตรเข้างานและ QR Code ได้ตลอดเวลาในแชต LINE OA @152rmnfm แล้วโชว์ให้สตาฟเช็กอินหน้างาน'],
-        ['สะสมแต้มในงานยังไงบ้าง?', `เช็กอินเข้าโซนกิจกรรม และสแกน QR Connect กับเพื่อน (+${cfg.connectPoints || 10} แต้มทั้งสองฝ่าย, คนละสี +${cfg.diffShadeBonus || 5} แต้ม, สูงสุด ${cfg.connectPaidCap || 10} คนแรก)`],
-        ['ระดับความคืบหน้ามีอะไรบ้าง?', 'เริ่มต้น (0-29 แต้ม), กำลังสำรวจ (30-59 แต้ม), ปลดล็อกสิทธิ์แล้ว (60-99 แต้ม) และครบทุกเฉด (100+ แต้ม)'],
-        ['จองรอบ Expert ต้องใช้กี่แต้ม?', `ใช้ ${cfg.expertCost || 60} แต้ม และ Connect อย่างน้อย ${cfg.expertMinConnect || 0} คน`],
-        ['พบปัญหาการใช้งาน?', 'ทักแชต LINE OA @152rmnfm หรือติดต่อสตาฟจุดลงทะเบียนหน้างาน']
+        ['ลงทะเบียนเสร็จแล้วต้องทำอย่างไรต่อ?', 'กลับมาเปิดดูบัตรและ QR Code ได้ตลอดผ่านเมนูในแชต LINE OA @152rmnfm และนำมาให้ทีมงานสแกนเช็กอินในวันงาน'],
+        ['สะสมแต้มในงานได้จากไหนบ้าง?', `ร่วมกิจกรรมตามจุดต่าง ๆ ในงาน และสแกน QR Connect กับเพื่อน (+${cfg.connectPoints || 10} แต้มทั้งสองฝ่าย ถ้าเฉดสีต่างกันรับเพิ่ม +${cfg.diffShadeBonus || 5} แต้ม สูงสุด ${cfg.connectPaidCap || 10} คนแรก)`],
+        ['ต้องมีกี่แต้มถึงจะจองคุยกับ Expert ได้?', `ใช้ ${cfg.expertCost || 60} แต้ม และ Connect กับเพื่อนอย่างน้อย ${cfg.expertMinConnect || 0} คน`],
+        ['ติดปัญหาการใช้งานติดต่อใคร?', 'ทักแชต LINE OA @152rmnfm หรือสอบถามทีมงานประจำจุดลงทะเบียนหน้างานได้เลย']
       ];
       $('faqBody').innerHTML = items.map(([q, a]) => `<div class="faq-item"><p class="faq-q">${esc(q)}</p><p class="faq-a">${esc(a)}</p></div>`).join('');
     }
-    function toggleFaq(show) { if (show) renderFaqContent(); $('faqModal').classList.toggle('hidden', !show); }
+    function toggleFaq(show) {
+      if (show) renderFaqContent();
+      $('faqModal').classList.toggle('hidden', !show);
+    }
 
     function showNotice(title, msg) {
       ['bootView', 'regView', 'mainView', 'bottomNav'].forEach(id => $(id).classList.add('hidden'));
@@ -960,6 +1899,7 @@
       return val;
     }
 
+    /* Preview Mode helpers */
     function buildPreviewShadeChips() {
       $('pvShadeChips').innerHTML = Object.keys(SHADE_META).map(k => {
         const m = SHADE_META[k];
@@ -974,6 +1914,7 @@
       syncPreviewActiveChips('reg');
       ['bootView', 'mainView', 'bottomNav', 'noticeView'].forEach(id => $(id).classList.add('hidden'));
       $('regView').classList.remove('hidden');
+      goRegStep(1);
     }
     function setPreviewShade(k) {
       state.previewShade = k;
@@ -989,15 +1930,20 @@
         full:  { checkedIn: true, currentRays: 55, totalEarned: 115, identityShade: state.previewShade, connectCount: 5, litActs: { CHECKIN: true, IDENTITY: true, GAME_PITCH: true, GAME_PERSONA: true, GAME_FAILFIX: true, SELF_MAILBOX: true, SPONSOR_1: true }, friends: [{ nickname: 'มิ้นท์', shadeCode: 'SS014', faculty: 'คณะพาณิชยศาสตร์และการบัญชี', yearLevel: 'ชั้นปี 3', identityShade: 'BLUE', igContact: 'IG: @mint.tbs' }], redemptions: [{ houseCode: 'A', slotId: 'R1', redeemId: 'EX-209', cost: 60, status: 'ENTERED' }] }
       };
       const p = presets[key] || presets.full;
-      state.profile = { nickname: 'ดอร่า (Preview)', fullName: 'ตัวอย่าง ผู้เข้าร่วม', faculty: 'คณะพาณิชยศาสตร์และการบัญชี', shadeCode: 'SS001', ...p };
+      state.profile = { nickname: 'ดอร่า', fullName: 'ตัวอย่าง ผู้เข้าร่วม', faculty: 'คณะพาณิชยศาสตร์และการบัญชี', shadeCode: 'SS001', ...p };
       syncPreviewActiveChips(key);
       renderMainApp();
     }
     function exitPreview() { window.location.href = window.location.origin + window.location.pathname; }
 
+    /* API */
     async function apiPost(payload, retry = 1) {
-      const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
-      if (!res.ok) throw new Error('เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ กรุณาลองใหม่อีกครั้ง');
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error('เชื่อมต่อระบบไม่ได้ในขณะนี้ กรุณาลองใหม่อีกครั้ง');
       const data = await res.json();
       if (data && data.status === 'busy' && retry > 0) {
         await new Promise(r => setTimeout(r, 2000));
@@ -1006,8 +1952,10 @@
       return data;
     }
 
+    /* Form Setup & Validation */
     function initStaticForm() {
-      $('fTuFaculty').innerHTML = '<option value="">เลือกคณะ / สถาบัน / วิทยาลัย</option>' + TU_FACULTIES.map(f => `<option value="${esc(f)}">${esc(f)}</option>`).join('');
+      $('fTuFaculty').innerHTML = '<option value="">เลือกคณะ / สถาบัน / วิทยาลัย</option>' +
+        TU_FACULTIES.map(f => `<option value="${esc(f)}">${esc(f)}</option>`).join('');
       document.querySelectorAll('#groupPicker .choice-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('#groupPicker .choice-btn').forEach(b => b.classList.remove('selected'));
@@ -1043,14 +1991,15 @@
     function showRegErr(msg) {
       const el = $('regErr');
       if (!msg) { el.classList.add('hidden'); return; }
-      el.textContent = msg; el.classList.remove('hidden');
+      el.textContent = msg;
+      el.classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     function validateStep1() {
-      if (!$('cPdpa').checked) return 'กรุณาติ๊กยินยอมนโยบายความเป็นส่วนตัว (PDPA) ด้านบนสุด';
-      if (!$('cPhoto').checked) return 'กรุณาติ๊กยินยอมการบันทึกภาพและวิดีโอด้านบนสุด';
+      if (!$('cPdpa').checked) return 'กรุณากดยินยอมการใช้ข้อมูลส่วนบุคคลด้านบนก่อนดำเนินการต่อ';
+      if (!$('cPhoto').checked) return 'กรุณากดรับทราบการบันทึกภาพและวิดีโอด้านบนก่อนดำเนินการต่อ';
       if (!$('fTitle').value) return 'กรุณาเลือกคำนำหน้า';
-      if (!$('fFullName').value.trim()) return 'กรุณากรอกชื่อ-สกุล';
+      if (!$('fFullName').value.trim()) return 'กรุณากรอกชื่อ-นามสกุล';
       if (!$('fNickname').value.trim()) return 'กรุณากรอกชื่อเล่น';
       const isTU = state.group === 'นักศึกษามหาวิทยาลัยธรรมศาสตร์';
       const isOther = state.group === 'นักศึกษามหาวิทยาลัยอื่น ๆ';
@@ -1068,7 +2017,7 @@
         return 'กรุณาระบุหน่วยงานที่สังกัด';
       }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('fEmail').value.trim())) return 'กรุณากรอกอีเมลให้ถูกต้อง';
-      if (!/^0\d{8,9}$/.test($('fPhone').value.replace(/\D/g, ''))) return 'กรุณากรอกเบอร์โทรศัพท์ 9-10 หลัก (ขึ้นต้นด้วย 0)';
+      if (!/^0\d{8,9}$/.test($('fPhone').value.replace(/\D/g, ''))) return 'กรุณากรอกเบอร์โทรศัพท์ 9-10 หลักที่ขึ้นต้นด้วย 0';
       return '';
     }
     function renderStep3Summary() {
@@ -1076,7 +2025,7 @@
       const isOther = state.group === 'นักศึกษามหาวิทยาลัยอื่น ๆ';
       const rows = [
         ['ประเภทผู้เข้าร่วม', state.group],
-        ['ชื่อ-สกุล', $('fTitle').value + ' ' + $('fFullName').value.trim()],
+        ['ชื่อ-นามสกุล', $('fTitle').value + ' ' + $('fFullName').value.trim()],
         ['ชื่อเล่น', $('fNickname').value.trim()],
         ['สังกัด', isTU ? 'มหาวิทยาลัยธรรมศาสตร์' : (isOther ? $('fInstitution').value.trim() : $('fOrg').value.trim())]
       ];
@@ -1090,14 +2039,14 @@
       rows.push(['อีเมล', $('fEmail').value.trim()], ['เบอร์โทรศัพท์', $('fPhone').value.replace(/\D/g, '')]);
       if ($('fIg').value.trim()) rows.push(['Instagram', $('fIg').value.trim()]);
       if ($('fLineId').value.trim()) rows.push(['LINE ID', $('fLineId').value.trim()]);
-      rows.push(['แบบสอบถาม (Q1-Q6)', 'ตอบครบ 6 ข้อ'], ['แชร์ช่องทาง Connect', $('cShare').checked ? 'ยินยอมแสดง' : 'ไม่แสดง']);
+      rows.push(['คำถามก่อนเริ่มงาน', 'ตอบครบ 6 ข้อ'], ['แสดงช่องทางเมื่อ Connect', $('cShare').checked ? 'แสดง' : 'ไม่แสดง']);
       $('regSummary').innerHTML = rows.map(([k, v]) => `<div class="summary-row"><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span></div>`).join('');
     }
     function goRegStep(step) {
       showRegErr('');
       if (step === 2) { const err = validateStep1(); if (err) return showRegErr(err); }
       if (step === 3) {
-        for (let i = 1; i <= 6; i++) if (!state.answers['q' + i]) return showRegErr('กรุณาตอบคำถามข้อ ' + i);
+        for (let i = 1; i <= 6; i++) if (!state.answers['q' + i]) return showRegErr('กรุณาตอบคำถามข้อ ' + i + ' ให้ครบก่อนนะครับ');
         renderStep3Summary();
       }
       [1, 2, 3].forEach(n => {
@@ -1107,7 +2056,10 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     async function submitRegistration() {
-      if (state.preview) { showToast('โหมด Preview ไม่มีการบันทึกจริง', ''); return applyPreviewPreset('white'); }
+      if (state.preview) {
+        showToast('โหมด Preview ไม่มีการบันทึกข้อมูลจริง', '');
+        return applyPreviewPreset('white');
+      }
       showRegErr('');
       const err = validateStep1();
       if (err) { showRegErr(err); return goRegStep(1); }
@@ -1135,13 +2087,38 @@
           q1: state.answers.q1, q2: state.answers.q2, q3: state.answers.q3,
           q4: state.answers.q4, q5: state.answers.q5, q6: state.answers.q6
         });
-        if (!res.ok) return showRegErr(res.message || 'บันทึกข้อมูลไม่สำเร็จ');
+        if (!res.ok) return showRegErr(res.message || 'บันทึกข้อมูลไม่สำเร็จ กรุณาลองอีกครั้ง');
         state.profile = res.profile;
         state.justRegistered = true;
         const sent = await sendReceiptToChat(true);
         renderMainApp();
-        showToast(sent ? 'ลงทะเบียนสำเร็จ และส่งการ์ดบัตรเข้าแชต LINE แล้ว' : 'ลงทะเบียนสำเร็จแล้ว รหัส ' + state.profile.shadeCode, 'ok');
-      } catch (e) { showRegErr(e.message || 'เกิดข้อผิดพลาดในการเชื่อมต่อ'); } finally { setBusy(false); }
+        showToast(sent ? 'ลงทะเบียนสำเร็จ และส่งบัตรเข้าแชต LINE แล้ว' : 'ลงทะเบียนสำเร็จแล้ว รหัส ' + state.profile.shadeCode, 'ok');
+      } catch (e) {
+        showRegErr(e.message || 'เกิดข้อผิดพลาดในการเชื่อมต่อ');
+      } finally {
+        setBusy(false);
+      }
+    }
+
+    /* Main Participant App Rendering */
+    function renderBadgeAccent(shadeKey) {
+      const el = $('ticketAccentLine');
+      const sm = SHADE_META[shadeKey];
+      if (sm) {
+        el.style.display = 'block';
+        el.style.background = sm.color;
+        el.innerHTML = '';
+      } else {
+        el.style.display = 'grid';
+        el.style.background = 'none';
+        el.innerHTML =
+          '<span style="background:var(--crimson);"></span>' +
+          '<span style="background:var(--orange);"></span>' +
+          '<span style="background:var(--yellow);"></span>' +
+          '<span style="background:var(--green);"></span>' +
+          '<span style="background:var(--blue);"></span>' +
+          '<span style="background:var(--purple);"></span>';
+      }
     }
 
     function renderMainApp() {
@@ -1152,8 +2129,8 @@
       const p = state.profile, cfg = state.config || {}, goal = Number(cfg.expertCost || 60);
       if (state.justRegistered) {
         $('regSuccessDetail').textContent = state.receiptSent
-          ? `บันทึกข้อมูลเรียบร้อย (รหัส ${p.shadeCode}) ส่งการ์ดบัตรเข้าแชต LINE OA @152rmnfm ให้แล้ว`
-          : `บันทึกข้อมูลเรียบร้อย (รหัส ${p.shadeCode}) แคปหน้าจอบัตรนี้เก็บไว้ หรือเปิดซ้ำจากแชต LINE OA @152rmnfm`;
+          ? `รหัสผู้เข้าร่วมของคุณคือ ${p.shadeCode} ส่งบัตรเข้าแชต LINE OA @152rmnfm ให้แล้ว`
+          : `รหัสผู้เข้าร่วมของคุณคือ ${p.shadeCode} แคปหน้าจอเก็บไว้ หรือเปิดดูซ้ำผ่าน LINE OA @152rmnfm ได้ตลอด`;
         $('regSuccessBanner').classList.remove('hidden');
       }
 
@@ -1161,21 +2138,28 @@
       $('pFaculty').textContent = p.faculty || '-';
       $('pCode').textContent = p.shadeCode;
       $('pCheckinBadge').innerHTML = p.checkedIn
-        ? '<span class="ticket-status checked">เช็กอินแล้ว</span>'
-        : '<span class="ticket-status pending">รอเช็กอิน</span>';
+        ? '<span class="badge-status checked">เช็กอินแล้ว</span>'
+        : '<span class="badge-status pending">รอเช็กอิน</span>';
       $('pCurrentRays').textContent = p.currentRays;
       $('pStage').textContent = resolveStage(p.totalEarned);
-      $('pGoalHint').textContent = `แลก Expert: ${goal} แต้ม`;
+      $('pGoalHint').textContent = `จอง Expert ใช้ ${goal} แต้ม`;
       $('pProgress').style.width = Math.min(100, Math.round((Number(p.totalEarned || 0) / 100) * 100)) + '%';
       $('pEarned').textContent = p.totalEarned;
       $('pConnects').textContent = p.connectCount;
 
       const sm = SHADE_META[p.identityShade];
       $('pShadeText').innerHTML = sm ? `<span class="shade-chip" style="background:${sm.color};"></span>${esc(sm.label)}` : 'รอผล';
-      $('ticketAccentLine').style.background = sm ? sm.color : 'var(--prism)';
+      renderBadgeAccent(p.identityShade);
 
       $('qrCanvas').innerHTML = '';
-      new QRCode($('qrCanvas'), { text: 'SYS:' + p.shadeCode, width: 168, height: 168, colorDark: '#080a0f', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
+      new QRCode($('qrCanvas'), {
+        text: 'SYS:' + p.shadeCode,
+        width: 168,
+        height: 168,
+        colorDark: '#0e0e10',
+        colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.M
+      });
       $('btnSendReceipt').classList.toggle('hidden', !canSendToChat());
 
       const lit = p.litActs || {};
@@ -1183,8 +2167,8 @@
       $('spectrumBar').innerHTML = SPECTRUM_ITEMS.map(item => {
         const isLit = item.acts.some(a => lit[a]);
         if (isLit) litCount++;
-        const stylePill = isLit ? `border-color:${item.color};background:${item.tint};box-shadow:0 0 12px ${item.glow};` : '';
-        const styleDot = isLit ? `background:${item.color};box-shadow:0 0 8px ${item.glow};` : '';
+        const stylePill = isLit ? `border-color:${item.color};background:${item.tint};` : '';
+        const styleDot = isLit ? `background:${item.color};border-color:${item.color};` : '';
         return `<div class="spec-pill ${isLit ? 'lit' : ''}" style="${stylePill}"><div class="spec-dot" style="${styleDot}"></div><div>${esc(item.label)}</div></div>`;
       }).join('');
       $('pLitCount').textContent = `${litCount} / 7`;
@@ -1195,18 +2179,18 @@
       const friends = p.friends || [];
       $('netCountBadge').textContent = friends.length + ' คน';
       $('friendsList').innerHTML = friends.length === 0
-        ? '<p class="muted" style="text-align:center;padding:12px 0;margin:0;">ยังไม่มีรายชื่อที่ Connect</p>'
+        ? '<p class="muted" style="text-align:center;padding:16px 0;margin:0;">ยังไม่มีรายชื่อที่ Connect กัน</p>'
         : friends.map(f => {
             const fsm = SHADE_META[f.identityShade];
             const dot = fsm ? `<span class="shade-chip" style="background:${fsm.color};"></span>${esc(fsm.label)}` : '';
-            return `<div class="list-item"><div class="info"><div class="title">${esc(f.nickname)} <span class="caption num">${esc(f.shadeCode)}</span></div><div class="sub">${esc(f.faculty)}${f.yearLevel && f.yearLevel !== '-' ? ' · ' + esc(f.yearLevel) : ''}${dot ? ' · ' + dot : ''}</div>${f.igContact ? `<div class="sub" style="color:var(--text);font-weight:500;">${esc(f.igContact)}</div>` : ''}</div></div>`;
+            return `<div class="list-item"><div class="info"><div class="title">${esc(f.nickname)} <span class="caption num">${esc(f.shadeCode)}</span></div><div class="sub">${esc(f.faculty)}${f.yearLevel && f.yearLevel !== '-' ? ' · ' + esc(f.yearLevel) : ''}${dot ? ' · ' + dot : ''}</div>${f.igContact ? `<div class="sub" style="color:var(--text-soft);font-weight:500;">${esc(f.igContact)}</div>` : ''}</div></div>`;
           }).join('');
 
-      $('expertRuleText').textContent = `ใช้ ${goal} แต้ม และ Connect อย่างน้อย ${cfg.expertMinConnect || 0} คน เพื่อแลกสิทธิ์เข้าคุยกับ Expert`;
+      $('expertRuleText').textContent = `ใช้ ${goal} แต้ม และ Connect อย่างน้อย ${cfg.expertMinConnect || 0} คน เพื่อแลกรอบพูดคุย`;
       const reds = p.redemptions || [];
       $('myTickets').innerHTML = reds.length === 0
-        ? '<p class="muted" style="margin:0;">ยังไม่มีรายการจอง</p>'
-        : reds.map(r => `<div class="redeem-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><strong style="font-size:15px;">บ้าน ${esc(r.houseCode)} (${esc(r.slotId)})</strong><span class="badge ${r.status === 'ENTERED' ? 'ok' : ''}">${r.status === 'ENTERED' ? 'เข้าคุยแล้ว' : 'พร้อมแสดง'}</span></div><div class="caption num" style="margin-top:4px;">รหัสสิทธิ์: <strong style="color:var(--text);">${esc(r.redeemId)}</strong> · ใช้ไป ${r.cost} แต้ม</div></div>`).join('');
+        ? '<p class="muted" style="margin:0;">ยังไม่มีรอบที่จองไว้</p>'
+        : reds.map(r => `<div class="redeem-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><strong style="font-size:14.5px;">บ้าน ${esc(r.houseCode)} (${esc(r.slotId)})</strong><span class="pill ${r.status === 'ENTERED' ? 'ok' : ''}">${r.status === 'ENTERED' ? 'เข้าคุยแล้ว' : 'พร้อมแสดง'}</span></div><div class="caption num" style="margin-top:4px;">รหัสสิทธิ์ <strong style="color:var(--text);">${esc(r.redeemId)}</strong> · ใช้ไป ${r.cost} แต้ม</div></div>`).join('');
     }
 
     function switchTab(name) {
@@ -1217,7 +2201,7 @@
     }
     function openIdentityTest() {
       const url = (state.config && state.config.identityTestUrl) || '';
-      if (!url) return showToast('Identity Test จะเปิดให้ทำในช่วง Session 2', '');
+      if (!url) return showToast('แบบทดสอบนี้จะเปิดให้ทำพร้อมกันภายในงาน', '');
       const target = `${url}${url.includes('?') ? '&' : '?'}userId=${encodeURIComponent(state.userId)}&shadeCode=${encodeURIComponent(state.profile.shadeCode)}`;
       if (typeof liff !== 'undefined' && liff.isInClient()) liff.openWindow({ url: target, external: false });
       else window.open(target, '_blank');
@@ -1231,10 +2215,14 @@
     async function startScanConnect() {
       if (state.preview) return showToast('โหมด Preview ไม่สามารถเปิดกล้องได้', '');
       try {
-        if (!liff.isInClient() || typeof liff.scanCodeV2 !== 'function') return showToast('เปิดในแอป LINE เพื่อใช้กล้อง หรือกรอกรหัส SS0xx ด้านล่าง', '');
+        if (!liff.isInClient() || typeof liff.scanCodeV2 !== 'function') {
+          return showToast('เปิดผ่านแอป LINE เพื่อสแกน หรือกรอกรหัส SS0xx ด้านล่างแทนได้เลย', '');
+        }
         const res = await liff.scanCodeV2();
         if (res && res.value) await doConnect(res.value);
-      } catch (e) { showToast('ยกเลิกการสแกน กรอกรหัสแทนได้เลย', ''); }
+      } catch (e) {
+        showToast('ยกเลิกการสแกน กรอกรหัสเพื่อนแทนได้ด้านล่าง', '');
+      }
     }
     async function submitManualConnect() {
       const val = $('manualCodeInput').value.trim();
@@ -1242,7 +2230,7 @@
       await doConnect(val);
     }
     async function doConnect(targetCode) {
-      if (state.preview) return showToast('โหมด Preview ไม่มีการบันทึกจริง', '');
+      if (state.preview) return showToast('โหมด Preview ไม่มีการบันทึกข้อมูลจริง', '');
       setBusy(true, 'กำลังเชื่อมต่อ...');
       try {
         const res = await apiPost({ action: 'connect', userId: state.userId, targetCode });
@@ -1250,12 +2238,16 @@
         $('manualCodeInput').value = '';
         state.profile = res.profile;
         renderMainApp();
-        showToast(res.raysEarned > 0 ? `Connect กับ ${res.friend.nickname} สำเร็จ (+${res.raysEarned} แต้ม)` : `เพิ่ม ${res.friend.nickname} ในรายชื่อแล้ว`, 'ok');
-      } catch (e) { showToast(e.message || 'เกิดข้อผิดพลาด', 'err'); } finally { setBusy(false); }
+        showToast(res.raysEarned > 0 ? `Connect กับ ${res.friend.nickname} แล้ว (+${res.raysEarned} แต้ม)` : `เพิ่ม ${res.friend.nickname} ในรายชื่อแล้ว`, 'ok');
+      } catch (e) {
+        showToast(e.message || 'เกิดข้อผิดพลาด', 'err');
+      } finally {
+        setBusy(false);
+      }
     }
     async function loadSlots() {
       if (state.preview) {
-        $('slotsList').innerHTML = `<div class="list-item"><div class="info"><div class="title">บ้าน A (ตัวอย่าง)</div><div class="sub num">13:30 - 14:00 · ใช้ 60 แต้ม · ว่าง 4/6 ที่</div></div><button type="button" class="btn btn-primary btn-sm" onclick="showToast('โหมด Preview','')">แลกสิทธิ์</button></div>`;
+        $('slotsList').innerHTML = `<div class="list-item"><div class="info"><div class="title">บ้าน A (ตัวอย่างรอบพูดคุย)</div><div class="sub num">13:30 - 14:00 · ใช้ 60 แต้ม · ว่าง 4/6 ที่</div></div><button type="button" class="btn btn-primary btn-sm" onclick="showToast('โหมด Preview ไม่มีการจองจริง','')">จองรอบนี้</button></div>`;
         return;
       }
       $('slotsList').innerHTML = '<div class="muted">กำลังอัปเดตที่นั่งว่าง...</div>';
@@ -1265,19 +2257,27 @@
         const slots = res.slots || [];
         $('slotsList').innerHTML = slots.length === 0
           ? '<div class="muted">ยังไม่มีรอบที่เปิดให้จองในขณะนี้</div>'
-          : slots.map(s => `<div class="list-item"><div class="info"><div class="title">${esc(s.houseName)}</div><div class="sub num">${esc(s.roundLabel)} · ใช้ ${s.costRays} แต้ม · ว่าง <strong>${s.seatsLeft}/${s.capacity}</strong> ที่</div></div><button type="button" class="btn ${s.seatsLeft <= 0 ? 'btn-secondary' : 'btn-primary'} btn-sm" ${s.seatsLeft <= 0 ? 'disabled' : ''} onclick="redeemSlot('${esc(s.slotId)}','${esc(s.houseName)}','${esc(s.roundLabel)}',${s.costRays})">${s.seatsLeft <= 0 ? 'เต็มแล้ว' : 'แลกสิทธิ์'}</button></div>`).join('');
-      } catch (e) { $('slotsList').innerHTML = '<div class="muted">โหลดรอบว่างไม่สำเร็จ กดรีเฟรชใหม่อีกครั้ง</div>'; }
+          : slots.map(s => `<div class="list-item"><div class="info"><div class="title">${esc(s.houseName)}</div><div class="sub num">${esc(s.roundLabel)} · ใช้ ${s.costRays} แต้ม · ว่าง <strong>${s.seatsLeft}/${s.capacity}</strong> ที่</div></div><button type="button" class="btn ${s.seatsLeft <= 0 ? 'btn-secondary' : 'btn-primary'} btn-sm" ${s.seatsLeft <= 0 ? 'disabled' : ''} onclick="redeemSlot('${esc(s.slotId)}','${esc(s.houseName)}','${esc(s.roundLabel)}',${s.costRays})">${s.seatsLeft <= 0 ? 'เต็มแล้ว' : 'จองรอบนี้'}</button></div>`).join('');
+      } catch (e) {
+        $('slotsList').innerHTML = '<div class="muted">โหลดรอบว่างไม่สำเร็จ กดอัปเดตใหม่อีกครั้ง</div>';
+      }
     }
     async function redeemSlot(slotId, name, round, cost) {
-      if (!confirm(`ยืนยันใช้ ${cost} แต้ม จองรอบ ${name} (${round})?`)) return;
-      setBusy(true, 'กำลังจองรอบคุยกับ Expert...');
+      const ok = await askConfirm('ยืนยันการจองรอบ', `ใช้ ${cost} แต้ม เพื่อจอง ${name} รอบ ${round} ใช่ไหม?`, 'ยืนยันจอง');
+      if (!ok) return;
+      setBusy(true, 'กำลังจองรอบพูดคุย...');
       try {
         const res = await apiPost({ action: 'redeem_expert', userId: state.userId, slotId });
-        if (!res.ok) { showToast(res.message || 'แลกสิทธิ์ไม่ได้', 'err'); return loadSlots(); }
+        if (!res.ok) { showToast(res.message || 'จองสิทธิ์ไม่สำเร็จ', 'err'); return loadSlots(); }
         state.profile = res.profile;
-        renderMainApp(); loadSlots();
+        renderMainApp();
+        loadSlots();
         showToast(`จองสิทธิ์สำเร็จ รหัส ${res.redeemId}`, 'ok');
-      } catch (e) { showToast(e.message || 'เกิดข้อผิดพลาด', 'err'); } finally { setBusy(false); }
+      } catch (e) {
+        showToast(e.message || 'เกิดข้อผิดพลาด', 'err');
+      } finally {
+        setBusy(false);
+      }
     }
 
     async function bootstrap() {
@@ -1288,7 +2288,7 @@
         state.preview = true;
         buildPreviewShadeChips();
         $('previewBar').classList.remove('hidden');
-        return applyPreviewPreset('full');
+        return openPreviewReg();
       }
 
       try {
@@ -1304,21 +2304,23 @@
           apiPost({ action: 'get_public_config', regMode: state.regMode }),
           apiPost({ action: 'get_profile', userId: state.userId })
         ]);
-        if (!cfgRes.ok) throw new Error('ไม่สามารถโหลดการตั้งค่าโครงการได้');
+        if (!cfgRes.ok) throw new Error('ไม่สามารถโหลดข้อมูลโครงการได้');
         state.config = cfgRes.config;
-        $('pdpaVerText').textContent = 'เวอร์ชันเอกสาร: ' + (state.config.pdpaVersion || 'v1.0');
+        $('pdpaVerText').textContent = 'เวอร์ชันเอกสาร ' + (state.config.pdpaVersion || 'v1.0');
 
         if (profRes.ok && profRes.registered && profRes.profile) {
           state.profile = profRes.profile;
           return renderMainApp();
         }
-        if (!state.config.regOpen) return showNotice('ปิดรับลงทะเบียน', state.config.regStatusMessage || 'ขณะนี้ยังไม่เปิดรับลงทะเบียน');
+        if (!state.config.regOpen) {
+          return showNotice('ปิดรับลงทะเบียน', state.config.regStatusMessage || 'ขณะนี้ยังไม่เปิดรับลงทะเบียน');
+        }
 
         $('grpOtherUni').classList.toggle('hidden', !state.config.allowNonTu);
         $('grpGeneral').classList.toggle('hidden', !state.config.allowNonTu);
         const isWalkin = state.config.regType === 'WALK_IN';
-        $('regModeBadge').textContent = isWalkin ? 'ลงทะเบียนหน้างาน (Walk-in)' : 'ลงทะเบียนล่วงหน้า (Pre-Reg)';
-        $('regModeBadge').className = 'badge ' + (isWalkin ? 'warn' : 'accent');
+        $('regModeBadge').textContent = isWalkin ? 'ลงทะเบียนหน้างาน' : 'ลงทะเบียนล่วงหน้า';
+        $('regModeBadge').className = 'pill ' + (isWalkin ? 'warn' : 'accent');
 
         $('bootView').classList.add('hidden');
         $('regView').classList.remove('hidden');
