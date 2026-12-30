@@ -63,18 +63,18 @@
       overflow-x: hidden;
     }
 
-    /* Directional editorial poster wash (COT crimson + soft spectral hint) */
+    /* Directional editorial poster wash (deeper COT crimson fading to obsidian + soft spectral hint) */
     .hero-wash {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
-      height: 380px;
+      height: 430px;
       pointer-events: none;
       z-index: 0;
       background:
-        radial-gradient(ellipse 68% 58% at 92% 6%, rgba(125, 82, 165, 0.16) 0%, rgba(62, 118, 182, 0.10) 34%, rgba(226, 116, 55, 0.06) 62%, rgba(14, 14, 16, 0) 100%),
-        linear-gradient(180deg, rgba(126, 20, 34, 0.30) 0%, rgba(126, 20, 34, 0.11) 42%, rgba(14, 14, 16, 0) 100%);
+        radial-gradient(ellipse 64% 52% at 92% 7%, rgba(125, 82, 165, 0.14) 0%, rgba(62, 118, 182, 0.08) 36%, rgba(226, 116, 55, 0.05) 62%, rgba(14, 14, 16, 0) 100%),
+        linear-gradient(180deg, rgba(126, 20, 34, 0.46) 0%, rgba(92, 12, 22, 0.20) 40%, rgba(14, 14, 16, 0) 100%);
     }
 
     /* Subtle geometric refraction arcs behind hero */
@@ -308,15 +308,22 @@
       color: var(--text-soft);
       white-space: nowrap;
     }
+    .pill.reg-mode-pill {
+      padding: 2.5px 11px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+    }
     .pill.accent {
-      background: linear-gradient(135deg, rgba(143, 34, 50, 0.42), rgba(126, 20, 34, 0.22));
-      border-color: rgba(217, 122, 137, 0.5);
-      color: #f8dce0;
+      background: rgba(126, 20, 34, 0.44);
+      border-color: rgba(245, 243, 239, 0.34);
+      color: #f5f3ef;
     }
     .pill.warn {
-      background: linear-gradient(135deg, rgba(226, 116, 55, 0.30), rgba(226, 116, 55, 0.12));
-      border-color: rgba(240, 152, 99, 0.55);
-      color: #fce0cc;
+      background: rgba(226, 116, 55, 0.24);
+      border-color: rgba(240, 152, 99, 0.62);
+      color: #fce4d3;
     }
     .pill.ok {
       background: rgba(56, 159, 114, 0.18);
@@ -401,98 +408,123 @@
       line-height: 1.5;
     }
 
-    /* Integrated Opening Intro (Always Visible on Step 1 — No Floating Box) */
+    /* Editorial Program Index (COT CI: hairline rules, UI window chrome, sharp capsule tag, 01-04 index) */
     .intro-open {
-      margin: 0 0 20px;
+      margin: 2px 0 22px;
     }
-    .intro-strip {
+    .intro-chrome {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 0 0 9px;
+      border-bottom: 1px solid var(--line-strong);
+    }
+    .intro-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .intro-dots i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      display: block;
+    }
+    .intro-dots i:nth-child(1) { background: #a82032; }
+    .intro-dots i:nth-child(2) { background: rgba(245, 243, 239, 0.42); }
+    .intro-dots i:nth-child(3) { background: rgba(245, 243, 239, 0.16); }
+    .intro-chrome-label {
+      display: inline-flex;
+      align-items: center;
+      padding: 1.5px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 243, 239, 0.30);
+      font-family: var(--font-en);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      line-height: 1.45;
+    }
+    .intro-chrome-arrow {
+      margin-left: auto;
+      font-family: var(--font-en);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      line-height: 1;
+    }
+    .intro-meta-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px 14px;
       align-items: center;
-      padding: 9px 12px;
-      border-radius: 11px;
-      background: rgba(245, 243, 239, 0.04);
-      border: 1px solid rgba(245, 243, 239, 0.10);
-      margin-bottom: 12px;
+      gap: 4px 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 12.6px;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.005em;
     }
-    .intro-strip-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      color: var(--text-soft);
-      line-height: 1.35;
-    }
-    .intro-strip-item svg {
-      width: 14px;
-      height: 14px;
-      color: #df8291;
-      flex-shrink: 0;
+    .intro-meta-sep {
+      color: var(--muted-dim);
+      font-weight: 400;
     }
     .intro-copy {
-      margin: 0 0 12px;
+      margin: 12px 0 14px;
       font-size: 12.8px;
-      line-height: 1.58;
+      line-height: 1.6;
       color: var(--text-soft);
     }
-    .intro-zones {
+    .intro-index {
+      border-top: 1px solid var(--line);
+    }
+    .intro-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 44px 1fr;
+      align-items: start;
       gap: 8px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
     }
-    .zone-tile {
-      position: relative;
-      display: flex;
-      align-items: flex-start;
-      gap: 9px;
-      padding: 10px 10px 10px 10px;
-      border-radius: 12px;
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.035) 0%, rgba(16, 16, 20, 0.72) 100%);
-      border: 1px solid rgba(245, 243, 239, 0.09);
-      overflow: hidden;
-    }
-    .zone-tile::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: var(--z-color, var(--line-strong));
-      opacity: 0.78;
-    }
-    .zone-icon {
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
-      background: var(--z-bg, rgba(245, 243, 239, 0.06));
-      color: var(--z-color, var(--text));
+    .intro-idx {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
+      gap: 7px;
+      padding-top: 2px;
+      font-family: var(--font-en);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-soft);
+      white-space: nowrap;
+    }
+    .intro-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
       flex-shrink: 0;
-      margin-top: 1px;
     }
-    .zone-icon svg {
-      width: 14px;
-      height: 14px;
-      display: block;
+    .intro-row-body {
+      min-width: 0;
     }
-    .zone-body { min-width: 0; }
-    .zone-body strong {
+    .intro-row-body strong {
       display: block;
       font-family: var(--font-en);
-      font-size: 11px;
+      font-size: 13px;
       font-weight: 700;
+      letter-spacing: -0.01em;
       color: var(--text);
-      line-height: 1.25;
-      margin-bottom: 2px;
+      line-height: 1.3;
     }
-    .zone-body span {
+    .intro-row-body span {
       display: block;
-      font-size: 10.6px;
-      line-height: 1.36;
+      margin-top: 2px;
+      font-size: 11.8px;
+      line-height: 1.42;
       color: var(--muted);
     }
 
@@ -559,6 +591,24 @@
       margin-bottom: 15px;
       border-bottom: 1px solid var(--line);
     }
+    .card-head.consent-head {
+      align-items: flex-start;
+      padding-bottom: 13px;
+    }
+    .pdpa-title {
+      font-family: var(--font-en);
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: 0.02em;
+      color: var(--text);
+    }
+    .pdpa-sub {
+      margin-top: 4px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+    }
     .card-title {
       margin: 0;
       font-size: 16px;
@@ -582,25 +632,50 @@
       background: linear-gradient(180deg, rgba(16, 16, 20, 0.96), rgba(13, 13, 17, 0.96));
       border: 1px solid var(--line);
       border-radius: var(--radius-lg);
-      padding: 14px 15px;
+      padding: 15px 16px;
       margin-bottom: 16px;
     }
     .consent-prose {
       margin: 0;
-      font-size: 12.8px;
-      line-height: 1.66;
+      font-size: 12.9px;
+      line-height: 1.62;
       color: var(--text-soft);
     }
-    .consent-link-row {
-      margin: 10px 0 0;
-      font-size: 12.4px;
+    .consent-list {
+      margin: 12px 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 7px;
+    }
+    .consent-list li {
+      position: relative;
+      padding-left: 15px;
+      font-size: 12.8px;
+      line-height: 1.54;
+      color: var(--text);
+    }
+    .consent-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.62em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #df8291;
+    }
+    .consent-closing {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.6;
       color: var(--muted);
     }
     .consent-agree-row {
       display: flex;
       align-items: center;
       gap: 11px;
-      margin-top: 14px;
+      margin-top: 15px;
       padding-top: 13px;
       border-top: 1px solid rgba(245, 243, 239, 0.09);
       cursor: pointer;
@@ -710,6 +785,20 @@
       line-height: 1.35;
       outline: none;
       transition: border-color 0.25s var(--ease), background 0.25s var(--ease);
+    }
+    .readonly-box {
+      width: 100%;
+      padding: 12px 13px;
+      border-radius: var(--radius-md);
+      background: rgba(245, 243, 239, 0.03);
+      border: 1px dashed var(--line-strong);
+      font-size: 15px;
+      line-height: 1.35;
+      color: var(--text);
+    }
+    .readonly-box.empty {
+      color: var(--muted-dim);
+      font-size: 13.5px;
     }
     select {
       appearance: none;
@@ -1329,7 +1418,7 @@
       margin-top: 10px;
     }
 
-    /* FAQ & PDPA Modal Typography */
+    /* FAQ Modal Typography */
     .faq-item {
       border-bottom: 1px solid var(--line);
       padding: 13px 0;
@@ -1337,24 +1426,6 @@
     .faq-item:last-child { border-bottom: none; }
     .faq-q { font-size: 14px; font-weight: 600; color: var(--text); margin: 0 0 5px; }
     .faq-a { font-size: 13px; color: var(--muted); margin: 0; line-height: 1.58; }
-
-    .pdpa-sec {
-      padding: 11px 0;
-      border-bottom: 1px solid rgba(245, 243, 239, 0.08);
-    }
-    .pdpa-sec:last-of-type { border-bottom: none; }
-    .pdpa-sec h4 {
-      margin: 0 0 5px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text);
-    }
-    .pdpa-sec p {
-      margin: 0;
-      font-size: 12.6px;
-      color: var(--text-soft);
-      line-height: 1.62;
-    }
 
     /* Quiet Org Footer with Official Social Links */
     .org-footer {
@@ -1604,44 +1675,13 @@
         <button type="button" class="pv-chip" data-pv="reg" onclick="openPreviewReg('PRE')">Pre-register</button>
         <button type="button" class="pv-chip" data-pv="walkin" onclick="openPreviewReg('WALK_IN')">Walk-in</button>
         <button type="button" class="pv-chip" data-pv="white" onclick="applyPreviewPreset('white')">ยังไม่เช็กอิน</button>
-        <button type="button" class="pv-chip" data-pv="skip" onclick="applyPreviewPreset('skip')">ข้ามลำดับ</button>
+        <button type="button" class="pv-chip" data-pv="skipCheckin" onclick="applyPreviewPreset('skipCheckin')">ข้ามเช็กอิน</button>
+        <button type="button" class="pv-chip" data-pv="skipMid" onclick="applyPreviewPreset('skipMid')">ข้ามฐานกลาง</button>
         <button type="button" class="pv-chip" data-pv="mid" onclick="applyPreviewPreset('mid')">3/7 กำลังสำรวจ</button>
         <button type="button" class="pv-chip" data-pv="vivid" onclick="applyPreviewPreset('vivid')">5/7 จองได้</button>
         <button type="button" class="pv-chip" data-pv="full" onclick="applyPreviewPreset('full')">7/7 ครบแล้ว</button>
       </div>
       <div class="preview-chips" id="pvShadeChips" style="margin-top:6px;"></div>
-    </div>
-  </div>
-
-  <!-- PDPA Information Modal -->
-  <div id="pdpaModal" class="modal-bg hidden" onclick="if(event.target===this)togglePdpa(false)">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3>รายละเอียดการคุ้มครองข้อมูลส่วนบุคคล (PDPA)</h3>
-        <button type="button" class="modal-close" onclick="togglePdpa(false)" aria-label="ปิด">×</button>
-      </div>
-
-      <div class="pdpa-sec">
-        <h4>ผู้จัดเก็บข้อมูล</h4>
-        <p>ชุมนุม <strong>Case of Thammasat (COT)</strong> มหาวิทยาลัยธรรมศาสตร์ ผู้จัดโครงการ <strong>Shift Your Shade</strong></p>
-      </div>
-
-      <div class="pdpa-sec">
-        <h4>ขอบเขตและวัตถุประสงค์</h4>
-        <p>ข้อมูลส่วนบุคคลของท่านจะถูกนำไปใช้ในกระบวนการขึ้นทะเบียนผู้เข้าร่วม บันทึกลงฐานข้อมูลกิจกรรม ยืนยันตัวตน ดำเนินกิจกรรมภายในงาน ติดต่อประสานงาน รวมถึงการบันทึกภาพถ่ายและวิดีโอบรรยากาศภายในงานสำหรับการประชาสัมพันธ์และสรุปผลโครงการ Shift Your Shade เท่านั้น และจะไม่ถูกนำไปใช้ในจุดประสงค์อื่นโดยไม่ได้รับความยินยอม</p>
-      </div>
-
-      <div class="pdpa-sec">
-        <h4>สิทธิของเจ้าของข้อมูลส่วนบุคคล</h4>
-        <p>ตามพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 ท่านมีสิทธิขอเข้าถึง ขอรับสำเนา ขอแก้ไข ขอให้ลบ ขอระงับการใช้ คัดค้าน หรือถอนความยินยอมได้ทุกเมื่อ โดยไม่กระทบต่อการดำเนินการที่ได้ทำไปก่อนการถอนความยินยอม รวมถึงสิทธิร้องเรียนต่อสำนักงานคณะกรรมการคุ้มครองข้อมูลส่วนบุคคล (สคส.)</p>
-      </div>
-
-      <div class="pdpa-sec">
-        <h4>ช่องทางติดต่อ</h4>
-        <p>ทีมงานผู้จัดโครงการ Shift Your Shade (<strong>@152rmnfm</strong>)</p>
-      </div>
-
-      <button type="button" class="btn btn-primary" style="margin-top:14px;" onclick="togglePdpa(false)">รับทราบ</button>
     </div>
   </div>
 
@@ -1735,7 +1775,7 @@
           <div style="min-width:0;">
             <div class="hero-meta">
               <span class="meta-date">30 Jan 2027</span>
-              <span id="regModeBadge" class="pill accent">Pre-register</span>
+              <span id="regModeBadge" class="pill reg-mode-pill accent">Pre-register</span>
             </div>
             <div class="project-kicker">Shift Your Shade</div>
             <h1>Registration</h1>
@@ -1772,59 +1812,52 @@
 
       <!-- Integrated Opening Overview (always visible on Step 1) -->
       <section id="projectIntro" class="intro-open">
-        <div class="intro-strip">
-          <span class="intro-strip-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-            เสาร์ที่ 30 ม.ค. 2570
-          </span>
-          <span class="intro-strip-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-            อาคารเรียนรวมสังคมศาสตร์ 3 (SC3) มธ. ศูนย์รังสิต
-          </span>
+        <div class="intro-chrome">
+          <span class="intro-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="intro-chrome-label">Program</span>
+          <span class="intro-chrome-arrow" aria-hidden="true">↗</span>
+        </div>
+
+        <div class="intro-meta-row">
+          <span>เสาร์ที่ 30 ม.ค. 2570</span>
+          <span class="intro-meta-sep" aria-hidden="true">—</span>
+          <span>SC3 มธ. ศูนย์รังสิต</span>
         </div>
 
         <p class="intro-copy">
-          งานโดย <strong>Case of Thammasat (COT)</strong> ชวนมาสำรวจตัวตน เปิดมุมมองด้านศักยภาพและเส้นทางอนาคต ผ่านกิจกรรมลงมือทำจริง แลกเปลี่ยนกับเพื่อนใหม่ และพูดคุยกับผู้เชี่ยวชาญจากหลากหลายวงการ
+          งานโดย <strong>Case of Thammasat (COT)</strong> ชวนสำรวจตัวตน เปิดมุมมองด้านศักยภาพและเส้นทางอนาคต ผ่านกิจกรรมลงมือทำจริง และพูดคุยกับผู้เชี่ยวชาญจากหลากหลายวงการ
         </p>
 
-        <div class="intro-zones">
-          <div class="zone-tile" style="--z-color:#7d52a5;--z-bg:rgba(125,82,165,0.16);">
-            <span class="zone-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 19 21 12 17 5 21 12 2"/></svg>
-            </span>
-            <div class="zone-body">
+        <div class="intro-index">
+          <div class="intro-row">
+            <span class="intro-idx"><i class="intro-dot" style="background:#7d52a5;"></i>01</span>
+            <div class="intro-row-body">
               <strong>Identity Test</strong>
-              <span>ค้นพบเฉดสีและตัวตน</span>
+              <span>ค้นพบเฉดสีและตัวตนของคุณ</span>
             </div>
           </div>
 
-          <div class="zone-tile" style="--z-color:#e27437;--z-bg:rgba(226,116,55,0.16);">
-            <span class="zone-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-            </span>
-            <div class="zone-body">
+          <div class="intro-row">
+            <span class="intro-idx"><i class="intro-dot" style="background:#e27437;"></i>02</span>
+            <div class="intro-row-body">
               <strong>Interactive Zones</strong>
-              <span>Pitch · Persona · Fail &amp; Fix</span>
+              <span>Last-Minute Pitch · Wild Persona · Fail&nbsp;&amp;&nbsp;Fix</span>
             </div>
           </div>
 
-          <div class="zone-tile" style="--z-color:#389f72;--z-bg:rgba(56,159,114,0.16);">
-            <span class="zone-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-            </span>
-            <div class="zone-body">
+          <div class="intro-row">
+            <span class="intro-idx"><i class="intro-dot" style="background:#389f72;"></i>03</span>
+            <div class="intro-row-body">
               <strong>Connect Yourself</strong>
-              <span>นิทรรศการ &amp; กล่อง Mailbox</span>
+              <span>นิทรรศการและกล่อง Mailbox สะท้อนตัวเอง</span>
             </div>
           </div>
 
-          <div class="zone-tile" style="--z-color:#3e76b6;--z-bg:rgba(62,118,182,0.16);">
-            <span class="zone-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            </span>
-            <div class="zone-body">
+          <div class="intro-row">
+            <span class="intro-idx"><i class="intro-dot" style="background:#3e76b6;"></i>04</span>
+            <div class="intro-row-body">
               <strong>People &amp; Experts</strong>
-              <span>สะสมแต้มแลกรอบพูดคุย</span>
+              <span>สะสมแต้มแลกรอบพูดคุยกับผู้เชี่ยวชาญ</span>
             </div>
           </div>
         </div>
@@ -1841,17 +1874,25 @@
 
       <!-- Step 1: PDPA Consent Only -->
       <div id="regStep1" class="card">
-        <div class="card-head">
-          <h2 class="card-title">แบบยินยอมการใช้ข้อมูลส่วนบุคคล</h2>
+        <div class="card-head consent-head">
+          <div>
+            <div class="pdpa-title">PDPA</div>
+            <div class="pdpa-sub">ความยินยอมการใช้ข้อมูลส่วนบุคคล</div>
+          </div>
           <span class="step-counter">01 / 04</span>
         </div>
 
         <div class="consent-panel">
           <p class="consent-prose">
-            แบบยินยอมการใช้ข้อมูลส่วนบุคคลตามพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 หรือ Personal Data Protection Act B.E. 2019 (PDPA) ที่มีผลบังคับใช้เมื่อวันที่ 1 มิถุนายน 2565 ที่ว่าด้วยการให้สิทธิกับเจ้าของข้อมูลส่วนบุคคล สร้างมาตรฐานการรักษาข้อมูลส่วนบุคคลให้ปลอดภัย และนำไปใช้ให้ถูกวัตถุประสงค์ตามคำยินยอมที่เจ้าของข้อมูลส่วนบุคคลอนุญาต ทางคณะผู้จัดมีความจำเป็นต้องใช้ข้อมูลส่วนบุคคลของท่านในกระบวนการขึ้นทะเบียนผู้เข้าร่วม บันทึกลงฐานข้อมูลกิจกรรม ยืนยันตัวตน ดำเนินกิจกรรมภายในงาน ติดต่อประสานงาน รวมถึงการบันทึกภาพถ่ายและวิดีโอบรรยากาศภายในงานสำหรับการประชาสัมพันธ์และสรุปผลโครงการ <strong>Shift Your Shade</strong> โดยข้อมูลส่วนบุคคลของท่านจะถูกใช้ตามวัตถุประสงค์ที่ระบุข้างต้นเท่านั้น ผู้จัดเก็บข้อมูลไม่มีสิทธิและจะไม่นำไปใช้ในจุดประสงค์อื่นโดยไม่ได้รับความยินยอม
+            คณะผู้จัดโครงการ <strong>Shift Your Shade</strong> ขออนุญาตใช้ข้อมูลส่วนบุคคลของท่านตาม พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (ที่มีผลบังคับใช้เมื่อ 1 มิถุนายน 2565) เพื่อวัตถุประสงค์ดังนี้
           </p>
-          <p class="consent-link-row">
-            ท่านสามารถศึกษา <button type="button" class="link-btn" onclick="togglePdpa(true)">พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562</button> ได้โดยคลิกที่นี่
+          <ul class="consent-list">
+            <li>ขึ้นทะเบียนผู้เข้าร่วม บันทึกลงฐานข้อมูลกิจกรรม และยืนยันตัวตน</li>
+            <li>ดำเนินกิจกรรมภายในงาน และติดต่อประสานงานโครงการ</li>
+            <li>บันทึกภาพถ่ายและวิดีโอบรรยากาศเพื่อใช้ประชาสัมพันธ์และสรุปผลโครงการ</li>
+          </ul>
+          <p class="consent-closing">
+            ข้อมูลของท่านจะถูกเก็บรักษาอย่างปลอดภัยและใช้ตามวัตถุประสงค์ข้างต้นเท่านั้น ผู้จัดเก็บข้อมูลไม่มีสิทธิและจะไม่นำไปใช้ในจุดประสงค์อื่นโดยไม่ได้รับความยินยอม
           </p>
           <label class="consent-agree-row">
             <input id="cPdpa" type="checkbox" />
@@ -1976,20 +2017,33 @@
           <label for="fPhone">เบอร์โทรศัพท์<span class="req">*</span></label>
           <input id="fPhone" type="tel" inputmode="numeric" placeholder="เช่น 08XXXXXXXX" />
         </div>
-        <div class="grid-2">
-          <div class="field">
-            <label for="fIg">Instagram</label>
-            <input id="fIg" type="text" placeholder="@username" />
+
+        <div class="field">
+          <label for="fIg">Instagram<span class="opt-tag" style="margin-left:6px;margin-right:0;">ไม่บังคับ</span></label>
+          <input id="fIg" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="ระบุชื่อบัญชี Instagram (ไม่ต้องใส่ @)" />
+        </div>
+
+        <div class="field">
+          <label>LINE ID<span class="opt-tag" style="margin-left:6px;margin-right:0;">ไม่บังคับ</span></label>
+          <div class="group-grid" id="lineModePicker">
+            <button type="button" class="choice-btn selected" data-line-mode="id">ระบุ LINE ID</button>
+            <button type="button" class="choice-btn" data-line-mode="same_phone">ใช้หมายเลขโทรศัพท์ข้างต้น</button>
+            <button type="button" class="choice-btn" data-line-mode="other_phone">ใช้หมายเลขโทรศัพท์อื่น</button>
           </div>
-          <div class="field">
-            <label for="fLineId">LINE ID</label>
-            <input id="fLineId" type="text" placeholder="ไม่บังคับ" />
+          <div id="fLineIdWrap" style="margin-top:9px;">
+            <input id="fLineId" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="ระบุ LINE ID (ไม่ต้องใส่ @)" />
+          </div>
+          <div id="lineSamePhoneWrap" class="hidden" style="margin-top:9px;">
+            <div id="lineSamePhoneBox" class="readonly-box empty">กรุณาระบุเบอร์โทรศัพท์ด้านบนก่อน</div>
+          </div>
+          <div id="fLinePhoneWrap" class="hidden" style="margin-top:9px;">
+            <input id="fLinePhone" type="tel" inputmode="tel" placeholder="ระบุหมายเลขโทรศัพท์ที่ใช้เพิ่มเพื่อน LINE" />
           </div>
         </div>
 
         <label class="check-box-standalone">
           <input id="cShare" type="checkbox" />
-          <span><span class="opt-tag">ไม่บังคับ</span>อนุญาตให้แสดงชื่อเล่น คณะ และช่องทางติดต่อ (IG / LINE ID) ให้เฉพาะผู้ที่สแกน Connect กันในงาน</span>
+          <span><span class="opt-tag">ไม่บังคับ</span>ยินยอมเปิดเผยข้อมูลติดต่อ (Instagram / LINE) แก่ผู้เข้าร่วมที่ Connect กัน</span>
         </label>
 
         <div class="btn-row">
@@ -2298,6 +2352,7 @@
       userId: '', displayName: '', regMode: '',
       config: null, profile: null,
       group: 'นักศึกษามหาวิทยาลัยธรรมศาสตร์',
+      lineMode: 'id',
       answers: {}, justRegistered: false, receiptSent: false,
       preview: false, previewPreset: 'full', previewShade: 'PURPLE'
     };
@@ -2307,6 +2362,33 @@
       return String(s == null ? '' : s)
         .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function cleanHandle(v) {
+      return String(v == null ? '' : v).trim().replace(/^@+/, '').trim();
+    }
+    function normalizeThaiPhone(raw) {
+      const s = String(raw == null ? '' : raw).trim();
+      if (!s) return '';
+      let digits = '';
+      if (/^\+66/.test(s)) {
+        digits = '0' + s.slice(3).replace(/\D/g, '');
+      } else {
+        digits = s.replace(/\D/g, '');
+      }
+      return /^0\d{8,9}$/.test(digits) ? digits : '';
+    }
+    function looksLikeThaiPhone(raw) {
+      const s = cleanHandle(raw);
+      if (!s) return '';
+      if (/^\+66[\s\-().\d]+$/.test(s)) return normalizeThaiPhone(s);
+      if (/^0[\s\-().\d]+$/.test(s)) return normalizeThaiPhone(s);
+      return '';
+    }
+    function formatFriendContact(raw) {
+      return String(raw == null ? '' : raw)
+        .replace(/(^|\|\s*)(IG|Instagram|LINE(?:\s*ID)?)\s*:\s*@+/gi, '$1$2: ')
+        .replace(/^@+/, '');
     }
 
     function openExternal(url, ev) {
@@ -2351,8 +2433,6 @@
       $('busyText').textContent = text;
       $('busy').classList.toggle('hidden', !on);
     }
-
-    function togglePdpa(show) { $('pdpaModal').classList.toggle('hidden', !show); }
 
     function copyParticipantCode() {
       const code = (state.profile && state.profile.shadeCode) || $('pCode').textContent.trim();
@@ -2553,7 +2633,7 @@
     function openPreviewReg(mode = 'PRE') {
       const isWalkin = mode === 'WALK_IN';
       $('regModeBadge').textContent = isWalkin ? 'Walk-in' : 'Pre-register';
-      $('regModeBadge').className = 'pill ' + (isWalkin ? 'warn' : 'accent');
+      $('regModeBadge').className = 'pill reg-mode-pill ' + (isWalkin ? 'warn' : 'accent');
       syncPreviewActiveChips(isWalkin ? 'walkin' : 'reg');
       ['bootView', 'mainView', 'bottomNav', 'noticeView'].forEach(id => $(id).classList.add('hidden'));
       $('regView').classList.remove('hidden');
@@ -2561,7 +2641,7 @@
     }
     function setPreviewShade(k) {
       state.previewShade = k;
-      if (state.previewPreset === 'white') state.previewPreset = 'mid';
+      if (state.previewPreset === 'white' || state.previewPreset === 'skipCheckin' || state.previewPreset === 'skipMid') state.previewPreset = 'mid';
       applyPreviewPreset(state.previewPreset);
     }
     function applyPreviewPreset(key) {
@@ -2572,14 +2652,15 @@
         faculty: 'คณะวิทยาศาสตร์และเทคโนโลยี',
         yearLevel: 'ชั้นปี 1',
         identityShade: 'BLUE',
-        igContact: 'IG: @example.tu'
+        igContact: 'IG: example.tu | LINE: 0891234567'
       }];
       const presets = {
-        white: { checkedIn: false, currentRays: 10, totalEarned: 10, identityShade: '', connectCount: 0, litActs: {}, friends: [], redemptions: [] },
-        skip:  { checkedIn: false, currentRays: 40, totalEarned: 40, identityShade: state.previewShade, connectCount: 1, litActs: { GAME_PITCH: true, GAME_FAILFIX: true, SPONSOR_1: true }, friends: sampleFriends, redemptions: [] },
-        mid:   { checkedIn: true, currentRays: 40, totalEarned: 40, identityShade: state.previewShade, connectCount: 2, litActs: { CHECKIN: true, IDENTITY: true, GAME_PITCH: true }, friends: sampleFriends, redemptions: [] },
-        vivid: { checkedIn: true, currentRays: 70, totalEarned: 70, identityShade: state.previewShade, connectCount: 3, litActs: { CHECKIN: true, IDENTITY: true, GAME_PITCH: true, GAME_PERSONA: true, GAME_FAILFIX: true }, friends: sampleFriends, redemptions: [{ houseCode: 'B', slotId: 'R2', redeemId: 'EX-104', cost: 60, status: 'READY' }] },
-        full:  { checkedIn: true, currentRays: 55, totalEarned: 115, identityShade: state.previewShade, connectCount: 5, litActs: { CHECKIN: true, IDENTITY: true, GAME_PITCH: true, GAME_PERSONA: true, GAME_FAILFIX: true, SELF_MAILBOX: true, SPONSOR_1: true }, friends: sampleFriends, redemptions: [{ houseCode: 'A', slotId: 'R1', redeemId: 'EX-209', cost: 60, status: 'ENTERED' }] }
+        white:       { checkedIn: false, currentRays: 10, totalEarned: 10, identityShade: '',                 connectCount: 0, litActs: {}, friends: [], redemptions: [] },
+        skipCheckin: { checkedIn: false, currentRays: 40, totalEarned: 40, identityShade: '',                 connectCount: 1, litActs: { GAME_PITCH: true, GAME_FAILFIX: true, SPONSOR_1: true }, friends: sampleFriends, redemptions: [] },
+        skipMid:     { checkedIn: true,  currentRays: 70, totalEarned: 70, identityShade: '',                 connectCount: 2, litActs: { CHECKIN: true, GAME_FAILFIX: true, SELF_MAILBOX: true, SPONSOR_1: true }, friends: sampleFriends, redemptions: [] },
+        mid:         { checkedIn: true,  currentRays: 40, totalEarned: 40, identityShade: state.previewShade, connectCount: 2, litActs: { CHECKIN: true, IDENTITY: true, GAME_PITCH: true }, friends: sampleFriends, redemptions: [] },
+        vivid:       { checkedIn: true,  currentRays: 70, totalEarned: 70, identityShade: state.previewShade, connectCount: 3, litActs: { CHECKIN: true, IDENTITY: true, GAME_PITCH: true, GAME_PERSONA: true, GAME_FAILFIX: true }, friends: sampleFriends, redemptions: [{ houseCode: 'B', slotId: 'R2', redeemId: 'EX-104', cost: 60, status: 'READY' }] },
+        full:        { checkedIn: true,  currentRays: 55, totalEarned: 115, identityShade: state.previewShade, connectCount: 5, litActs: { CHECKIN: true, IDENTITY: true, GAME_PITCH: true, GAME_PERSONA: true, GAME_FAILFIX: true, SELF_MAILBOX: true, SPONSOR_1: true }, friends: sampleFriends, redemptions: [{ houseCode: 'A', slotId: 'R1', redeemId: 'EX-209', cost: 60, status: 'ENTERED' }] }
       };
       const p = presets[key] || presets.full;
       state.profile = {
@@ -2611,6 +2692,48 @@
       return data;
     }
 
+    /* LINE ID / Phone Helpers */
+    function syncSamePhonePreview() {
+      const digits = $('fPhone').value.replace(/\D/g, '');
+      const box = $('lineSamePhoneBox');
+      if (!box) return;
+      if (digits) {
+        box.textContent = digits;
+        box.className = 'readonly-box num';
+      } else {
+        box.textContent = 'กรุณาระบุเบอร์โทรศัพท์ด้านบนก่อน';
+        box.className = 'readonly-box empty';
+      }
+    }
+    function setLineMode(mode) {
+      state.lineMode = mode;
+      document.querySelectorAll('#lineModePicker .choice-btn').forEach(b => {
+        b.classList.toggle('selected', b.dataset.lineMode === mode);
+      });
+      $('fLineIdWrap').classList.toggle('hidden', mode !== 'id');
+      $('lineSamePhoneWrap').classList.toggle('hidden', mode !== 'same_phone');
+      $('fLinePhoneWrap').classList.toggle('hidden', mode !== 'other_phone');
+      if (mode === 'same_phone') syncSamePhonePreview();
+    }
+    function resolveLineContact() {
+      const mainPhone = $('fPhone').value.replace(/\D/g, '');
+      if (state.lineMode === 'same_phone') {
+        return { value: mainPhone, mode: 'same_phone', isPhone: Boolean(mainPhone), matchesMain: Boolean(mainPhone) };
+      }
+      if (state.lineMode === 'other_phone') {
+        const otherRaw = $('fLinePhone').value.trim();
+        const norm = normalizeThaiPhone(otherRaw);
+        const val = norm || otherRaw.replace(/\D/g, '');
+        return { value: val, mode: 'other_phone', isPhone: Boolean(norm), matchesMain: Boolean(norm && norm === mainPhone) };
+      }
+      const rawId = cleanHandle($('fLineId').value);
+      const asPhone = looksLikeThaiPhone(rawId);
+      if (asPhone) {
+        return { value: asPhone, mode: 'id_phone', isPhone: true, matchesMain: asPhone === mainPhone };
+      }
+      return { value: rawId, mode: 'id', isPhone: false, matchesMain: false };
+    }
+
     /* Form Setup & Validation */
     function initStaticForm() {
       $('fTuFaculty').innerHTML = '<option value="">เลือกคณะ / สถาบัน / วิทยาลัย</option>' +
@@ -2622,6 +2745,21 @@
           state.group = btn.dataset.group;
           applyGroupVisibility();
         });
+      });
+      document.querySelectorAll('#lineModePicker .choice-btn').forEach(btn => {
+        btn.addEventListener('click', () => setLineMode(btn.dataset.lineMode));
+      });
+      $('fPhone').addEventListener('input', syncSamePhonePreview);
+      $('fIg').addEventListener('blur', function () {
+        this.value = cleanHandle(this.value);
+      });
+      $('fLineId').addEventListener('blur', function () {
+        const cleaned = cleanHandle(this.value);
+        this.value = looksLikeThaiPhone(cleaned) || cleaned;
+      });
+      $('fLinePhone').addEventListener('blur', function () {
+        const norm = normalizeThaiPhone(this.value);
+        if (norm) this.value = norm;
       });
       $('qContainer').innerHTML = QUESTIONS.map((q, i) => {
         const k = 'q' + (i + 1);
@@ -2679,11 +2817,18 @@
       }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('fEmail').value.trim())) return 'กรุณากรอกอีเมลให้ถูกต้อง';
       if (!/^0\d{8,9}$/.test($('fPhone').value.replace(/\D/g, ''))) return 'กรุณากรอกเบอร์โทรศัพท์ 9-10 หลักที่ขึ้นต้นด้วย 0';
+      if (state.lineMode === 'other_phone') {
+        const otherRaw = $('fLinePhone').value.trim();
+        if (!otherRaw) return 'กรุณาระบุหมายเลขโทรศัพท์ที่ใช้เพิ่มเพื่อน LINE หรือเปลี่ยนไปเลือก "ระบุ LINE ID" หากไม่ต้องการระบุ';
+        if (!normalizeThaiPhone(otherRaw)) return 'กรุณากรอกหมายเลขโทรศัพท์ที่ใช้เพิ่มเพื่อน LINE ให้ถูกต้อง (9-10 หลักขึ้นต้นด้วย 0)';
+      }
       return '';
     }
     function renderStep4Summary() {
       const isTU = state.group === 'นักศึกษามหาวิทยาลัยธรรมศาสตร์';
       const isOther = state.group === 'นักศึกษามหาวิทยาลัยอื่น ๆ';
+      const cleanIg = cleanHandle($('fIg').value);
+      const lineInfo = resolveLineContact();
       const rows = [
         ['ความยินยอม (PDPA)', 'ยินยอมแล้ว'],
         ['ประเภทผู้เข้าร่วม', state.group],
@@ -2699,17 +2844,30 @@
         rows.push(['เลขทะเบียนนักศึกษา', $('fStudentId').value.trim()]);
       }
       rows.push(['อีเมล', $('fEmail').value.trim()], ['เบอร์โทรศัพท์', $('fPhone').value.replace(/\D/g, '')]);
-      if ($('fIg').value.trim()) rows.push(['Instagram', $('fIg').value.trim()]);
-      if ($('fLineId').value.trim()) rows.push(['LINE ID', $('fLineId').value.trim()]);
+      if (cleanIg) rows.push(['Instagram', cleanIg]);
+      if (lineInfo.value) {
+        const lineDisplay = lineInfo.isPhone
+          ? `${lineInfo.value} (${lineInfo.matchesMain ? 'หมายเลขเดียวกับเบอร์โทรศัพท์' : 'หมายเลขโทรศัพท์อื่น'})`
+          : lineInfo.value;
+        rows.push(['LINE ID', lineDisplay]);
+      }
 
-      const shareChannels = [];
-      if ($('fIg').value.trim()) shareChannels.push('IG');
-      if ($('fLineId').value.trim()) shareChannels.push('LINE ID');
-      const shareSummary = $('cShare').checked
-        ? (shareChannels.length > 0
-            ? `แชร์ชื่อเล่น, คณะ, ${shareChannels.join(', ')}`
-            : 'แชร์ชื่อเล่น, คณะ (ไม่ได้กรอก IG / LINE ID)')
-        : 'ไม่แชร์ข้อมูลให้ผู้เข้าร่วมอื่น';
+      let shareSummary = 'ไม่แชร์ข้อมูลให้ผู้เข้าร่วมอื่น';
+      if ($('cShare').checked) {
+        if (cleanIg && lineInfo.value) {
+          shareSummary = lineInfo.isPhone
+            ? 'ระบบจะแสดงชื่อเล่น คณะ Instagram และหมายเลขโทรศัพท์ที่ใช้เพิ่มเพื่อน LINE'
+            : 'ระบบจะแสดงชื่อเล่น คณะ Instagram และ LINE ID';
+        } else if (cleanIg) {
+          shareSummary = 'ระบบจะแสดงชื่อเล่น คณะ และ Instagram';
+        } else if (lineInfo.value) {
+          shareSummary = lineInfo.isPhone
+            ? 'ระบบจะแสดงชื่อเล่น คณะ และหมายเลขโทรศัพท์ที่ใช้เพิ่มเพื่อน LINE'
+            : 'ระบบจะแสดงชื่อเล่น คณะ และ LINE ID';
+        } else {
+          shareSummary = 'แชร์ชื่อเล่น, คณะ (ไม่ได้กรอก Instagram / LINE ID)';
+        }
+      }
 
       rows.push(['คำถามก่อนเริ่มงาน', 'ตอบครบ 6 ข้อ'], ['ข้อมูลติดต่อเมื่อ Connect', shareSummary]);
       $('regSummary').innerHTML = rows.map(([k, v]) => `<div class="summary-row"><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span></div>`).join('');
@@ -2748,9 +2906,11 @@
       if (err) { showRegErr(err); return goRegStep(2); }
       const isTU = state.group === 'นักศึกษามหาวิทยาลัยธรรมศาสตร์';
       const isOther = state.group === 'นักศึกษามหาวิทยาลัยอื่น ๆ';
+      const cleanIg = cleanHandle($('fIg').value);
+      const lineInfo = resolveLineContact();
       const contacts = [];
-      if ($('fIg').value.trim()) contacts.push('IG: ' + $('fIg').value.trim());
-      if ($('fLineId').value.trim()) contacts.push('LINE: ' + $('fLineId').value.trim());
+      if (cleanIg) contacts.push('IG: ' + cleanIg);
+      if (lineInfo.value) contacts.push('LINE: ' + lineInfo.value);
       setBusy(true, 'กำลังบันทึกการลงทะเบียน...');
       try {
         const res = await apiPost({
@@ -2863,7 +3023,8 @@
         : friends.map(f => {
             const fsm = SHADE_META[f.identityShade];
             const dot = fsm ? `<span class="shade-chip" style="background:${fsm.color};"></span>${esc(fsm.label)}` : '';
-            return `<div class="list-item"><div class="info"><div class="title">${esc(f.nickname)} <span class="caption num">${esc(f.shadeCode)}</span></div><div class="sub">${esc(f.faculty)}${f.yearLevel && f.yearLevel !== '-' ? ' · ' + esc(f.yearLevel) : ''}${dot ? ' · ' + dot : ''}</div>${f.igContact ? `<div class="sub" style="color:var(--text-soft);font-weight:500;">${esc(f.igContact)}</div>` : ''}</div></div>`;
+            const cleanContact = formatFriendContact(f.igContact);
+            return `<div class="list-item"><div class="info"><div class="title">${esc(f.nickname)} <span class="caption num">${esc(f.shadeCode)}</span></div><div class="sub">${esc(f.faculty)}${f.yearLevel && f.yearLevel !== '-' ? ' · ' + esc(f.yearLevel) : ''}${dot ? ' · ' + dot : ''}</div>${cleanContact ? `<div class="sub" style="color:var(--text-soft);font-weight:500;">${esc(cleanContact)}</div>` : ''}</div></div>`;
           }).join('');
 
       const curPts = Number(p.currentRays || 0);
@@ -3050,7 +3211,7 @@
         $('grpGeneral').classList.toggle('hidden', !state.config.allowNonTu);
         const isWalkin = state.config.regType === 'WALK_IN';
         $('regModeBadge').textContent = isWalkin ? 'Walk-in' : 'Pre-register';
-        $('regModeBadge').className = 'pill ' + (isWalkin ? 'warn' : 'accent');
+        $('regModeBadge').className = 'pill reg-mode-pill ' + (isWalkin ? 'warn' : 'accent');
 
         $('bootView').classList.add('hidden');
         $('regView').classList.remove('hidden');
