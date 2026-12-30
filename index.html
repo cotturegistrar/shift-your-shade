@@ -3,42 +3,50 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#F7F6F2" />
-  <title>ลงทะเบียน Shift Your Shade</title>
+  <meta name="theme-color" content="#080a0f" />
+  <title>Shift Your Shade | COT x TUIPI</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
     :root {
-      --bg: #F7F6F2;
-      --surface: #FFFFFF;
-      --surface-subtle: #F0EEE8;
-      --ink: #141413;
-      --ink-secondary: #55534E;
-      --ink-muted: #7F7C75;
-      --line: #E2DFD7;
-      --line-strong: #CCC8BD;
-      --accent: #A3162D;
-      --accent-soft: #FDF2F4;
-      --ok: #0F6B46;
-      --ok-bg: #ECF7F2;
-      --ok-line: #B8DFCD;
-      --warn: #9A4A10;
-      --warn-bg: #FDF5EE;
-      --warn-line: #F0D2BA;
-      --radius-lg: 16px;
-      --radius-md: 10px;
+      color-scheme: dark;
+      --bg: #080a0f;
+      --surface: rgba(255, 255, 255, 0.055);
+      --surface-strong: rgba(255, 255, 255, 0.09);
+      --surface-solid: #0f131d;
+      --border: rgba(255, 255, 255, 0.13);
+      --border-strong: rgba(255, 255, 255, 0.24);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --muted-dim: #64748b;
+      --crimson: #be123c;
+      --orange: #f97316;
+      --yellow: #facc15;
+      --green: #10b981;
+      --blue: #3b82f6;
+      --purple: #8b5cf6;
+      --prism: linear-gradient(90deg, #be123c, #f97316, #facc15, #10b981, #3b82f6, #8b5cf6);
+      --prism-btn: linear-gradient(120deg, #be123c 0%, #8b5cf6 52%, #3b82f6 100%);
+      --radius-lg: 18px;
+      --radius-md: 12px;
       --font-th: 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-num: 'Inter', 'IBM Plex Sans Thai', sans-serif;
+      --font-num: 'Space Grotesk', 'IBM Plex Sans Thai', sans-serif;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     html, body {
       margin: 0; padding: 0; min-height: 100%;
-      background: var(--bg); color: var(--ink);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 45% at 15% -5%, rgba(139, 92, 246, 0.22), transparent 62%),
+        radial-gradient(ellipse 65% 40% at 92% 8%, rgba(190, 18, 60, 0.18), transparent 58%),
+        radial-gradient(ellipse 70% 45% at 50% 102%, rgba(59, 130, 246, 0.16), transparent 65%);
+      background-attachment: fixed;
+      color: var(--text);
       font-family: var(--font-th);
       font-size: 15px; line-height: 1.55;
       -webkit-font-smoothing: antialiased;
@@ -48,442 +56,323 @@
     .num { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
     .hidden { display: none !important; }
 
-    /* Top Minimal Bar */
     .topbar {
-      position: sticky; top: 0; z-index: 15;
-      background: rgba(247, 246, 242, 0.94);
-      border-bottom: 1px solid var(--line);
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(8, 10, 15, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
     }
+    .topbar-accent { height: 2px; background: var(--prism); opacity: 0.9; }
     .topbar-inner {
-      max-width: 480px; margin: 0 auto;
-      padding: 12px 16px;
+      max-width: 480px; margin: 0 auto; padding: 11px 16px;
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
     .brand-mark {
       display: flex; align-items: center; gap: 8px;
-      font-size: 12px; font-weight: 700; letter-spacing: 0.08em;
-      text-transform: uppercase; color: var(--ink);
+      font-family: var(--font-num); font-size: 12px; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--text);
     }
-    .brand-dot {
-      width: 8px; height: 8px; border-radius: 2px;
-      background: var(--accent); display: inline-block; flex-shrink: 0;
+    .brand-gem {
+      width: 10px; height: 10px; border-radius: 3px; background: var(--prism);
+      transform: rotate(45deg); box-shadow: 0 0 10px rgba(139, 92, 246, 0.6); flex-shrink: 0;
     }
     .topbar-faq {
-      background: none; border: 1px solid var(--line-strong);
+      background: var(--surface); border: 1px solid var(--border);
       border-radius: 999px; padding: 4px 12px;
-      font-family: inherit; font-size: 12px; font-weight: 600;
-      color: var(--ink); cursor: pointer;
+      font-family: var(--font-num); font-size: 12px; font-weight: 600;
+      color: var(--text); cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+    }
+
+    .preview-bar { max-width: 480px; margin: 12px auto 0; padding: 0 16px; }
+    .preview-inner {
+      background: rgba(15, 19, 29, 0.92);
+      border: 1px dashed rgba(250, 204, 21, 0.55);
+      border-radius: 14px; padding: 11px 12px;
+    }
+    .preview-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 8px; font-size: 11.5px; color: var(--yellow); font-weight: 600;
+    }
+    .preview-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pv-chip {
+      padding: 4px 9px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted);
+      font-family: inherit; font-size: 11px; font-weight: 600; cursor: pointer;
       display: inline-flex; align-items: center; gap: 5px;
     }
-    .topbar-faq:active { background: var(--surface-subtle); }
+    .pv-chip.active { border-color: var(--text); background: var(--surface-strong); color: var(--text); }
+    .pv-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
 
-    .app { max-width: 480px; margin: 0 auto; padding: 20px 16px 104px; }
-
-    /* Page Heading */
-    .page-head { margin-bottom: 20px; }
+    .app { max-width: 480px; margin: 0 auto; padding: 20px 16px 108px; }
+    .page-head { margin-bottom: 18px; }
     .eyebrow {
-      font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
-      text-transform: uppercase; color: var(--ink-muted);
-      margin-bottom: 6px;
+      font-family: var(--font-num); font-size: 11px; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px;
     }
     .page-head h1 {
-      margin: 0; font-size: 26px; font-weight: 700;
-      line-height: 1.25; letter-spacing: -0.015em; color: var(--ink);
+      margin: 0; font-size: 27px; font-weight: 700; line-height: 1.22; letter-spacing: -0.02em;
     }
-    .meta-row {
-      margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
-      font-size: 13px; color: var(--ink-secondary);
+    .prism-text {
+      background: linear-gradient(95deg, #f8fafc 10%, #fda4af 40%, #c4b5fd 72%, #93c5fd 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
     }
+    .meta-row { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); }
 
-    /* Tags */
-    .tag {
+    .badge {
       display: inline-flex; align-items: center; gap: 5px;
-      font-size: 11.5px; font-weight: 600; padding: 3px 9px;
-      border-radius: 6px; border: 1px solid var(--line-strong);
-      background: var(--surface); color: var(--ink);
+      font-size: 11.5px; font-weight: 600; padding: 3px 10px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
     }
-    .tag.accent { background: var(--accent-soft); border-color: #EBC4CB; color: var(--accent); }
-    .tag.ok { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok); }
-    .tag.warn { background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn); }
+    .badge.accent { background: rgba(190, 18, 60, 0.18); border-color: rgba(190, 18, 60, 0.45); color: #fda4af; }
+    .badge.ok { background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.42); color: #6ee7b7; }
+    .badge.warn { background: rgba(249, 115, 22, 0.16); border-color: rgba(249, 115, 22, 0.42); color: #fdba74; }
+    .badge.prism-pill {
+      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(139, 92, 246, 0.5);
+      color: #f8fafc; box-shadow: 0 0 14px rgba(139, 92, 246, 0.25);
+    }
 
-    /* Stepper */
-    .stepper {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
-      margin-bottom: 18px;
-    }
+    .stepper { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; }
     .step-item {
-      padding-top: 8px; border-top: 2px solid var(--line);
-      font-size: 12px; color: var(--ink-muted); font-weight: 500;
-      transition: border-color 0.2s, color 0.2s;
+      padding-top: 8px; border-top: 2px solid var(--border);
+      font-size: 12px; color: var(--muted-dim); font-weight: 500;
     }
-    .step-item .s-num {
-      font-family: var(--font-num); font-size: 11px; font-weight: 700;
-      margin-right: 4px;
-    }
-    .step-item.active { border-top-color: var(--ink); color: var(--ink); font-weight: 600; }
-    .step-item.done { border-top-color: var(--accent); color: var(--accent); }
+    .step-item .s-num { font-family: var(--font-num); font-size: 11px; font-weight: 700; margin-right: 4px; }
+    .step-item.active { border-image: var(--prism) 1; color: var(--text); font-weight: 600; }
+    .step-item.done { border-top-color: var(--green); color: #6ee7b7; }
 
-    /* Cards */
     .card {
       background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      padding: 20px 18px;
-      margin-bottom: 14px;
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 20px 18px; margin-bottom: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.26);
     }
     .card-head {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding-bottom: 12px; margin-bottom: 16px;
-      border-bottom: 1px solid var(--line);
+      padding-bottom: 12px; margin-bottom: 16px; border-bottom: 1px solid var(--border);
     }
-    .card-title { margin: 0; font-size: 16.5px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
-    .muted { color: var(--ink-secondary); font-size: 13px; }
-    .caption { color: var(--ink-muted); font-size: 12px; }
+    .card-title { margin: 0; font-size: 16.5px; font-weight: 700; color: var(--text); }
+    .muted { color: var(--muted); font-size: 13px; }
+    .caption { color: var(--muted); font-size: 12px; }
 
-    /* PDPA Panel on Step 1 */
     .consent-panel {
-      background: var(--surface-subtle);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 20px;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px; margin-bottom: 20px;
     }
-    .consent-head {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      margin-bottom: 10px;
-    }
-    .consent-head strong { font-size: 13px; font-weight: 700; color: var(--ink); }
+    .consent-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .consent-head strong { font-size: 13px; font-weight: 700; color: var(--text); }
     .check-row {
-      display: flex; align-items: flex-start; gap: 10px;
-      padding: 8px 0; cursor: pointer;
-      font-size: 12.8px; line-height: 1.5; color: var(--ink);
+      display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; cursor: pointer;
+      font-size: 12.8px; line-height: 1.5; color: #e2e8f0;
     }
-    .check-row + .check-row { border-top: 1px solid var(--line); }
-    .check-row input[type="checkbox"] {
-      width: 17px; height: 17px; margin: 2px 0 0;
-      accent-color: var(--ink); flex-shrink: 0; cursor: pointer;
-    }
+    .check-row + .check-row { border-top: 1px solid var(--border); }
+    .check-row input[type="checkbox"] { width: 17px; height: 17px; margin: 2px 0 0; accent-color: var(--purple); flex-shrink: 0; }
     .check-box-standalone {
-      display: flex; align-items: flex-start; gap: 10px;
-      padding: 12px 13px; border-radius: var(--radius-md);
-      background: var(--surface-subtle); border: 1px solid var(--line);
-      cursor: pointer; font-size: 12.8px; line-height: 1.5; color: var(--ink);
-      margin-bottom: 18px;
+      display: flex; align-items: flex-start; gap: 10px; padding: 12px 13px;
+      border-radius: var(--radius-md); background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border); cursor: pointer; font-size: 12.8px; line-height: 1.5;
+      color: #e2e8f0; margin-bottom: 18px;
     }
-    .check-box-standalone input { width: 17px; height: 17px; margin: 2px 0 0; accent-color: var(--ink); flex-shrink: 0; }
+    .check-box-standalone input { width: 17px; height: 17px; margin: 2px 0 0; accent-color: var(--purple); flex-shrink: 0; }
 
-    /* Form Controls */
-    .section-divider { height: 1px; background: var(--line); margin: 18px 0 16px; }
+    .section-divider { height: 1px; background: var(--border); margin: 18px 0 16px; }
     .field { margin-bottom: 14px; }
-    .field label {
-      display: block; font-size: 13px; font-weight: 600;
-      color: var(--ink); margin-bottom: 6px;
-    }
-    .req { color: var(--accent); margin-left: 2px; font-weight: 700; }
+    .field label { display: block; font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+    .req { color: #fb7185; margin-left: 2px; font-weight: 700; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .grid-prefix { display: grid; grid-template-columns: 106px 1fr; gap: 10px; }
 
     input[type="text"], input[type="email"], input[type="tel"], select {
       width: 100%; padding: 11px 12px; border-radius: var(--radius-md);
-      background: var(--surface); color: var(--ink);
-      border: 1px solid var(--line-strong);
-      font-family: inherit; font-size: 16px; line-height: 1.4;
-      outline: none; transition: border-color 0.15s, box-shadow 0.15s;
+      background: rgba(8, 10, 15, 0.65); color: var(--text);
+      border: 1px solid var(--border); font-family: inherit; font-size: 16px;
+      line-height: 1.4; outline: none;
     }
     select {
-      appearance: none; -webkit-appearance: none;
-      padding-right: 34px;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2355534E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 10px center;
+      appearance: none; -webkit-appearance: none; padding-right: 34px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 10px center;
     }
-    input::placeholder { color: #A09C94; font-size: 14.5px; }
-    input:focus, select:focus {
-      border-color: var(--ink);
-      box-shadow: 0 0 0 1px var(--ink);
-    }
+    select option { background-color: #0f131d; color: #f8fafc; }
+    input::placeholder { color: #64748b; font-size: 14.5px; }
+    input:focus, select:focus { border-color: var(--purple); box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.25); }
 
-    /* Group Picker */
     .group-grid { display: grid; gap: 8px; }
     .choice-btn {
-      width: 100%; text-align: left; padding: 11px 13px;
-      border-radius: var(--radius-md);
-      background: var(--surface); color: var(--ink);
-      border: 1px solid var(--line-strong);
-      font-family: inherit; font-size: 14px; font-weight: 500;
-      cursor: pointer; display: flex; align-items: center; gap: 10px;
-      transition: background 0.15s, border-color 0.15s;
+      width: 100%; text-align: left; padding: 11px 13px; border-radius: var(--radius-md);
+      background: rgba(8, 10, 15, 0.45); color: #cbd5e1; border: 1px solid var(--border);
+      font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer;
+      display: flex; align-items: center; gap: 10px;
     }
     .choice-btn::before {
       content: ''; width: 14px; height: 14px; border-radius: 50%;
-      border: 1.5px solid var(--ink-muted); flex-shrink: 0; background: #fff;
+      border: 1.5px solid var(--muted-dim); flex-shrink: 0;
     }
     .choice-btn.selected {
-      border-color: var(--ink); background: var(--surface-subtle); font-weight: 600;
+      border-color: var(--purple); background: rgba(139, 92, 246, 0.16);
+      color: var(--text); font-weight: 600;
     }
-    .choice-btn.selected::before { border-color: var(--ink); border-width: 4.5px; }
+    .choice-btn.selected::before { border-color: var(--purple); border-width: 4.5px; background: #fff; }
 
-    /* Questions */
-    .q-card { padding: 14px 0; border-bottom: 1px solid var(--line); }
-    .q-card:first-child { padding-top: 2px; }
-    .q-card:last-child { border-bottom: none; padding-bottom: 2px; }
-    .q-card p { margin: 0 0 10px; font-size: 14.5px; font-weight: 500; color: var(--ink); line-height: 1.5; }
+    .q-card { padding: 14px 0; border-bottom: 1px solid var(--border); }
+    .q-card:last-child { border-bottom: none; }
+    .q-card p { margin: 0 0 10px; font-size: 14.5px; font-weight: 500; color: var(--text); }
     .yn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .yn-btn {
-      padding: 10px; border-radius: var(--radius-md);
-      font-family: inherit; font-size: 14px; font-weight: 500;
-      background: var(--surface); color: var(--ink-secondary);
-      border: 1px solid var(--line-strong); cursor: pointer;
+      padding: 10px; border-radius: var(--radius-md); font-family: inherit;
+      font-size: 14px; font-weight: 500; background: rgba(8, 10, 15, 0.5);
+      color: var(--muted); border: 1px solid var(--border); cursor: pointer;
     }
     .yn-btn.selected {
-      background: var(--ink); color: #FFFFFF; border-color: var(--ink); font-weight: 600;
+      background: var(--prism-btn); color: #fff; border-color: transparent;
+      font-weight: 600; box-shadow: 0 4px 14px rgba(139, 92, 246, 0.35);
     }
 
-    /* Summary Table */
-    .summary-list { margin-bottom: 6px; }
     .summary-row {
       display: flex; justify-content: space-between; align-items: flex-start; gap: 14px;
-      padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 13.5px;
+      padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 13.5px;
     }
     .summary-row:last-child { border-bottom: none; }
-    .summary-row .k { color: var(--ink-secondary); flex-shrink: 0; }
-    .summary-row .v { color: var(--ink); font-weight: 500; text-align: right; word-break: break-word; }
+    .summary-row .k { color: var(--muted); flex-shrink: 0; }
+    .summary-row .v { color: var(--text); font-weight: 500; text-align: right; word-break: break-word; }
 
-    /* Buttons */
     .btn {
       width: 100%; padding: 13px 16px; border-radius: var(--radius-md);
-      border: 1px solid transparent;
-      font-family: inherit; font-size: 14.5px; font-weight: 600;
+      border: 1px solid transparent; font-family: inherit; font-size: 14.5px; font-weight: 600;
       cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      transition: opacity 0.15s, background 0.15s, transform 0.08s;
     }
-    .btn:active { transform: translateY(1px); }
-    .btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
-    .btn-primary { background: var(--ink); color: #FFFFFF; }
-    .btn-primary:hover:not(:disabled) { opacity: 0.92; }
-    .btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--line-strong); }
-    .btn-secondary:active { background: var(--surface-subtle); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-primary { background: var(--prism-btn); color: #fff; box-shadow: 0 6px 20px rgba(139, 92, 246, 0.28); }
+    .btn-secondary { background: var(--surface-strong); color: var(--text); border-color: var(--border-strong); }
     .btn-sm { padding: 8px 13px; font-size: 13px; width: auto; }
     .btn-row { display: grid; grid-template-columns: 112px 1fr; gap: 10px; margin-top: 18px; }
-
     .link-btn {
-      background: none; border: none; padding: 0; color: var(--ink);
+      background: none; border: none; padding: 0; color: #c4b5fd;
       text-decoration: underline; text-underline-offset: 3px;
-      font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; flex-shrink: 0;
+      font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer;
     }
 
-    /* Inline Error */
     .inline-err {
       padding: 11px 13px; border-radius: var(--radius-md); margin-bottom: 14px;
       font-size: 13px; font-weight: 500;
-      background: var(--accent-soft); border: 1px solid #EBC4CB; color: var(--accent);
+      background: rgba(190, 18, 60, 0.18); border: 1px solid rgba(190, 18, 60, 0.5); color: #fecdd3;
     }
-
-    /* Success Banner */
     .success-banner {
-      padding: 14px 15px; border-radius: 12px; margin-bottom: 16px;
-      background: var(--ok-bg); border: 1px solid var(--ok-line);
+      padding: 14px 15px; border-radius: 14px; margin-bottom: 16px;
+      background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.42);
       display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
     }
     .success-banner .s-lead {
-      display: flex; align-items: center; gap: 7px;
-      color: var(--ok); font-weight: 700; font-size: 14.5px; margin-bottom: 2px;
+      display: flex; align-items: center; gap: 7px; color: #6ee7b7;
+      font-weight: 700; font-size: 14.5px; margin-bottom: 2px;
     }
-    .success-banner p { margin: 0; font-size: 13px; color: #164E38; line-height: 1.45; }
-    .success-banner .close-x {
-      background: none; border: none; color: var(--ok); cursor: pointer;
-      padding: 0 2px; font-size: 18px; line-height: 1;
-    }
+    .success-banner p { margin: 0; font-size: 13px; color: #d1fae5; line-height: 1.45; }
+    .success-banner .close-x { background: none; border: none; color: #6ee7b7; cursor: pointer; font-size: 18px; line-height: 1; }
 
-    /* Ticket Card */
     .ticket {
-      background: var(--surface);
-      border: 1px solid var(--line-strong);
-      border-radius: 18px;
-      overflow: hidden;
-      margin-bottom: 14px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.08) 0%, rgba(15, 19, 29, 0.85) 100%);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-strong); border-radius: 20px;
+      overflow: hidden; margin-bottom: 14px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.42);
     }
-    .ticket-head {
-      background: var(--ink); color: #FFFFFF;
-      padding: 18px 18px 16px;
-      display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
-    }
-    .ticket-eyebrow {
-      font-size: 10.5px; font-weight: 600; letter-spacing: 0.12em;
-      text-transform: uppercase; color: #A6A39B; margin-bottom: 4px;
-    }
-    .ticket-name { font-size: 21px; font-weight: 700; margin: 0; line-height: 1.25; }
-    .ticket-sub { font-size: 12.5px; color: #D4D1C9; margin-top: 2px; }
+    .ticket-prism-bar { height: 4px; background: var(--prism); }
+    .ticket-head { padding: 18px 18px 14px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .ticket-eyebrow { font-family: var(--font-num); font-size: 10.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+    .ticket-name { font-size: 22px; font-weight: 700; margin: 0; line-height: 1.25; }
+    .ticket-sub { font-size: 12.5px; color: #cbd5e1; margin-top: 2px; }
     .ticket-code-wrap { text-align: right; flex-shrink: 0; }
-    .ticket-code {
-      font-family: var(--font-num); font-size: 16px; font-weight: 700;
-      letter-spacing: 0.06em; color: #FFFFFF; font-variant-numeric: tabular-nums;
-    }
-    .ticket-status {
-      display: inline-block; margin-top: 6px; padding: 2px 8px; border-radius: 4px;
-      font-size: 10.5px; font-weight: 600;
-    }
-    .ticket-status.checked { background: #1D8A5E; color: #FFFFFF; }
-    .ticket-status.pending { background: #2D2D2B; color: #E2DFD7; border: 1px solid #4A4945; }
-
-    /* Perforated Tear Divider */
-    .ticket-perf {
-      position: relative; height: 22px; background: var(--surface);
-      display: flex; align-items: center;
-    }
-    .ticket-perf::before, .ticket-perf::after {
-      content: ''; position: absolute; width: 20px; height: 20px;
-      border-radius: 50%; background: var(--bg);
-      border: 1px solid var(--line-strong);
-    }
-    .ticket-perf::before { left: -11px; }
-    .ticket-perf::after { right: -11px; }
-    .ticket-perf-line { width: 100%; margin: 0 16px; border-top: 1px dashed var(--line-strong); }
-
-    .ticket-body { padding: 4px 18px 20px; text-align: center; }
+    .ticket-code { font-family: var(--font-num); font-size: 18px; font-weight: 700; letter-spacing: 0.06em; }
+    .ticket-status { display: inline-block; margin-top: 6px; padding: 2px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 600; }
+    .ticket-status.checked { background: rgba(16, 185, 129, 0.22); border: 1px solid rgba(16, 185, 129, 0.5); color: #6ee7b7; }
+    .ticket-status.pending { background: rgba(255, 255, 255, 0.08); border: 1px solid var(--border); color: #cbd5e1; }
+    .ticket-divider { margin: 0 18px; border-top: 1px dashed rgba(255, 255, 255, 0.2); }
+    .ticket-body { padding: 16px 18px 18px; text-align: center; }
     .qr-frame {
       display: inline-flex; align-items: center; justify-content: center;
-      background: #FFFFFF; padding: 12px;
-      border: 1px solid var(--line); border-radius: 12px;
-      margin: 4px auto 10px;
+      background: #fff; padding: 12px; border-radius: 14px; margin: 0 auto 10px;
+      box-shadow: 0 0 24px rgba(139, 92, 246, 0.22);
     }
     .qr-frame img, .qr-frame canvas { width: 168px !important; height: 168px !important; display: block; }
-
-    .ticket-metrics {
-      display: grid; grid-template-columns: repeat(3, 1fr);
-      border-top: 1px solid var(--line);
-      background: var(--surface-subtle);
-    }
+    .ticket-metrics { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--border); background: rgba(8, 10, 15, 0.45); }
     .metric-cell { padding: 13px 8px; text-align: center; }
-    .metric-cell + .metric-cell { border-left: 1px solid var(--line); }
-    .metric-val {
-      font-family: var(--font-num); font-size: 20px; font-weight: 700;
-      color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1.2;
-    }
+    .metric-cell + .metric-cell { border-left: 1px solid var(--border); }
+    .metric-val { font-family: var(--font-num); font-size: 20px; font-weight: 700; line-height: 1.2; }
     .metric-val.th { font-family: var(--font-th); font-size: 13.5px; padding-top: 4px; }
-    .metric-lbl { font-size: 11px; color: var(--ink-secondary); margin-top: 3px; }
+    .metric-lbl { font-size: 11px; color: var(--muted); margin-top: 3px; }
 
-    /* Progress Bar */
-    .pts-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-    .pts-big {
-      font-family: var(--font-num); font-size: 28px; font-weight: 700;
-      letter-spacing: -0.02em; color: var(--ink); font-variant-numeric: tabular-nums;
-    }
-    .progress-track {
-      height: 6px; border-radius: 99px; background: var(--surface-subtle);
-      overflow: hidden; margin-top: 8px;
-    }
-    .progress-fill { height: 100%; border-radius: 99px; background: var(--ink); transition: width 0.4s ease; }
+    .pts-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; }
+    .pts-big { font-family: var(--font-num); font-size: 32px; font-weight: 700; line-height: 1.05; }
+    .pts-unit { font-family: var(--font-num); font-size: 13px; font-weight: 600; color: var(--muted); margin-left: 4px; }
+    .progress-track { height: 8px; border-radius: 99px; background: rgba(255, 255, 255, 0.08); overflow: hidden; margin-top: 12px; }
+    .progress-fill { height: 100%; border-radius: 99px; background: var(--prism); transition: width 0.45s ease; }
+    .stage-scale { display: flex; justify-content: space-between; margin-top: 6px; font-family: var(--font-num); font-size: 10px; color: var(--muted-dim); }
 
-    /* Activity Dots Grid */
     .spectrum-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
     .spec-pill {
-      padding: 8px 2px; border-radius: 8px; text-align: center; font-size: 10px;
-      border: 1px solid var(--line); background: var(--bg); color: var(--ink-muted);
-      font-weight: 500;
+      padding: 9px 2px; border-radius: 10px; text-align: center; font-size: 9.8px;
+      border: 1px solid var(--border); background: rgba(8, 10, 15, 0.42);
+      color: var(--muted-dim); font-weight: 500;
     }
-    .spec-dot { width: 12px; height: 12px; border-radius: 50%; margin: 0 auto 5px; background: #D8D4CB; }
-    .spec-pill.lit { border-color: var(--ink); background: var(--surface); color: var(--ink); font-weight: 600; }
+    .spec-dot { width: 13px; height: 13px; border-radius: 50%; margin: 0 auto 6px; background: rgba(255, 255, 255, 0.14); }
+    .spec-pill.lit { color: var(--text); font-weight: 600; }
 
-    /* List Items */
     .list-item {
-      padding: 13px 0; border-bottom: 1px solid var(--line);
+      padding: 13px 0; border-bottom: 1px solid var(--border);
       display: flex; justify-content: space-between; align-items: center; gap: 12px;
     }
-    .list-item:first-child { padding-top: 2px; }
-    .list-item:last-child { border-bottom: none; padding-bottom: 2px; }
+    .list-item:last-child { border-bottom: none; }
     .list-item .info { min-width: 0; }
-    .list-item .title { font-weight: 600; font-size: 14.5px; color: var(--ink); }
-    .list-item .sub { font-size: 12.5px; color: var(--ink-secondary); word-break: break-word; margin-top: 2px; }
-    .shade-chip {
-      display: inline-block; width: 9px; height: 9px; border-radius: 50%;
-      margin-right: 4px; vertical-align: middle;
-    }
+    .list-item .title { font-weight: 600; font-size: 14.5px; }
+    .list-item .sub { font-size: 12.5px; color: var(--muted); word-break: break-word; margin-top: 2px; }
+    .shade-chip { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
 
-    /* Redeemed Ticket Box */
     .redeem-card {
       padding: 13px 14px; border-radius: 12px; margin-bottom: 10px;
-      background: var(--surface-subtle); border: 1px solid var(--line-strong);
-      border-left: 3.5px solid var(--ok);
+      background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.34);
+      border-left: 3.5px solid var(--green);
     }
-    .redeem-card:last-child { margin-bottom: 0; }
-
     .input-inline { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 10px; }
 
-    /* FAQ Accordion */
-    .faq-item { border-bottom: 1px solid var(--line); padding: 12px 0; }
+    .faq-item { border-bottom: 1px solid var(--border); padding: 12px 0; }
     .faq-item:last-child { border-bottom: none; }
-    .faq-q { font-size: 14px; font-weight: 600; color: var(--ink); margin: 0 0 4px; }
-    .faq-a { font-size: 13px; color: var(--ink-secondary); margin: 0; line-height: 1.55; }
+    .faq-q { font-size: 14px; font-weight: 600; margin: 0 0 4px; }
+    .faq-a { font-size: 13px; color: var(--muted); margin: 0; line-height: 1.55; }
 
-    /* Bottom Navigation */
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 20;
-      background: var(--surface); border-top: 1px solid var(--line);
+      background: rgba(8, 10, 15, 0.88); backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--border);
       padding: 6px 12px max(10px, env(safe-area-inset-bottom));
     }
-    .bottom-nav-inner {
-      max-width: 480px; margin: 0 auto;
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
-    }
+    .bottom-nav-inner { max-width: 480px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
     .nav-btn {
-      background: none; border: none; color: var(--ink-muted);
-      padding: 7px 6px; border-radius: 8px;
-      font-family: inherit; font-size: 11.5px; font-weight: 500;
+      background: none; border: none; color: var(--muted-dim); padding: 7px 6px;
+      border-radius: 10px; font-family: inherit; font-size: 11.5px; font-weight: 500;
       cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px;
     }
-    .nav-btn svg { width: 20px; height: 20px; stroke-width: 1.7; }
-    .nav-btn.active { color: var(--ink); font-weight: 600; }
-    .nav-btn.active svg { stroke-width: 2.1; }
+    .nav-btn svg { width: 20px; height: 20px; stroke-width: 1.75; }
+    .nav-btn.active { color: var(--text); font-weight: 600; background: var(--surface); }
 
-    /* Loading / Busy / Toast / Modal */
-    .loading-screen {
-      min-height: 75vh; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; text-align: center; padding: 24px;
-    }
-    .spinner {
-      width: 26px; height: 26px; border-radius: 50%;
-      border: 2.5px solid var(--line-strong); border-top-color: var(--ink);
-      animation: spin 0.75s linear infinite; margin-bottom: 12px;
-    }
+    .loading-screen { min-height: 75vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; }
+    .spinner { width: 28px; height: 28px; border-radius: 50%; border: 2.5px solid var(--border); border-top-color: var(--purple); animation: spin 0.75s linear infinite; margin-bottom: 12px; }
     @keyframes spin { to { transform: rotate(360deg); } }
-    .busy-overlay {
-      position: fixed; inset: 0; z-index: 50;
-      background: rgba(247, 246, 242, 0.85);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-    }
+    .busy-overlay { position: fixed; inset: 0; z-index: 50; background: rgba(8, 10, 15, 0.84); backdrop-filter: blur(6px); display: flex; flex-direction: column; align-items: center; justify-content: center; }
     .toast {
       position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 60;
       width: calc(100% - 32px); max-width: 440px; padding: 12px 14px;
-      border-radius: 10px; font-size: 13.5px; font-weight: 500;
-      background: var(--ink); color: #FFFFFF;
-      border: 1px solid var(--ink);
-      box-shadow: 0 8px 24px rgba(20, 20, 19, 0.16);
+      border-radius: 12px; font-size: 13.5px; font-weight: 500;
+      background: var(--surface-solid); color: var(--text);
+      border: 1px solid var(--border-strong); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
     }
-    .toast.ok { background: var(--ok); border-color: var(--ok); }
-    .toast.err { background: var(--accent); border-color: var(--accent); }
-    .modal-bg {
-      position: fixed; inset: 0; z-index: 40;
-      background: rgba(20, 20, 19, 0.48);
-      display: flex; align-items: flex-end; justify-content: center; padding: 10px;
-    }
-    .modal-box {
-      width: 100%; max-width: 460px; max-height: 82vh; overflow-y: auto;
-      background: var(--surface); border: 1px solid var(--line);
-      border-radius: 18px; padding: 20px 18px;
-    }
-    .modal-head {
-      display: flex; justify-content: space-between; align-items: center;
-      padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--line);
-    }
-    .modal-head h3 { margin: 0; font-size: 16.5px; font-weight: 700; color: var(--ink); }
-    .modal-close {
-      background: none; border: 1px solid var(--line-strong);
-      border-radius: 6px; width: 30px; height: 30px;
-      display: inline-flex; align-items: center; justify-content: center;
-      font-size: 18px; color: var(--ink); cursor: pointer;
-    }
-    .modal-box p, .modal-box li { font-size: 13px; color: var(--ink-secondary); line-height: 1.6; }
+    .toast.ok { background: #064e3b; border-color: rgba(16, 185, 129, 0.6); color: #ecfdf5; }
+    .toast.err { background: #881337; border-color: rgba(251, 113, 133, 0.6); color: #fff1f2; }
+    .modal-bg { position: fixed; inset: 0; z-index: 40; background: rgba(0, 0, 0, 0.68); backdrop-filter: blur(4px); display: flex; align-items: flex-end; justify-content: center; padding: 10px; }
+    .modal-box { width: 100%; max-width: 460px; max-height: 82vh; overflow-y: auto; background: var(--surface-solid); border: 1px solid var(--border-strong); border-radius: 20px; padding: 20px 18px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .modal-head h3 { margin: 0; font-size: 16.5px; font-weight: 700; }
+    .modal-close { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; font-size: 18px; color: var(--text); cursor: pointer; }
+    .modal-box p, .modal-box li { font-size: 13px; color: #cbd5e1; line-height: 1.6; }
     .modal-box ul { padding-left: 18px; margin: 8px 0 12px; }
     .modal-box li { margin-bottom: 6px; }
   </style>
@@ -492,50 +381,52 @@
   <div id="toast" class="toast hidden"></div>
   <div id="busy" class="busy-overlay hidden">
     <div class="spinner"></div>
-    <div id="busyText" style="font-size:13.5px;font-weight:500;color:var(--ink);">กำลังบันทึกข้อมูล...</div>
+    <div id="busyText" style="font-size:13.5px;font-weight:500;">กำลังบันทึกข้อมูล...</div>
   </div>
 
-  <!-- Top Bar -->
   <header class="topbar">
+    <div class="topbar-accent"></div>
     <div class="topbar-inner">
-      <div class="brand-mark">
-        <span class="brand-dot"></span>
-        <span>Case of Thammasat</span>
-      </div>
-      <button type="button" class="topbar-faq" onclick="toggleFaq(true)">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
-        <span>FAQ</span>
-      </button>
+      <div class="brand-mark"><span class="brand-gem"></span><span>COT · TUIPI</span></div>
+      <button type="button" class="topbar-faq" onclick="toggleFaq(true)">FAQ</button>
     </div>
   </header>
 
-  <!-- PDPA Modal -->
+  <div id="previewBar" class="preview-bar hidden">
+    <div class="preview-inner">
+      <div class="preview-head">
+        <span>Preview Mode (ไม่แตะ Google Sheets)</span>
+        <button type="button" class="link-btn" style="color:var(--yellow);font-size:11px;" onclick="exitPreview()">ออก</button>
+      </div>
+      <div class="preview-chips" id="pvStageChips">
+        <button type="button" class="pv-chip" data-pv="reg" onclick="openPreviewReg()">ฟอร์ม</button>
+        <button type="button" class="pv-chip" data-pv="white" onclick="applyPreviewPreset('white')">0/7 White Light</button>
+        <button type="button" class="pv-chip" data-pv="mid" onclick="applyPreviewPreset('mid')">3/7 Refracting</button>
+        <button type="button" class="pv-chip" data-pv="vivid" onclick="applyPreviewPreset('vivid')">5/7 Vivid Prism</button>
+        <button type="button" class="pv-chip" data-pv="full" onclick="applyPreviewPreset('full')">7/7 Full Spectrum</button>
+      </div>
+      <div class="preview-chips" id="pvShadeChips" style="margin-top:7px;"></div>
+    </div>
+  </div>
+
   <div id="pdpaModal" class="modal-bg hidden" onclick="if(event.target===this)togglePdpa(false)">
     <div class="modal-box">
       <div class="modal-head">
         <h3>นโยบายความเป็นส่วนตัว (PDPA)</h3>
-        <button type="button" class="modal-close" onclick="togglePdpa(false)" aria-label="ปิด">×</button>
+        <button type="button" class="modal-close" onclick="togglePdpa(false)">×</button>
       </div>
-      <p>โครงการ <strong>Shift Your Shade</strong> โดยชุมนุม <strong>Case of Thammasat</strong> เก็บข้อมูลส่วนบุคคลของคุณเฉพาะเท่าที่จำเป็น เพื่อวัตถุประสงค์ดังนี้:</p>
-      <ul>
-        <li><strong>การลงทะเบียนและเช็กอินหน้างาน:</strong> ยืนยันตัวตน ออกบัตรเข้างาน และติดต่อกรณีจำเป็น</li>
-        <li><strong>กิจกรรมและการแลกสิทธิ์:</strong> คำนวณคะแนนสะสม ตรวจสอบการ Connect และออกสิทธิ์เข้าคุยกับ Expert</li>
-        <li><strong>การแลกเปลี่ยนช่องทางติดต่อ (เลือกได้):</strong> แสดงชื่อเล่น คณะ/หน่วยงาน และ Instagram / LINE ID ให้เฉพาะคนที่สแกน QR Connect กันเท่านั้น</li>
-        <li><strong>ผลแบบสอบถามภาพรวม (Q1-Q6):</strong> นำคำตอบไปสรุปเป็นเปอร์เซ็นต์ภาพรวมโดยไม่ระบุชื่อ</li>
-        <li><strong>การบันทึกภาพและวิดีโอ:</strong> ใช้เพื่อการประชาสัมพันธ์และสรุปผลโครงการ</li>
-      </ul>
-      <p>ข้อมูลจะเก็บรักษาในระบบของฝ่ายทะเบียนโครงการ และลบออกเมื่อสรุปผลโครงการเสร็จสิ้น หากต้องการตรวจสอบ แก้ไข หรือขอลบข้อมูล ติดต่อได้ที่ LINE OA <strong>@152rmnfm</strong></p>
-      <p class="caption" id="pdpaVerText">เวอร์ชันเอกสาร: v1.0-2026-12-30</p>
+      <p>โครงการ <strong>Shift Your Shade</strong> โดย <strong>COT และ TUIPI</strong> เก็บข้อมูลส่วนบุคคลของคุณเท่าที่จำเป็น เพื่อการลงทะเบียน คำนวณ Prism Rays แลกสิทธิ์ Expert และสรุปแบบสอบถามภาพรวม (Q1-Q6) แบบไม่ระบุชื่อ รวมถึงบันทึกภาพและวิดีโอบรรยากาศงานเพื่อประชาสัมพันธ์และสรุปผลโครงการ</p>
+      <p>หากต้องการตรวจสอบ แก้ไข หรือขอลบข้อมูล ติดต่อได้ที่ LINE OA <strong>@152rmnfm</strong></p>
+      <p class="caption" id="pdpaVerText">เวอร์ชันเอกสาร: v1.0</p>
       <button type="button" class="btn btn-primary" onclick="togglePdpa(false)">ปิดหน้าต่าง</button>
     </div>
   </div>
 
-  <!-- FAQ Modal -->
   <div id="faqModal" class="modal-bg hidden" onclick="if(event.target===this)toggleFaq(false)">
     <div class="modal-box">
       <div class="modal-head">
         <h3>คำถามที่พบบ่อย (FAQ)</h3>
-        <button type="button" class="modal-close" onclick="toggleFaq(false)" aria-label="ปิด">×</button>
+        <button type="button" class="modal-close" onclick="toggleFaq(false)">×</button>
       </div>
       <div id="faqBody"></div>
       <button type="button" class="btn btn-secondary" style="margin-top:14px;" onclick="toggleFaq(false)">ปิดหน้าต่าง</button>
@@ -551,7 +442,7 @@
     <div id="noticeView" class="hidden">
       <div class="page-head">
         <div class="eyebrow">30 Jan 2027 · Shift Your Shade</div>
-        <h1>ลงทะเบียน Shift Your Shade</h1>
+        <h1 class="prism-text">Shift Your Shade</h1>
       </div>
       <div class="card">
         <h2 id="noticeTitle" style="margin:0 0 8px;font-size:18px;">ยังไม่สามารถดำเนินการได้</h2>
@@ -560,14 +451,11 @@
       </div>
     </div>
 
-    <!-- REGISTRATION VIEW -->
     <div id="regView" class="hidden">
       <div class="page-head">
         <div class="eyebrow">30 Jan 2027 · Event Registration</div>
-        <h1>ลงทะเบียน Shift Your Shade</h1>
-        <div class="meta-row">
-          <span id="regModeBadge" class="tag accent">ลงทะเบียนล่วงหน้า (Pre-Reg)</span>
-        </div>
+        <h1 class="prism-text">Shift Your Shade</h1>
+        <div class="meta-row"><span id="regModeBadge" class="badge accent">ลงทะเบียนล่วงหน้า (Pre-Reg)</span></div>
       </div>
 
       <div class="stepper">
@@ -578,7 +466,6 @@
 
       <div id="regErr" class="inline-err hidden"></div>
 
-      <!-- STEP 1 -->
       <div id="regStep1" class="card">
         <div class="card-head">
           <h2 class="card-title">ข้อมูลผู้เข้าร่วม</h2>
@@ -592,11 +479,11 @@
           </div>
           <label class="check-row">
             <input id="cPdpa" type="checkbox" />
-            <span><span class="req">*</span> ข้าพเจ้ายินยอมให้เก็บข้อมูลเพื่อลงทะเบียน คำนวณคะแนนกิจกรรม และสรุปแบบสอบถามเป็นภาพรวมโดยไม่ระบุชื่อ</span>
+            <span><span class="req">*</span> ยินยอมให้เก็บข้อมูลเพื่อลงทะเบียน คำนวณ Prism Rays และสรุปแบบสอบถามเป็นภาพรวมโดยไม่ระบุชื่อ</span>
           </label>
           <label class="check-row">
             <input id="cPhoto" type="checkbox" />
-            <span><span class="req">*</span> ข้าพเจ้ารับทราบและยินยอมให้บันทึกภาพและวิดีโอบรรยากาศงานเพื่อการประชาสัมพันธ์และสรุปผลโครงการ</span>
+            <span><span class="req">*</span> รับทราบและยินยอมให้บันทึกภาพและวิดีโอบรรยากาศงานเพื่อประชาสัมพันธ์และสรุปผลโครงการ</span>
           </label>
         </div>
 
@@ -621,8 +508,8 @@
             </select>
           </div>
           <div class="field">
-            <label for="fFullName">ชื่อ-สกุล (ไม่ต้องใส่คำนำหน้า)<span class="req">*</span></label>
-            <input id="fFullName" type="text" placeholder="เช่น ใจดี มีฝัน" />
+            <label for="fFullName">ชื่อ-สกุล<span class="req">*</span></label>
+            <input id="fFullName" type="text" placeholder="ไม่ต้องใส่คำนำหน้า" />
           </div>
         </div>
 
@@ -643,7 +530,7 @@
               </select>
             </div>
             <div>
-              <label for="fYear">ชั้นปี (ปีการศึกษา 2569)<span class="req">*</span></label>
+              <label for="fYear">ชั้นปี (2569)<span class="req">*</span></label>
               <select id="fYear">
                 <option value="">เลือกชั้นปี</option>
                 <option value="ชั้นปี 1">ชั้นปี 1</option>
@@ -658,30 +545,25 @@
         </div>
 
         <div id="secOtherUni" class="field hidden">
-          <label for="fInstitution">มหาวิทยาลัย / สถาบันการศึกษา<span class="req">*</span></label>
+          <label for="fInstitution">มหาวิทยาลัย / สถาบัน<span class="req">*</span></label>
           <input id="fInstitution" type="text" placeholder="ระบุชื่อมหาวิทยาลัย" />
         </div>
-
         <div id="secGeneralOrg" class="field hidden">
           <label for="fOrg">หน่วยงานที่สังกัด<span class="req">*</span></label>
-          <input id="fOrg" type="text" placeholder="ระบุชื่อบริษัท / องค์กร / สถานะ" />
+          <input id="fOrg" type="text" placeholder="บริษัท / องค์กร / สถานะ" />
         </div>
-
         <div id="secTuFaculty" class="field">
           <label for="fTuFaculty">คณะ / สถาบัน / วิทยาลัย (มธ.)<span class="req">*</span></label>
           <select id="fTuFaculty"></select>
         </div>
-
         <div id="secOtherFaculty" class="field hidden">
           <label for="fOtherFaculty">คณะ<span class="req">*</span></label>
           <input id="fOtherFaculty" type="text" placeholder="ระบุชื่อคณะ" />
         </div>
-
         <div id="secMajor" class="field">
           <label for="fMajor">สาขาวิชา<span class="req">*</span></label>
-          <input id="fMajor" type="text" placeholder="เช่น การตลาด, วิศวกรรมโยธา (หากไม่มีใส่ -)" />
+          <input id="fMajor" type="text" placeholder="หากไม่มีใส่ -" />
         </div>
-
         <div id="secTuCampus" class="field">
           <label for="fTuCampus">ศูนย์การศึกษา<span class="req">*</span></label>
           <select id="fTuCampus">
@@ -692,12 +574,10 @@
             <option value="พัทยา">พัทยา</option>
           </select>
         </div>
-
         <div id="secOtherCampus" class="field hidden">
           <label for="fOtherCampus">ศูนย์การศึกษา / วิทยาเขต<span class="req">*</span></label>
-          <input id="fOtherCampus" type="text" placeholder="เช่น บางเขน, ศรีราชา (หากไม่มีใส่ -)" />
+          <input id="fOtherCampus" type="text" placeholder="หากไม่มีใส่ -" />
         </div>
-
         <div id="secStudentId" class="field">
           <label for="fStudentId">เลขทะเบียนนักศึกษา<span class="req">*</span></label>
           <input id="fStudentId" type="text" inputmode="numeric" placeholder="เช่น 670xxxxxxx" />
@@ -709,17 +589,14 @@
           <label for="fEmail">อีเมลที่ติดต่อได้<span class="req">*</span></label>
           <input id="fEmail" type="email" placeholder="name@example.com" />
         </div>
-
         <div class="field">
           <label for="fPhone">เบอร์โทรศัพท์<span class="req">*</span></label>
           <input id="fPhone" type="tel" placeholder="เช่น 0812345678" />
         </div>
-
         <div class="field">
           <label for="fIg">Instagram (ไม่บังคับ)</label>
           <input id="fIg" type="text" placeholder="เช่น @your.ig" />
         </div>
-
         <div class="field">
           <label for="fLineId">LINE ID (ไม่บังคับ)</label>
           <input id="fLineId" type="text" placeholder="เช่น yourlineid" />
@@ -727,13 +604,12 @@
 
         <label class="check-box-standalone">
           <input id="cShare" type="checkbox" />
-          <span><strong>[ทางเลือก]</strong> ยินยอมแสดงชื่อเล่น คณะ/หน่วยงาน และช่องทางติดต่อ (IG / LINE ID) ให้เฉพาะคนที่สแกน QR Connect กันเท่านั้น</span>
+          <span><strong>[ทางเลือก]</strong> แสดงชื่อเล่น คณะ และช่องทางติดต่อ (IG / LINE ID) ให้เฉพาะคนที่สแกน QR Connect กัน</span>
         </label>
 
         <button type="button" class="btn btn-primary" onclick="goRegStep(2)">ถัดไป →</button>
       </div>
 
-      <!-- STEP 2 -->
       <div id="regStep2" class="card hidden">
         <div class="card-head">
           <h2 class="card-title">แบบสอบถาม (Q1-Q6)</h2>
@@ -746,38 +622,31 @@
         </div>
       </div>
 
-      <!-- STEP 3 -->
       <div id="regStep3" class="card hidden">
         <div class="card-head">
           <h2 class="card-title">ตรวจสอบข้อมูลก่อนส่ง</h2>
           <span class="caption num">3 / 3</span>
         </div>
-        <p class="muted" style="margin:-4px 0 12px;">เช็กความถูกต้องของข้อมูล แล้วกดยืนยันเพื่อส่งลงทะเบียน</p>
-        <div id="regSummary" class="summary-list"></div>
+        <div id="regSummary"></div>
         <div class="btn-row">
           <button type="button" class="btn btn-secondary" onclick="goRegStep(2)">← ย้อนกลับ</button>
-          <button type="button" class="btn btn-primary" onclick="submitRegistration()">ยืนยันและส่งข้อมูลลงทะเบียน</button>
+          <button type="button" class="btn btn-primary" onclick="submitRegistration()">ยืนยันลงทะเบียน</button>
         </div>
       </div>
     </div>
 
-    <!-- MAIN APP VIEW -->
     <div id="mainView" class="hidden">
-      <!-- TAB: PASS -->
       <div id="tabPass">
         <div id="regSuccessBanner" class="success-banner hidden">
           <div>
-            <div class="s-lead">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
-              <span>ลงทะเบียนสำเร็จแล้ว</span>
-            </div>
+            <div class="s-lead">ลงทะเบียนสำเร็จแล้ว</div>
             <p id="regSuccessDetail">บันทึกข้อมูลเรียบร้อย แสดง QR Code ด้านล่างให้สตาฟเช็กอินหน้างานได้เลย</p>
           </div>
-          <button type="button" class="close-x" onclick="$('regSuccessBanner').classList.add('hidden')" aria-label="ปิด">×</button>
+          <button type="button" class="close-x" onclick="$('regSuccessBanner').classList.add('hidden')">×</button>
         </div>
 
-        <!-- Ticket Pass -->
-        <div class="ticket">
+        <div class="ticket" id="ticketCard">
+          <div class="ticket-prism-bar" id="ticketAccentLine"></div>
           <div class="ticket-head">
             <div>
               <div class="ticket-eyebrow">Shift Your Shade · 30 Jan 2027</div>
@@ -789,19 +658,16 @@
               <div id="pCheckinBadge"></div>
             </div>
           </div>
-
-          <div class="ticket-perf"><div class="ticket-perf-line"></div></div>
-
+          <div class="ticket-divider"></div>
           <div class="ticket-body">
             <div class="qr-frame"><div id="qrCanvas"></div></div>
-            <div class="caption">แสดง QR นี้ให้สตาฟเช็กอิน หรือให้เพื่อนสแกน Connect (แคปเก็บไว้กันเน็ตช้าได้)</div>
-            <button type="button" id="btnSendReceipt" class="btn btn-secondary btn-sm hidden" style="margin-top:10px;" onclick="sendReceiptToChat(false)">ส่งการ์ดบัตรเข้าแชต LINE</button>
+            <div class="caption">แสดง QR นี้ให้สตาฟเช็กอิน หรือให้เพื่อนสแกน Connect</div>
+            <button type="button" id="btnSendReceipt" class="btn btn-secondary btn-sm hidden" style="margin-top:11px;" onclick="sendReceiptToChat(false)">ส่งการ์ดบัตรเข้าแชต LINE</button>
           </div>
-
           <div class="ticket-metrics">
             <div class="metric-cell">
               <div class="metric-val" id="pEarned">0</div>
-              <div class="metric-lbl">คะแนนสะสม</div>
+              <div class="metric-lbl">Rays สะสม</div>
             </div>
             <div class="metric-cell">
               <div class="metric-val" id="pConnects">0</div>
@@ -817,20 +683,22 @@
         <div class="card">
           <div class="pts-row">
             <div>
-              <div class="caption">คะแนนคงเหลือ</div>
-              <div class="pts-big" id="pCurrentRays">0</div>
+              <div class="caption">Prism Rays คงเหลือ</div>
+              <div><span class="pts-big" id="pCurrentRays">0</span><span class="pts-unit">Rays</span></div>
             </div>
             <div style="text-align:right;">
-              <span class="tag" id="pStage">เริ่มต้น</span>
-              <div class="caption" style="margin-top:5px;" id="pGoalHint">เกณฑ์แลกสิทธิ์ Expert: 60 คะแนน</div>
+              <span class="badge prism-pill" id="pStage">White Light</span>
+              <div class="caption" style="margin-top:6px;" id="pGoalHint">แลก Expert: 60 Rays</div>
             </div>
           </div>
           <div class="progress-track"><div id="pProgress" class="progress-fill" style="width:0%;"></div></div>
+          <div class="stage-scale"><span>White Light</span><span>30</span><span>60</span><span>100+</span></div>
         </div>
 
         <div class="card">
           <div class="card-head" style="margin-bottom:12px;padding-bottom:10px;">
-            <h2 class="card-title" style="font-size:15px;">ความคืบหน้ากิจกรรม</h2>
+            <h2 class="card-title" style="font-size:15px;">Spectrum Bar</h2>
+            <span class="caption num" id="pLitCount">0 / 7</span>
           </div>
           <div class="spectrum-grid" id="spectrumBar"></div>
         </div>
@@ -840,77 +708,59 @@
             <h2 class="card-title" style="font-size:15px;">ลิงก์ในงาน</h2>
           </div>
           <div style="display:grid;gap:9px;">
-            <button id="btnIdentity" class="btn btn-primary" onclick="openIdentityTest()">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
-              <span>ทำ Identity Test (Session 2)</span>
-            </button>
-            <button id="btnBooklet" class="btn btn-secondary" onclick="openBooklet()">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
-              <span>เปิด Digital Booklet</span>
-            </button>
+            <button id="btnIdentity" class="btn btn-primary" onclick="openIdentityTest()">ทำ Identity Test (Session 2)</button>
+            <button id="btnBooklet" class="btn btn-secondary" onclick="openBooklet()">เปิด Digital Booklet</button>
           </div>
         </div>
       </div>
 
-      <!-- TAB: CONNECT -->
       <div id="tabConnect" class="hidden">
         <div class="page-head" style="margin-bottom:16px;">
           <div class="eyebrow">Networking</div>
-          <h1 style="font-size:23px;">Connect</h1>
+          <h1 class="prism-text" style="font-size:24px;">Connect</h1>
         </div>
-
         <div class="card">
           <p class="muted" style="margin:0 0 14px;">
-            สแกน QR เพื่อรับ <strong id="cPtsInfo" style="color:var(--ink);">+10 คะแนนทั้งสองฝ่าย</strong> (โบนัสคนละสี +<span id="cBonusInfo">5</span> คะแนน, รับคะแนนสูงสุด <span id="cCapInfo">10</span> คนแรก)
+            สแกน QR รับ <strong id="cPtsInfo" style="color:var(--text);">+10 Rays ทั้งสองฝ่าย</strong> (คนละเฉดสี +<span id="cBonusInfo">5</span> Rays, สูงสุด <span id="cCapInfo">10</span> คนแรก)
           </p>
-          <button type="button" class="btn btn-primary" onclick="startScanConnect()">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>
-            <span>สแกน QR ด้วยกล้อง LINE</span>
-          </button>
+          <button type="button" class="btn btn-primary" onclick="startScanConnect()">สแกน QR ด้วยกล้อง LINE</button>
           <div class="input-inline">
             <input id="manualCodeInput" type="text" placeholder="กรอกรหัส เช่น SS012" />
             <button type="button" class="btn btn-secondary btn-sm" onclick="submitManualConnect()">Connect</button>
           </div>
         </div>
-
         <div class="card">
           <div class="card-head" style="margin-bottom:10px;padding-bottom:10px;">
             <h2 class="card-title" style="font-size:15.5px;">รายชื่อที่ Connect แล้ว</h2>
-            <span class="tag num" id="netCountBadge">0 คน</span>
+            <span class="badge num" id="netCountBadge">0 คน</span>
           </div>
           <div id="friendsList"></div>
         </div>
       </div>
 
-      <!-- TAB: EXPERT -->
       <div id="tabExpert" class="hidden">
         <div class="page-head" style="margin-bottom:16px;">
           <div class="eyebrow">Zone 4</div>
-          <h1 style="font-size:23px;">Expert</h1>
+          <h1 class="prism-text" style="font-size:24px;">Expert</h1>
         </div>
-
         <div class="card">
           <div class="card-head" style="margin-bottom:10px;padding-bottom:10px;">
             <h2 class="card-title" style="font-size:15.5px;">สิทธิ์ของฉัน</h2>
           </div>
           <div id="myTickets"></div>
         </div>
-
         <div class="card">
           <div class="card-head" style="margin-bottom:10px;padding-bottom:10px;">
             <h2 class="card-title" style="font-size:15.5px;">รอบที่เปิดจอง</h2>
             <button type="button" class="link-btn" onclick="loadSlots()">รีเฟรช</button>
           </div>
-          <p class="muted" style="margin:0 0 12px;" id="expertRuleText">
-            ใช้ 60 คะแนน และ Connect อย่างน้อย 2 คน เพื่อแลกสิทธิ์เข้าคุยกับ Expert
-          </p>
+          <p class="muted" style="margin:0 0 12px;" id="expertRuleText">ใช้ 60 Rays เพื่อแลกสิทธิ์เข้าคุยกับ Expert</p>
           <div id="slotsList"><div class="muted">กำลังโหลดรอบว่าง...</div></div>
         </div>
       </div>
     </div>
   </main>
 
-  <!-- Minimal Bottom Nav -->
   <nav id="bottomNav" class="bottom-nav hidden">
     <div class="bottom-nav-inner">
       <button type="button" class="nav-btn active" data-tab="Pass" onclick="switchTab('Pass')">
@@ -929,10 +779,8 @@
   </nav>
 
   <script>
-    // ====== ตั้งค่าเชื่อมต่อระบบ ======
     const API_URL = 'https://script.google.com/macros/s/AKfycbzm8hlNUhBAfKZ10kAp9omX0PpEc3ycvtRLFAIdiJ7ljXCtBGaGuz27fDAY87cNhGG9/exec';
     const LIFF_ID = '2013490055-n0LxC7X1';
-    // ===============================
 
     const TU_FACULTIES = [
       'คณะนิติศาสตร์', 'คณะพาณิชยศาสตร์และการบัญชี', 'คณะรัฐศาสตร์', 'คณะเศรษฐศาสตร์',
@@ -955,43 +803,46 @@
     ];
 
     const SHADE_META = {
-      CRIMSON: { label: 'แดงเลือดหมู', color: '#A3162D' },
-      ORANGE:  { label: 'ส้ม', color: '#D96B27' },
-      YELLOW:  { label: 'เหลือง', color: '#D4A017' },
-      GREEN:   { label: 'เขียว', color: '#1F7A53' },
-      BLUE:    { label: 'น้ำเงิน', color: '#275DAD' },
-      PURPLE:  { label: 'ม่วง', color: '#6D48A8' }
+      CRIMSON: { label: 'แดงเลือดหมู', eng: 'Crimson', color: '#be123c' },
+      ORANGE:  { label: 'ส้ม',        eng: 'Orange',  color: '#f97316' },
+      YELLOW:  { label: 'เหลือง',     eng: 'Yellow',  color: '#facc15' },
+      GREEN:   { label: 'เขียว',      eng: 'Green',   color: '#10b981' },
+      BLUE:    { label: 'น้ำเงิน',    eng: 'Blue',    color: '#3b82f6' },
+      PURPLE:  { label: 'ม่วง',       eng: 'Purple',  color: '#8b5cf6' }
     };
 
     const SPECTRUM_ITEMS = [
-      { id: 'CHECKIN', label: 'เช็กอิน', color: '#141413', acts: ['CHECKIN'] },
-      { id: 'IDENTITY', label: 'Identity', color: '#6D48A8', acts: ['IDENTITY'] },
-      { id: 'PITCH', label: 'Pitch', color: '#A3162D', acts: ['GAME_PITCH'] },
-      { id: 'PERSONA', label: 'Persona', color: '#D96B27', acts: ['GAME_PERSONA', 'BAR_ZONE'] },
-      { id: 'FAILFIX', label: 'Fail&Fix', color: '#D4A017', acts: ['GAME_FAILFIX'] },
-      { id: 'SELF', label: 'Yourself', color: '#1F7A53', acts: ['SELF_MAILBOX'] },
-      { id: 'SPON', label: 'Sponsor', color: '#275DAD', acts: ['SPONSOR_1', 'SPONSOR_2', 'SPONSOR_3'] }
+      { id: 'CHECKIN',  label: 'Check-in', color: '#f8fafc', glow: 'rgba(248,250,252,0.35)', tint: 'rgba(248,250,252,0.12)', acts: ['CHECKIN'] },
+      { id: 'IDENTITY', label: 'Identity', color: '#8b5cf6', glow: 'rgba(139,92,246,0.45)',  tint: 'rgba(139,92,246,0.16)',  acts: ['IDENTITY'] },
+      { id: 'PITCH',    label: 'Pitch',    color: '#be123c', glow: 'rgba(190,18,60,0.45)',   tint: 'rgba(190,18,60,0.16)',   acts: ['GAME_PITCH'] },
+      { id: 'PERSONA',  label: 'Persona',  color: '#f97316', glow: 'rgba(249,115,22,0.45)',  tint: 'rgba(249,115,22,0.16)',  acts: ['GAME_PERSONA', 'BAR_ZONE'] },
+      { id: 'FAILFIX',  label: 'Fail&Fix', color: '#facc15', glow: 'rgba(250,204,21,0.42)',  tint: 'rgba(250,204,21,0.14)',  acts: ['GAME_FAILFIX'] },
+      { id: 'SELF',     label: 'Yourself', color: '#10b981', glow: 'rgba(16,185,129,0.45)',  tint: 'rgba(16,185,129,0.16)',  acts: ['SELF_MAILBOX'] },
+      { id: 'SPON',     label: 'Sponsor',  color: '#3b82f6', glow: 'rgba(59,130,246,0.45)',  tint: 'rgba(59,130,246,0.16)',  acts: ['SPONSOR_1', 'SPONSOR_2', 'SPONSOR_3'] }
     ];
 
     const state = {
       userId: '', displayName: '', regMode: '',
       config: null, profile: null,
       group: 'นักศึกษามหาวิทยาลัยธรรมศาสตร์',
-      answers: {},
-      justRegistered: false,
-      receiptSent: false
+      answers: {}, justRegistered: false, receiptSent: false,
+      preview: false, previewPreset: 'full', previewShade: 'PURPLE'
     };
 
     function $(id) { return document.getElementById(id); }
     function esc(s) {
-      return String(s === undefined || s === null ? '' : s)
+      return String(s == null ? '' : s)
         .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    function formatStage(raw) {
-      if (!raw || raw === 'White Light') return 'เริ่มต้น';
-      return raw;
+    function resolveStage(raw, earned) {
+      if (raw && raw !== 'เริ่มต้น') return raw;
+      const pts = Number(earned || 0);
+      if (pts >= 100) return 'Full Spectrum';
+      if (pts >= 60) return 'Vivid Prism';
+      if (pts >= 30) return 'Refracting';
+      return 'White Light';
     }
 
     let toastTimer;
@@ -1000,7 +851,7 @@
       el.textContent = msg;
       el.className = 'toast ' + type;
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add('hidden'), 3800);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3600);
     }
 
     function setBusy(on, text = 'กำลังบันทึกข้อมูล...') {
@@ -1008,138 +859,64 @@
       $('busy').classList.toggle('hidden', !on);
     }
 
-    function togglePdpa(show) {
-      $('pdpaModal').classList.toggle('hidden', !show);
-    }
+    function togglePdpa(show) { $('pdpaModal').classList.toggle('hidden', !show); }
 
     function canSendToChat() {
+      if (state.preview) return false;
       try {
         if (typeof liff === 'undefined' || !liff.isInClient()) return false;
         const ctx = liff.getContext();
         return Boolean(ctx && (ctx.type === 'utou' || ctx.type === 'room' || ctx.type === 'group'));
-      } catch (e) {
-        return false;
-      }
+      } catch (e) { return false; }
     }
 
     function buildReceiptFlex(p) {
-      const safeName = (String(p.nickname || p.fullName || '-').trim() || '-').slice(0, 40);
-      const safeFaculty = (String(p.faculty || '-').trim() || '-').slice(0, 60);
-      const safeCode = (String(p.shadeCode || '-').trim() || '-');
-      const statusText = p.checkedIn ? 'เช็กอินแล้ว' : 'รอเช็กอินหน้างาน';
-      const statusColor = p.checkedIn ? '#0F6B46' : '#A3162D';
-      const liffUrl = 'https://liff.line.me/' + LIFF_ID;
-
+      const code = String(p.shadeCode || '-').trim();
       return {
         type: 'flex',
-        altText: 'บัตรเข้างาน Shift Your Shade รหัส ' + safeCode,
+        altText: 'บัตรเข้างาน Shift Your Shade รหัส ' + code,
         contents: {
-          type: 'bubble',
-          size: 'kilo',
+          type: 'bubble', size: 'kilo',
           header: {
-            type: 'box',
-            layout: 'vertical',
-            backgroundColor: '#141413',
-            paddingAll: '18px',
+            type: 'box', layout: 'vertical', backgroundColor: '#080a0f', paddingAll: '18px',
             contents: [
-              {
-                type: 'text',
-                text: 'SHIFT YOUR SHADE · 30 JAN 2027',
-                size: 'xxs',
-                color: '#A6A39B',
-                weight: 'bold'
-              },
-              {
-                type: 'text',
-                text: 'ลงทะเบียนสำเร็จแล้ว',
-                size: 'lg',
-                color: '#FFFFFF',
-                weight: 'bold',
-                margin: 'sm'
-              },
-              {
-                type: 'text',
-                text: 'รหัส ' + safeCode,
-                size: 'md',
-                color: '#E2DFD7',
-                weight: 'bold',
-                margin: 'xs'
-              }
+              { type: 'text', text: 'SHIFT YOUR SHADE · 30 JAN 2027', size: 'xxs', color: '#94a3b8', weight: 'bold' },
+              { type: 'text', text: 'ลงทะเบียนสำเร็จแล้ว', size: 'lg', color: '#f8fafc', weight: 'bold', margin: 'sm' },
+              { type: 'text', text: 'รหัส ' + code, size: 'md', color: '#c4b5fd', weight: 'bold', margin: 'xs' }
             ]
           },
           body: {
-            type: 'box',
-            layout: 'vertical',
-            backgroundColor: '#FFFFFF',
-            paddingAll: '18px',
-            spacing: 'sm',
+            type: 'box', layout: 'vertical', backgroundColor: '#0f131d', paddingAll: '18px', spacing: 'sm',
             contents: [
-              {
-                type: 'box',
-                layout: 'horizontal',
-                contents: [
-                  { type: 'text', text: 'ชื่อเล่น', size: 'sm', color: '#7F7C75', flex: 2 },
-                  { type: 'text', text: safeName, size: 'sm', color: '#141413', weight: 'bold', align: 'end', flex: 4, wrap: true }
-                ]
-              },
-              {
-                type: 'box',
-                layout: 'horizontal',
-                contents: [
-                  { type: 'text', text: 'คณะ/สังกัด', size: 'sm', color: '#7F7C75', flex: 2 },
-                  { type: 'text', text: safeFaculty, size: 'sm', color: '#141413', align: 'end', flex: 4, wrap: true }
-                ]
-              },
-              {
-                type: 'box',
-                layout: 'horizontal',
-                contents: [
-                  { type: 'text', text: 'สถานะ', size: 'sm', color: '#7F7C75', flex: 2 },
-                  { type: 'text', text: statusText, size: 'sm', color: statusColor, weight: 'bold', align: 'end', flex: 4 }
-                ]
-              },
-              {
-                type: 'separator',
-                margin: 'md',
-                color: '#E2DFD7'
-              },
-              {
-                type: 'text',
-                text: 'กดปุ่มด้านล่างเพื่อเปิด QR Code เช็กอิน คะแนนสะสม และจองรอบ Expert ได้ตลอดเวลา',
-                size: 'xs',
-                color: '#55534E',
-                wrap: true,
-                margin: 'md'
-              }
+              { type: 'box', layout: 'horizontal', contents: [
+                { type: 'text', text: 'ชื่อเล่น', size: 'sm', color: '#94a3b8', flex: 2 },
+                { type: 'text', text: String(p.nickname || p.fullName || '-').slice(0, 40), size: 'sm', color: '#f8fafc', weight: 'bold', align: 'end', flex: 4, wrap: true }
+              ]},
+              { type: 'box', layout: 'horizontal', contents: [
+                { type: 'text', text: 'คณะ/สังกัด', size: 'sm', color: '#94a3b8', flex: 2 },
+                { type: 'text', text: String(p.faculty || '-').slice(0, 60), size: 'sm', color: '#f8fafc', align: 'end', flex: 4, wrap: true }
+              ]},
+              { type: 'box', layout: 'horizontal', contents: [
+                { type: 'text', text: 'สถานะ', size: 'sm', color: '#94a3b8', flex: 2 },
+                { type: 'text', text: p.checkedIn ? 'เช็กอินแล้ว' : 'รอเช็กอินหน้างาน', size: 'sm', color: p.checkedIn ? '#10b981' : '#f97316', weight: 'bold', align: 'end', flex: 4 }
+              ]}
             ]
           },
           footer: {
-            type: 'box',
-            layout: 'vertical',
-            backgroundColor: '#F7F6F2',
-            paddingAll: '12px',
-            contents: [
-              {
-                type: 'button',
-                style: 'primary',
-                color: '#141413',
-                height: 'sm',
-                action: {
-                  type: 'uri',
-                  label: 'เปิดบัตรเข้างาน',
-                  uri: liffUrl
-                }
-              }
-            ]
+            type: 'box', layout: 'vertical', backgroundColor: '#080a0f', paddingAll: '12px',
+            contents: [{
+              type: 'button', style: 'primary', color: '#be123c', height: 'sm',
+              action: { type: 'uri', label: 'เปิดบัตรเข้างาน', uri: 'https://liff.line.me/' + LIFF_ID }
+            }]
           }
         }
       };
     }
 
     async function sendReceiptToChat(silent = false) {
-      if (!state.profile) return false;
+      if (state.preview || !state.profile) return false;
       if (!canSendToChat()) {
-        if (!silent) showToast('ฟีเจอร์นี้ใช้ได้เมื่อเปิดจากห้องแชต LINE OA @152rmnfm เท่านั้น', '');
+        if (!silent) showToast('ใช้ได้เฉพาะเมื่อเปิดจากแชต LINE OA @152rmnfm', '');
         return false;
       }
       try {
@@ -1148,67 +925,81 @@
         if (!silent) showToast('ส่งการ์ดบัตรเข้าแชต LINE เรียบร้อยแล้ว', 'ok');
         return true;
       } catch (e) {
-        if (!silent) showToast('ส่งเข้าแชตไม่สำเร็จ กรุณาตรวจสอบสิทธิ์ chat_message.write ใน LINE Developers', 'err');
+        if (!silent) showToast('ส่งเข้าแชตไม่สำเร็จ เช็กสิทธิ์ chat_message.write ใน LINE Developers', 'err');
         return false;
       }
     }
 
     function renderFaqContent() {
       const cfg = state.config || {};
-      const goal = Number(cfg.expertCost || 60);
-      const minConn = Number(cfg.expertMinConnect || 0);
-      const cPts = Number(cfg.connectPoints || 10);
-      const bonus = Number(cfg.diffShadeBonus || 5);
-      const cap = Number(cfg.connectPaidCap || 10);
-
       const items = [
-        ['ลงทะเบียนเสร็จแล้วต้องทำยังไงต่อ?', 'เปิดดูบัตรเข้างานและ QR Code ได้ตลอดเวลาในแชต LINE OA @152rmnfm (แนะนำแคปหน้าจอบัตรเก็บไว้ด้วย) แล้วโชว์ให้สตาฟสแกนตอนเช็กอินหน้างาน'],
-        ['เก็บคะแนนยังไงบ้าง?', `ได้จากการเช็กอินเข้าร่วมโซนกิจกรรม และจากการสแกน QR Connect กับเพื่อน (+${cPts} คะแนนทั้งสองฝ่าย, โบนัสคนละสี +${bonus} คะแนน, สูงสุด ${cap} คนแรก)`],
-        ['จองรอบ Expert ต้องมีกี่คะแนน?', `ใช้ ${goal} คะแนน และ Connect อย่างน้อย ${minConn} คน กดจองได้จากเมนู Expert เมื่อรอบนั้นยังมีที่นั่งว่าง`],
-        ['คำตอบแบบสอบถาม Q1-Q6 มีชื่อเราติดไหม?', 'ไม่มี นำไปสรุปเป็นเปอร์เซ็นต์ภาพรวมแบบไม่ระบุชื่อเท่านั้น'],
-        ['ถ้ากรอกข้อมูลผิดหรือมีปัญหาการใช้งาน?', 'ทักแชต LINE OA @152rmnfm หรือแจ้งสตาฟจุดลงทะเบียนหน้างานได้เลย']
+        ['ลงทะเบียนเสร็จแล้วต้องทำยังไงต่อ?', 'เปิดดูบัตรเข้างานและ QR Code ได้ตลอดเวลาในแชต LINE OA @152rmnfm แล้วโชว์ให้สตาฟเช็กอินหน้างาน'],
+        ['เก็บ Prism Rays ยังไงบ้าง?', `เช็กอินเข้าโซนกิจกรรม และสแกน QR Connect (+${cfg.connectPoints || 10} Rays ทั้งสองฝ่าย, คนละสี +${cfg.diffShadeBonus || 5} Rays, สูงสุด ${cfg.connectPaidCap || 10} คนแรก)`],
+        ['Stage ของ Prism มีอะไรบ้าง?', 'White Light (0 ถึง 29 Rays), Refracting (30 ถึง 59 Rays), Vivid Prism (60 ถึง 99 Rays) และ Full Spectrum (100+ Rays)'],
+        ['จองรอบ Expert ต้องมีกี่ Rays?', `ใช้ ${cfg.expertCost || 60} Rays และ Connect อย่างน้อย ${cfg.expertMinConnect || 0} คน`],
+        ['พบปัญหาการใช้งาน?', 'ทักแชต LINE OA @152rmnfm หรือติดต่อสตาฟจุดลงทะเบียนหน้างาน']
       ];
-      $('faqBody').innerHTML = items.map(([q, a]) => `
-        <div class="faq-item">
-          <p class="faq-q">${esc(q)}</p>
-          <p class="faq-a">${esc(a)}</p>
-        </div>`).join('');
+      $('faqBody').innerHTML = items.map(([q, a]) => `<div class="faq-item"><p class="faq-q">${esc(q)}</p><p class="faq-a">${esc(a)}</p></div>`).join('');
     }
-
-    function toggleFaq(show) {
-      if (show) renderFaqContent();
-      $('faqModal').classList.toggle('hidden', !show);
-    }
+    function toggleFaq(show) { if (show) renderFaqContent(); $('faqModal').classList.toggle('hidden', !show); }
 
     function showNotice(title, msg) {
-      $('bootView').classList.add('hidden');
-      $('regView').classList.add('hidden');
-      $('mainView').classList.add('hidden');
-      $('bottomNav').classList.add('hidden');
+      ['bootView', 'regView', 'mainView', 'bottomNav'].forEach(id => $(id).classList.add('hidden'));
       $('noticeTitle').textContent = title;
       $('noticeMsg').textContent = msg;
       $('noticeView').classList.remove('hidden');
     }
 
-    function detectRegMode() {
+    function getParam(key) {
       const p = new URLSearchParams(window.location.search);
-      let mode = p.get('mode') || '';
-      if (!mode && p.get('liff.state')) {
+      let val = p.get(key) || '';
+      if (!val && p.get('liff.state')) {
         try {
           const inner = decodeURIComponent(p.get('liff.state'));
           const q = inner.includes('?') ? inner.split('?')[1] : inner.replace(/^\//, '');
-          mode = new URLSearchParams(q).get('mode') || '';
+          val = new URLSearchParams(q).get(key) || '';
         } catch (e) {}
       }
-      return mode.toLowerCase() === 'walkin' ? 'WALK_IN' : '';
+      return val;
     }
 
+    function buildPreviewShadeChips() {
+      $('pvShadeChips').innerHTML = Object.keys(SHADE_META).map(k => {
+        const m = SHADE_META[k];
+        return `<button type="button" class="pv-chip" data-shade="${k}" onclick="setPreviewShade('${k}')"><span class="pv-dot" style="background:${m.color};"></span>${esc(m.eng)}</button>`;
+      }).join('');
+    }
+    function syncPreviewActiveChips(stageKey) {
+      document.querySelectorAll('#pvStageChips .pv-chip').forEach(b => b.classList.toggle('active', b.dataset.pv === stageKey));
+      document.querySelectorAll('#pvShadeChips .pv-chip').forEach(b => b.classList.toggle('active', b.dataset.shade === state.previewShade));
+    }
+    function openPreviewReg() {
+      syncPreviewActiveChips('reg');
+      ['bootView', 'mainView', 'bottomNav', 'noticeView'].forEach(id => $(id).classList.add('hidden'));
+      $('regView').classList.remove('hidden');
+    }
+    function setPreviewShade(k) {
+      state.previewShade = k;
+      if (state.previewPreset === 'white') state.previewPreset = 'mid';
+      applyPreviewPreset(state.previewPreset);
+    }
+    function applyPreviewPreset(key) {
+      state.previewPreset = key;
+      const presets = {
+        white: { checkedIn: false, currentRays: 10, totalEarned: 10, stage: 'White Light', identityShade: '', connectCount: 0, litActs: {}, friends: [], redemptions: [] },
+        mid:   { checkedIn: true, currentRays: 40, totalEarned: 40, stage: 'Refracting', identityShade: state.previewShade, connectCount: 2, litActs: { CHECKIN: true, IDENTITY: true, GAME_PITCH: true }, friends: [{ nickname: 'มิ้นท์', shadeCode: 'SS014', faculty: 'คณะพาณิชยศาสตร์และการบัญชี', yearLevel: 'ชั้นปี 3', identityShade: 'BLUE', igContact: 'IG: @mint.tbs' }], redemptions: [] },
+        vivid: { checkedIn: true, currentRays: 70, totalEarned: 70, stage: 'Vivid Prism', identityShade: state.previewShade, connectCount: 3, litActs: { CHECKIN: true, IDENTITY: true, GAME_PITCH: true, GAME_PERSONA: true, GAME_FAILFIX: true }, friends: [{ nickname: 'มิ้นท์', shadeCode: 'SS014', faculty: 'คณะพาณิชยศาสตร์และการบัญชี', yearLevel: 'ชั้นปี 3', identityShade: 'BLUE', igContact: 'IG: @mint.tbs' }], redemptions: [{ houseCode: 'B', slotId: 'R2', redeemId: 'EX-104', cost: 60, status: 'READY' }] },
+        full:  { checkedIn: true, currentRays: 55, totalEarned: 115, stage: 'Full Spectrum', identityShade: state.previewShade, connectCount: 5, litActs: { CHECKIN: true, IDENTITY: true, GAME_PITCH: true, GAME_PERSONA: true, GAME_FAILFIX: true, SELF_MAILBOX: true, SPONSOR_1: true }, friends: [{ nickname: 'มิ้นท์', shadeCode: 'SS014', faculty: 'คณะพาณิชยศาสตร์และการบัญชี', yearLevel: 'ชั้นปี 3', identityShade: 'BLUE', igContact: 'IG: @mint.tbs' }], redemptions: [{ houseCode: 'A', slotId: 'R1', redeemId: 'EX-209', cost: 60, status: 'ENTERED' }] }
+      };
+      const p = presets[key] || presets.full;
+      state.profile = { nickname: 'ดอร่า (Preview)', fullName: 'ตัวอย่าง ผู้เข้าร่วม', faculty: 'คณะพาณิชยศาสตร์และการบัญชี', shadeCode: 'SS001', ...p };
+      syncPreviewActiveChips(key);
+      renderMainApp();
+    }
+    function exitPreview() { window.location.href = window.location.origin + window.location.pathname; }
+
     async function apiPost(payload, retry = 1) {
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      });
+      const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
       if (!res.ok) throw new Error('เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ กรุณาลองใหม่อีกครั้ง');
       const data = await res.json();
       if (data && data.status === 'busy' && retry > 0) {
@@ -1219,10 +1010,7 @@
     }
 
     function initStaticForm() {
-      const sel = $('fTuFaculty');
-      sel.innerHTML = '<option value="">เลือกคณะ / สถาบัน / วิทยาลัย</option>' +
-        TU_FACULTIES.map(f => `<option value="${esc(f)}">${esc(f)}</option>`).join('');
-
+      $('fTuFaculty').innerHTML = '<option value="">เลือกคณะ / สถาบัน / วิทยาลัย</option>' + TU_FACULTIES.map(f => `<option value="${esc(f)}">${esc(f)}</option>`).join('');
       document.querySelectorAll('#groupPicker .choice-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('#groupPicker .choice-btn').forEach(b => b.classList.remove('selected'));
@@ -1231,26 +1019,16 @@
           applyGroupVisibility();
         });
       });
-
-      $('qContainer').innerHTML = QUESTIONS.map((q, idx) => {
-        const key = 'q' + (idx + 1);
-        return `
-          <div class="q-card">
-            <p>${esc(q)}</p>
-            <div class="yn-row">
-              <button type="button" class="yn-btn" id="${key}_yes" onclick="pickAnswer('${key}','ใช่')">ใช่</button>
-              <button type="button" class="yn-btn" id="${key}_no" onclick="pickAnswer('${key}','ไม่ใช่')">ไม่ใช่</button>
-            </div>
-          </div>`;
+      $('qContainer').innerHTML = QUESTIONS.map((q, i) => {
+        const k = 'q' + (i + 1);
+        return `<div class="q-card"><p>${esc(q)}</p><div class="yn-row"><button type="button" class="yn-btn" id="${k}_yes" onclick="pickAnswer('${k}','ใช่')">ใช่</button><button type="button" class="yn-btn" id="${k}_no" onclick="pickAnswer('${k}','ไม่ใช่')">ไม่ใช่</button></div></div>`;
       }).join('');
     }
-
-    function pickAnswer(key, val) {
-      state.answers[key] = val;
-      $(key + '_yes').className = 'yn-btn' + (val === 'ใช่' ? ' selected' : '');
-      $(key + '_no').className = 'yn-btn' + (val === 'ไม่ใช่' ? ' selected' : '');
+    function pickAnswer(k, v) {
+      state.answers[k] = v;
+      $(k + '_yes').className = 'yn-btn' + (v === 'ใช่' ? ' selected' : '');
+      $(k + '_no').className = 'yn-btn' + (v === 'ไม่ใช่' ? ' selected' : '');
     }
-
     function applyGroupVisibility() {
       const isTU = state.group === 'นักศึกษามหาวิทยาลัยธรรมศาสตร์';
       const isOther = state.group === 'นักศึกษามหาวิทยาลัยอื่น ๆ';
@@ -1265,82 +1043,45 @@
       $('secOtherCampus').classList.toggle('hidden', !isOther);
       $('secStudentId').classList.toggle('hidden', isGen);
     }
-
     function showRegErr(msg) {
       const el = $('regErr');
       if (!msg) { el.classList.add('hidden'); return; }
-      el.textContent = msg;
-      el.classList.remove('hidden');
+      el.textContent = msg; el.classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-
-    function goRegStep(step) {
-      showRegErr('');
-      if (step === 2) {
-        const err = validateStep1();
-        if (err) { showRegErr(err); return; }
-      }
-      if (step === 3) {
-        for (let i = 1; i <= 6; i++) {
-          if (!state.answers['q' + i]) {
-            showRegErr('กรุณาตอบคำถามข้อ ' + i + ' (เลือก ใช่ หรือ ไม่ใช่)');
-            return;
-          }
-        }
-        renderStep3Summary();
-      }
-      [1, 2, 3].forEach(n => {
-        $('regStep' + n).classList.toggle('hidden', n !== step);
-        const lbl = $('stepLbl' + n);
-        lbl.className = 'step-item' + (n === step ? ' active' : (n < step ? ' done' : ''));
-      });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
     function validateStep1() {
-      if (!$('cPdpa').checked) return 'กรุณาติ๊กยินยอมนโยบายความเป็นส่วนตัว (PDPA) ด้านบนสุดก่อนดำเนินการต่อ';
-      if (!$('cPhoto').checked) return 'กรุณาติ๊กยินยอมการบันทึกภาพและวิดีโอด้านบนสุดก่อนดำเนินการต่อ';
-
-      const fullName = $('fFullName').value.trim();
-      const nickname = $('fNickname').value.trim();
-      const email = $('fEmail').value.trim();
-      const phone = $('fPhone').value.replace(/\D/g, '');
+      if (!$('cPdpa').checked) return 'กรุณาติ๊กยินยอมนโยบายความเป็นส่วนตัว (PDPA) ด้านบนสุด';
+      if (!$('cPhoto').checked) return 'กรุณาติ๊กยินยอมการบันทึกภาพและวิดีโอด้านบนสุด';
       if (!$('fTitle').value) return 'กรุณาเลือกคำนำหน้า';
-      if (!fullName) return 'กรุณากรอกชื่อ-สกุล';
-      if (!nickname) return 'กรุณากรอกชื่อเล่น';
-      if (state.group === 'นักศึกษามหาวิทยาลัยธรรมศาสตร์') {
+      if (!$('fFullName').value.trim()) return 'กรุณากรอกชื่อ-สกุล';
+      if (!$('fNickname').value.trim()) return 'กรุณากรอกชื่อเล่น';
+      const isTU = state.group === 'นักศึกษามหาวิทยาลัยธรรมศาสตร์';
+      const isOther = state.group === 'นักศึกษามหาวิทยาลัยอื่น ๆ';
+      if (isTU || isOther) {
         if (!$('fEduLevel').value) return 'กรุณาเลือกระดับการศึกษา';
         if (!$('fYear').value) return 'กรุณาเลือกชั้นปี';
-        if (!$('fTuFaculty').value) return 'กรุณาเลือกคณะ / สถาบัน / วิทยาลัย';
-        if (!$('fMajor').value.trim()) return 'กรุณากรอกสาขาวิชา (หากไม่มีให้ใส่ -)';
-        if (!$('fTuCampus').value) return 'กรุณาเลือกศูนย์การศึกษา';
+        if (isTU && !$('fTuFaculty').value) return 'กรุณาเลือกคณะ / สถาบัน / วิทยาลัย';
+        if (isOther && !$('fInstitution').value.trim()) return 'กรุณาระบุชื่อมหาวิทยาลัย / สถาบัน';
+        if (isOther && !$('fOtherFaculty').value.trim()) return 'กรุณาระบุชื่อคณะ';
+        if (!$('fMajor').value.trim()) return 'กรุณากรอกสาขาวิชา (หากไม่มีใส่ -)';
+        if (isTU && !$('fTuCampus').value) return 'กรุณาเลือกศูนย์การศึกษา';
+        if (isOther && !$('fOtherCampus').value.trim()) return 'กรุณาระบุศูนย์การศึกษา / วิทยาเขต (หากไม่มีใส่ -)';
         if (!$('fStudentId').value.trim()) return 'กรุณากรอกเลขทะเบียนนักศึกษา';
-      } else if (state.group === 'นักศึกษามหาวิทยาลัยอื่น ๆ') {
-        if (!$('fEduLevel').value) return 'กรุณาเลือกระดับการศึกษา';
-        if (!$('fYear').value) return 'กรุณาเลือกชั้นปี';
-        if (!$('fInstitution').value.trim()) return 'กรุณาระบุชื่อมหาวิทยาลัย / สถาบัน';
-        if (!$('fOtherFaculty').value.trim()) return 'กรุณาระบุชื่อคณะ';
-        if (!$('fMajor').value.trim()) return 'กรุณากรอกสาขาวิชา (หากไม่มีให้ใส่ -)';
-        if (!$('fOtherCampus').value.trim()) return 'กรุณาระบุศูนย์การศึกษา / วิทยาเขต (หากไม่มีให้ใส่ -)';
-        if (!$('fStudentId').value.trim()) return 'กรุณากรอกเลขทะเบียนนักศึกษา';
-      } else {
-        if (!$('fOrg').value.trim()) return 'กรุณาระบุหน่วยงานที่สังกัด';
+      } else if (!$('fOrg').value.trim()) {
+        return 'กรุณาระบุหน่วยงานที่สังกัด';
       }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return 'กรุณากรอกอีเมลให้ถูกต้อง';
-      if (!/^0\d{8,9}$/.test(phone)) return 'กรุณากรอกเบอร์โทรศัพท์ 9-10 หลักให้ถูกต้อง (ขึ้นต้นด้วย 0)';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('fEmail').value.trim())) return 'กรุณากรอกอีเมลให้ถูกต้อง';
+      if (!/^0\d{8,9}$/.test($('fPhone').value.replace(/\D/g, ''))) return 'กรุณากรอกเบอร์โทรศัพท์ 9 ถึง 10 หลัก (ขึ้นต้นด้วย 0)';
       return '';
     }
-
     function renderStep3Summary() {
       const isTU = state.group === 'นักศึกษามหาวิทยาลัยธรรมศาสตร์';
       const isOther = state.group === 'นักศึกษามหาวิทยาลัยอื่น ๆ';
-      const igVal = $('fIg').value.trim();
-      const lineVal = $('fLineId').value.trim();
       const rows = [
         ['ประเภทผู้เข้าร่วม', state.group],
         ['ชื่อ-สกุล', $('fTitle').value + ' ' + $('fFullName').value.trim()],
         ['ชื่อเล่น', $('fNickname').value.trim()],
-        ['สังกัด / สถาบัน', isTU ? 'มหาวิทยาลัยธรรมศาสตร์' : (isOther ? $('fInstitution').value.trim() : $('fOrg').value.trim())]
+        ['สังกัด', isTU ? 'มหาวิทยาลัยธรรมศาสตร์' : (isOther ? $('fInstitution').value.trim() : $('fOrg').value.trim())]
       ];
       if (isTU || isOther) {
         rows.push(['ระดับ / ชั้นปี', $('fEduLevel').value + ' · ' + $('fYear').value]);
@@ -1349,97 +1090,73 @@
         rows.push(['ศูนย์การศึกษา', isTU ? $('fTuCampus').value : $('fOtherCampus').value.trim()]);
         rows.push(['เลขทะเบียนนักศึกษา', $('fStudentId').value.trim()]);
       }
-      rows.push(['อีเมล', $('fEmail').value.trim()]);
-      rows.push(['เบอร์โทรศัพท์', $('fPhone').value.replace(/\D/g, '')]);
-      if (igVal) rows.push(['Instagram', igVal]);
-      if (lineVal) rows.push(['LINE ID', lineVal]);
-      rows.push(['แบบสอบถาม (Q1-Q6)', 'ตอบครบทั้ง 6 ข้อแล้ว']);
-      rows.push(['แชร์ช่องทางติดต่อเมื่อ Connect', $('cShare').checked ? 'ยินยอมแสดง' : 'ไม่แสดง']);
-
-      $('regSummary').innerHTML = rows.map(([k, v]) => `
-        <div class="summary-row">
-          <span class="k">${esc(k)}</span>
-          <span class="v">${esc(v)}</span>
-        </div>`).join('');
+      rows.push(['อีเมล', $('fEmail').value.trim()], ['เบอร์โทรศัพท์', $('fPhone').value.replace(/\D/g, '')]);
+      if ($('fIg').value.trim()) rows.push(['Instagram', $('fIg').value.trim()]);
+      if ($('fLineId').value.trim()) rows.push(['LINE ID', $('fLineId').value.trim()]);
+      rows.push(['แบบสอบถาม (Q1-Q6)', 'ตอบครบ 6 ข้อ'], ['แชร์ช่องทาง Connect', $('cShare').checked ? 'ยินยอมแสดง' : 'ไม่แสดง']);
+      $('regSummary').innerHTML = rows.map(([k, v]) => `<div class="summary-row"><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span></div>`).join('');
     }
-
-    async function submitRegistration() {
+    function goRegStep(step) {
       showRegErr('');
-      const step1Err = validateStep1();
-      if (step1Err) { showRegErr(step1Err); goRegStep(1); return; }
-
+      if (step === 2) { const err = validateStep1(); if (err) return showRegErr(err); }
+      if (step === 3) {
+        for (let i = 1; i <= 6; i++) if (!state.answers['q' + i]) return showRegErr('กรุณาตอบคำถามข้อ ' + i);
+        renderStep3Summary();
+      }
+      [1, 2, 3].forEach(n => {
+        $('regStep' + n).classList.toggle('hidden', n !== step);
+        $('stepLbl' + n).className = 'step-item' + (n === step ? ' active' : (n < step ? ' done' : ''));
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    async function submitRegistration() {
+      if (state.preview) { showToast('โหมด Preview ไม่มีการบันทึกจริง', ''); return applyPreviewPreset('white'); }
+      showRegErr('');
+      const err = validateStep1();
+      if (err) { showRegErr(err); return goRegStep(1); }
       const isTU = state.group === 'นักศึกษามหาวิทยาลัยธรรมศาสตร์';
       const isOther = state.group === 'นักศึกษามหาวิทยาลัยอื่น ๆ';
-      const igVal = $('fIg').value.trim();
-      const lineVal = $('fLineId').value.trim();
-      const contactParts = [];
-      if (igVal) contactParts.push('IG: ' + igVal);
-      if (lineVal) contactParts.push('LINE: ' + lineVal);
-
-      const payload = {
-        action: 'register',
-        userId: state.userId,
-        displayName: state.displayName,
-        regMode: state.regMode,
-        participantGroup: state.group,
-        title: $('fTitle').value,
-        fullName: $('fFullName').value.trim(),
-        nickname: $('fNickname').value.trim(),
-        educationLevel: (isTU || isOther) ? $('fEduLevel').value : '-',
-        yearLevel: (isTU || isOther) ? $('fYear').value : '-',
-        institution: isTU ? 'มหาวิทยาลัยธรรมศาสตร์' : (isOther ? $('fInstitution').value.trim() : $('fOrg').value.trim()),
-        faculty: isTU ? $('fTuFaculty').value : (isOther ? $('fOtherFaculty').value.trim() : '-'),
-        major: (isTU || isOther) ? $('fMajor').value.trim() : '-',
-        campus: isTU ? $('fTuCampus').value : (isOther ? $('fOtherCampus').value.trim() : '-'),
-        studentId: (isTU || isOther) ? $('fStudentId').value.trim() : '-',
-        email: $('fEmail').value.trim(),
-        phone: $('fPhone').value.replace(/\D/g, ''),
-        igContact: contactParts.join(' | '),
-        shareContactConsent: $('cShare').checked,
-        photoConsent: $('cPhoto').checked,
-        pdpaConsent: $('cPdpa').checked,
-        q1: state.answers.q1, q2: state.answers.q2, q3: state.answers.q3,
-        q4: state.answers.q4, q5: state.answers.q5, q6: state.answers.q6
-      };
-
+      const contacts = [];
+      if ($('fIg').value.trim()) contacts.push('IG: ' + $('fIg').value.trim());
+      if ($('fLineId').value.trim()) contacts.push('LINE: ' + $('fLineId').value.trim());
       setBusy(true, 'กำลังบันทึกการลงทะเบียน...');
       try {
-        const res = await apiPost(payload);
-        if (!res.ok) {
-          showRegErr(res.message || 'บันทึกข้อมูลไม่สำเร็จ กรุณาลองอีกครั้ง');
-          return;
-        }
+        const res = await apiPost({
+          action: 'register', userId: state.userId, displayName: state.displayName, regMode: state.regMode,
+          participantGroup: state.group, title: $('fTitle').value, fullName: $('fFullName').value.trim(),
+          nickname: $('fNickname').value.trim(),
+          educationLevel: (isTU || isOther) ? $('fEduLevel').value : '-',
+          yearLevel: (isTU || isOther) ? $('fYear').value : '-',
+          institution: isTU ? 'มหาวิทยาลัยธรรมศาสตร์' : (isOther ? $('fInstitution').value.trim() : $('fOrg').value.trim()),
+          faculty: isTU ? $('fTuFaculty').value : (isOther ? $('fOtherFaculty').value.trim() : '-'),
+          major: (isTU || isOther) ? $('fMajor').value.trim() : '-',
+          campus: isTU ? $('fTuCampus').value : (isOther ? $('fOtherCampus').value.trim() : '-'),
+          studentId: (isTU || isOther) ? $('fStudentId').value.trim() : '-',
+          email: $('fEmail').value.trim(), phone: $('fPhone').value.replace(/\D/g, ''),
+          igContact: contacts.join(' | '), shareContactConsent: $('cShare').checked,
+          photoConsent: $('cPhoto').checked, pdpaConsent: $('cPdpa').checked,
+          q1: state.answers.q1, q2: state.answers.q2, q3: state.answers.q3,
+          q4: state.answers.q4, q5: state.answers.q5, q6: state.answers.q6
+        });
+        if (!res.ok) return showRegErr(res.message || 'บันทึกข้อมูลไม่สำเร็จ');
         state.profile = res.profile;
         state.justRegistered = true;
         const sent = await sendReceiptToChat(true);
         renderMainApp();
-        if (sent) {
-          showToast('ลงทะเบียนสำเร็จ และส่งการ์ดบัตรเข้าแชต LINE แล้ว', 'ok');
-        } else {
-          showToast('ลงทะเบียนสำเร็จแล้ว รหัสของคุณคือ ' + state.profile.shadeCode, 'ok');
-        }
-      } catch (err) {
-        showRegErr(err.message || 'เกิดข้อผิดพลาดในการเชื่อมต่อ');
-      } finally {
-        setBusy(false);
-      }
+        showToast(sent ? 'ลงทะเบียนสำเร็จ และส่งการ์ดบัตรเข้าแชต LINE แล้ว' : 'ลงทะเบียนสำเร็จแล้ว รหัส ' + state.profile.shadeCode, 'ok');
+      } catch (e) { showRegErr(e.message || 'เกิดข้อผิดพลาดในการเชื่อมต่อ'); } finally { setBusy(false); }
     }
 
     function renderMainApp() {
-      $('bootView').classList.add('hidden');
-      $('regView').classList.add('hidden');
-      $('noticeView').classList.add('hidden');
+      ['bootView', 'regView', 'noticeView'].forEach(id => $(id).classList.add('hidden'));
       $('mainView').classList.remove('hidden');
       $('bottomNav').classList.remove('hidden');
 
-      const p = state.profile;
-      const cfg = state.config || {};
-      const goal = Number(cfg.expertCost || 60);
-
+      const p = state.profile, cfg = state.config || {}, goal = Number(cfg.expertCost || 60);
       if (state.justRegistered) {
         $('regSuccessDetail').textContent = state.receiptSent
-          ? `บันทึกข้อมูลเรียบร้อย (รหัส ${p.shadeCode}) ส่งการ์ดบัตรเข้าแชต LINE OA @152rmnfm ให้แล้ว แคปจอไว้หรือเปิดจากเมนูด้านล่างแชตได้ตลอด`
-          : `บันทึกข้อมูลเรียบร้อย (รหัส ${p.shadeCode}) แคปหน้าจอบัตรนี้เก็บไว้ หรือกดเปิดซ้ำจากเมนู "บัตรเข้างาน" ในแชต LINE OA @152rmnfm`;
+          ? `บันทึกข้อมูลเรียบร้อย (รหัส ${p.shadeCode}) ส่งการ์ดบัตรเข้าแชต LINE OA @152rmnfm ให้แล้ว`
+          : `บันทึกข้อมูลเรียบร้อย (รหัส ${p.shadeCode}) แคปหน้าจอบัตรนี้เก็บไว้ หรือเปิดซ้ำจากแชต LINE OA @152rmnfm`;
         $('regSuccessBanner').classList.remove('hidden');
       }
 
@@ -1450,42 +1167,34 @@
         ? '<span class="ticket-status checked">เช็กอินแล้ว</span>'
         : '<span class="ticket-status pending">รอเช็กอิน</span>';
       $('pCurrentRays').textContent = p.currentRays;
-      $('pStage').textContent = formatStage(p.stage);
-      $('pGoalHint').textContent = `เกณฑ์แลกสิทธิ์ Expert: ${goal} คะแนน`;
-      $('pProgress').style.width = Math.min(100, Math.round((p.totalEarned / Math.max(goal, 1)) * 100)) + '%';
+      $('pStage').textContent = resolveStage(p.stage, p.totalEarned);
+      $('pGoalHint').textContent = `แลก Expert: ${goal} Rays`;
+      $('pProgress').style.width = Math.min(100, Math.round((Number(p.totalEarned || 0) / 100) * 100)) + '%';
       $('pEarned').textContent = p.totalEarned;
       $('pConnects').textContent = p.connectCount;
 
       const sm = SHADE_META[p.identityShade];
-      $('pShadeText').innerHTML = sm
-        ? `<span class="shade-chip" style="background:${sm.color};"></span>${esc(sm.label)}`
-        : 'รอผล';
+      $('pShadeText').innerHTML = sm ? `<span class="shade-chip" style="background:${sm.color};"></span>${esc(sm.label)}` : 'รอผล';
+      $('ticketAccentLine').style.background = sm ? sm.color : 'var(--prism)';
 
-      // QR Code
-      const qrPayload = 'SYS:' + p.shadeCode;
       $('qrCanvas').innerHTML = '';
-      new QRCode($('qrCanvas'), {
-        text: qrPayload, width: 168, height: 168,
-        colorDark: '#141413', colorLight: '#FFFFFF', correctLevel: QRCode.CorrectLevel.M
-      });
-
+      new QRCode($('qrCanvas'), { text: 'SYS:' + p.shadeCode, width: 168, height: 168, colorDark: '#080a0f', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
       $('btnSendReceipt').classList.toggle('hidden', !canSendToChat());
 
-      // Activity Progress
       const lit = p.litActs || {};
+      let litCount = 0;
       $('spectrumBar').innerHTML = SPECTRUM_ITEMS.map(item => {
         const isLit = item.acts.some(a => lit[a]);
-        return `<div class="spec-pill ${isLit ? 'lit' : ''}">
-          <div class="spec-dot" style="${isLit ? 'background:' + item.color : ''}"></div>
-          <div>${esc(item.label)}</div>
-        </div>`;
+        if (isLit) litCount++;
+        const stylePill = isLit ? `border-color:${item.color};background:${item.tint};box-shadow:0 0 12px ${item.glow};` : '';
+        const styleDot = isLit ? `background:${item.color};box-shadow:0 0 8px ${item.glow};` : '';
+        return `<div class="spec-pill ${isLit ? 'lit' : ''}" style="${stylePill}"><div class="spec-dot" style="${styleDot}"></div><div>${esc(item.label)}</div></div>`;
       }).join('');
+      $('pLitCount').textContent = `${litCount} / 7`;
 
-      // Connect Tab
-      $('cPtsInfo').textContent = `+${cfg.connectPoints || 10} คะแนนทั้งสองฝ่าย`;
+      $('cPtsInfo').textContent = `+${cfg.connectPoints || 10} Rays ทั้งสองฝ่าย`;
       $('cBonusInfo').textContent = cfg.diffShadeBonus || 5;
       $('cCapInfo').textContent = cfg.connectPaidCap || 10;
-
       const friends = p.friends || [];
       $('netCountBadge').textContent = friends.length + ' คน';
       $('friendsList').innerHTML = friends.length === 0
@@ -1493,176 +1202,102 @@
         : friends.map(f => {
             const fsm = SHADE_META[f.identityShade];
             const dot = fsm ? `<span class="shade-chip" style="background:${fsm.color};"></span>${esc(fsm.label)}` : '';
-            return `<div class="list-item">
-              <div class="info">
-                <div class="title">${esc(f.nickname)} <span class="caption num" style="margin-left:4px;">${esc(f.shadeCode)}</span></div>
-                <div class="sub">${esc(f.faculty)}${f.yearLevel && f.yearLevel !== '-' ? ' · ' + esc(f.yearLevel) : ''}${dot ? ' · ' + dot : ''}</div>
-                ${f.igContact ? `<div class="sub" style="color:var(--ink);font-weight:500;">${esc(f.igContact)}</div>` : ''}
-              </div>
-            </div>`;
+            return `<div class="list-item"><div class="info"><div class="title">${esc(f.nickname)} <span class="caption num">${esc(f.shadeCode)}</span></div><div class="sub">${esc(f.faculty)}${f.yearLevel && f.yearLevel !== '-' ? ' · ' + esc(f.yearLevel) : ''}${dot ? ' · ' + dot : ''}</div>${f.igContact ? `<div class="sub" style="color:var(--text);font-weight:500;">${esc(f.igContact)}</div>` : ''}</div></div>`;
           }).join('');
 
-      // Expert Tickets
-      $('expertRuleText').textContent = `ใช้ ${goal} คะแนน และ Connect อย่างน้อย ${cfg.expertMinConnect || 0} คน เพื่อแลกสิทธิ์เข้าคุยกับ Expert (จำกัดที่นั่งต่อรอบ)`;
+      $('expertRuleText').textContent = `ใช้ ${goal} Rays และ Connect อย่างน้อย ${cfg.expertMinConnect || 0} คน เพื่อแลกสิทธิ์เข้าคุยกับ Expert`;
       const reds = p.redemptions || [];
       $('myTickets').innerHTML = reds.length === 0
         ? '<p class="muted" style="margin:0;">ยังไม่มีรายการจอง</p>'
-        : reds.map(r => `<div class="redeem-card">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-              <strong style="font-size:15px;">บ้าน ${esc(r.houseCode)} (${esc(r.slotId)})</strong>
-              <span class="tag ${r.status === 'ENTERED' ? 'ok' : ''}">${r.status === 'ENTERED' ? 'เข้าคุยแล้ว' : 'พร้อมแสดง'}</span>
-            </div>
-            <div class="caption num" style="margin-top:4px;">รหัสสิทธิ์: <strong style="color:var(--ink);">${esc(r.redeemId)}</strong> · ใช้ไป ${r.cost} คะแนน</div>
-          </div>`).join('');
-
-      $('btnIdentity').disabled = false;
-      $('btnBooklet').disabled = false;
-      $('btnIdentity').style.opacity = cfg.identityTestUrl ? '1' : '0.88';
-      $('btnBooklet').style.opacity = cfg.bookletUrl ? '1' : '0.78';
+        : reds.map(r => `<div class="redeem-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><strong style="font-size:15px;">บ้าน ${esc(r.houseCode)} (${esc(r.slotId)})</strong><span class="badge ${r.status === 'ENTERED' ? 'ok' : ''}">${r.status === 'ENTERED' ? 'เข้าคุยแล้ว' : 'พร้อมแสดง'}</span></div><div class="caption num" style="margin-top:4px;">รหัสสิทธิ์: <strong style="color:var(--text);">${esc(r.redeemId)}</strong> · ใช้ไป ${r.cost} Rays</div></div>`).join('');
     }
 
     function switchTab(name) {
-      ['Pass', 'Connect', 'Expert'].forEach(t => {
-        $('tab' + t).classList.toggle('hidden', t !== name);
-      });
-      document.querySelectorAll('.nav-btn').forEach(b => {
-        b.classList.toggle('active', b.dataset.tab === name);
-      });
+      ['Pass', 'Connect', 'Expert'].forEach(t => $('tab' + t).classList.toggle('hidden', t !== name));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
       window.scrollTo({ top: 0 });
       if (name === 'Expert') loadSlots();
     }
-
     function openIdentityTest() {
       const url = (state.config && state.config.identityTestUrl) || '';
-      if (!url) {
-        showToast('Identity Test จะเปิดให้ทำในช่วง Session 2', '');
-        return;
-      }
-      const sep = url.includes('?') ? '&' : '?';
-      const target = `${url}${sep}userId=${encodeURIComponent(state.userId)}&shadeCode=${encodeURIComponent(state.profile.shadeCode)}`;
-      if (liff.isInClient()) liff.openWindow({ url: target, external: false });
+      if (!url) return showToast('Identity Test จะเปิดให้ทำในช่วง Session 2', '');
+      const target = `${url}${url.includes('?') ? '&' : '?'}userId=${encodeURIComponent(state.userId)}&shadeCode=${encodeURIComponent(state.profile.shadeCode)}`;
+      if (typeof liff !== 'undefined' && liff.isInClient()) liff.openWindow({ url: target, external: false });
       else window.open(target, '_blank');
     }
-
     function openBooklet() {
       const url = (state.config && state.config.bookletUrl) || '';
-      if (!url) {
-        showToast('Digital Booklet ยังไม่เปิดให้ใช้งาน', '');
-        return;
-      }
-      if (liff.isInClient()) liff.openWindow({ url: url, external: true });
+      if (!url) return showToast('Digital Booklet ยังไม่เปิดให้ใช้งาน', '');
+      if (typeof liff !== 'undefined' && liff.isInClient()) liff.openWindow({ url: url, external: true });
       else window.open(url, '_blank');
     }
-
     async function startScanConnect() {
+      if (state.preview) return showToast('โหมด Preview ไม่สามารถเปิดกล้องได้', '');
       try {
-        if (!liff.isInClient() || typeof liff.scanCodeV2 !== 'function') {
-          showToast('กรุณาเปิดในแอป LINE เพื่อใช้กล้องสแกน หรือกรอกรหัส SS0xx ด้านล่าง', '');
-          return;
-        }
+        if (!liff.isInClient() || typeof liff.scanCodeV2 !== 'function') return showToast('เปิดในแอป LINE เพื่อใช้กล้อง หรือกรอกรหัส SS0xx ด้านล่าง', '');
         const res = await liff.scanCodeV2();
-        if (res && res.value) {
-          await doConnect(res.value);
-        }
-      } catch (err) {
-        showToast('ยกเลิกการสแกน หรือเปิดกล้องไม่ได้ กรอกรหัสแทนได้เลย', '');
-      }
+        if (res && res.value) await doConnect(res.value);
+      } catch (e) { showToast('ยกเลิกการสแกน กรอกรหัสแทนได้เลย', ''); }
     }
-
     async function submitManualConnect() {
       const val = $('manualCodeInput').value.trim();
-      if (!val) { showToast('กรุณากรอกรหัส เช่น SS012', 'err'); return; }
+      if (!val) return showToast('กรุณากรอกรหัส เช่น SS012', 'err');
       await doConnect(val);
     }
-
     async function doConnect(targetCode) {
+      if (state.preview) return showToast('โหมด Preview ไม่มีการบันทึกจริง', '');
       setBusy(true, 'กำลังเชื่อมต่อ...');
       try {
-        const res = await apiPost({ action: 'connect', userId: state.userId, targetCode: targetCode });
-        if (!res.ok) {
-          showToast(res.message || 'Connect ไม่สำเร็จ', 'err');
-          return;
-        }
+        const res = await apiPost({ action: 'connect', userId: state.userId, targetCode });
+        if (!res.ok) return showToast(res.message || 'Connect ไม่สำเร็จ', 'err');
         $('manualCodeInput').value = '';
         state.profile = res.profile;
         renderMainApp();
-        const extra = res.shadeMatch === 'DIFF_SHADE' ? ' (โบนัสคนละสี)' : '';
-        const msg = res.raysEarned > 0
-          ? `Connect กับ ${res.friend.nickname} สำเร็จ (+${res.raysEarned} คะแนน)${extra}`
-          : `เพิ่ม ${res.friend.nickname} ในรายชื่อที่ Connect แล้ว`;
-        showToast(msg, 'ok');
-      } catch (err) {
-        showToast(err.message || 'เกิดข้อผิดพลาดในการเชื่อมต่อ', 'err');
-      } finally {
-        setBusy(false);
-      }
+        showToast(res.raysEarned > 0 ? `Connect กับ ${res.friend.nickname} สำเร็จ (+${res.raysEarned} Rays)` : `เพิ่ม ${res.friend.nickname} ในรายชื่อแล้ว`, 'ok');
+      } catch (e) { showToast(e.message || 'เกิดข้อผิดพลาด', 'err'); } finally { setBusy(false); }
     }
-
     async function loadSlots() {
+      if (state.preview) {
+        $('slotsList').innerHTML = `<div class="list-item"><div class="info"><div class="title">บ้าน A (ตัวอย่าง)</div><div class="sub num">13:30 - 14:00 · ใช้ 60 Rays · ว่าง 4/6 ที่</div></div><button type="button" class="btn btn-primary btn-sm" onclick="showToast('โหมด Preview','')">แลกสิทธิ์</button></div>`;
+        return;
+      }
       $('slotsList').innerHTML = '<div class="muted">กำลังอัปเดตที่นั่งว่าง...</div>';
       try {
         const res = await apiPost({ action: 'get_slots' });
         if (!res.ok) throw new Error();
         const slots = res.slots || [];
-        if (slots.length === 0) {
-          $('slotsList').innerHTML = '<div class="muted">ยังไม่มีรอบที่เปิดให้จองในขณะนี้</div>';
-          return;
-        }
-        $('slotsList').innerHTML = slots.map(s => {
-          const full = s.seatsLeft <= 0;
-          return `<div class="list-item">
-            <div class="info">
-              <div class="title">${esc(s.houseName)}</div>
-              <div class="sub num">${esc(s.roundLabel)} · ใช้ ${s.costRays} คะแนน · ว่าง <strong>${s.seatsLeft}/${s.capacity}</strong> ที่</div>
-            </div>
-            <button type="button" class="btn ${full ? 'btn-secondary' : 'btn-primary'} btn-sm" ${full ? 'disabled' : ''}
-              onclick="redeemSlot('${esc(s.slotId)}','${esc(s.houseName)}','${esc(s.roundLabel)}',${s.costRays})">
-              ${full ? 'เต็มแล้ว' : 'แลกสิทธิ์'}
-            </button>
-          </div>`;
-        }).join('');
-      } catch (e) {
-        $('slotsList').innerHTML = '<div class="muted">โหลดรอบว่างไม่สำเร็จ กดรีเฟรชใหม่อีกครั้ง</div>';
-      }
+        $('slotsList').innerHTML = slots.length === 0
+          ? '<div class="muted">ยังไม่มีรอบที่เปิดให้จองในขณะนี้</div>'
+          : slots.map(s => `<div class="list-item"><div class="info"><div class="title">${esc(s.houseName)}</div><div class="sub num">${esc(s.roundLabel)} · ใช้ ${s.costRays} Rays · ว่าง <strong>${s.seatsLeft}/${s.capacity}</strong> ที่</div></div><button type="button" class="btn ${s.seatsLeft <= 0 ? 'btn-secondary' : 'btn-primary'} btn-sm" ${s.seatsLeft <= 0 ? 'disabled' : ''} onclick="redeemSlot('${esc(s.slotId)}','${esc(s.houseName)}','${esc(s.roundLabel)}',${s.costRays})">${s.seatsLeft <= 0 ? 'เต็มแล้ว' : 'แลกสิทธิ์'}</button></div>`).join('');
+      } catch (e) { $('slotsList').innerHTML = '<div class="muted">โหลดรอบว่างไม่สำเร็จ กดรีเฟรชใหม่อีกครั้ง</div>'; }
     }
-
     async function redeemSlot(slotId, name, round, cost) {
-      if (!confirm(`ยืนยันใช้ ${cost} คะแนน เพื่อจองรอบ\n${name} (${round}) หรือไม่?`)) return;
+      if (!confirm(`ยืนยันใช้ ${cost} Rays จองรอบ ${name} (${round})?`)) return;
       setBusy(true, 'กำลังจองรอบคุยกับ Expert...');
       try {
-        const res = await apiPost({ action: 'redeem_expert', userId: state.userId, slotId: slotId });
-        if (!res.ok) {
-          showToast(res.message || 'ไม่สามารถแลกสิทธิ์ได้', 'err');
-          loadSlots();
-          return;
-        }
+        const res = await apiPost({ action: 'redeem_expert', userId: state.userId, slotId });
+        if (!res.ok) { showToast(res.message || 'แลกสิทธิ์ไม่ได้', 'err'); return loadSlots(); }
         state.profile = res.profile;
-        renderMainApp();
-        loadSlots();
-        showToast(`จองสิทธิ์สำเร็จ รหัสสิทธิ์ ${res.redeemId}`, 'ok');
-      } catch (err) {
-        showToast(err.message || 'เกิดข้อผิดพลาด กรุณาลองใหม่', 'err');
-      } finally {
-        setBusy(false);
-      }
+        renderMainApp(); loadSlots();
+        showToast(`จองสิทธิ์สำเร็จ รหัส ${res.redeemId}`, 'ok');
+      } catch (e) { showToast(e.message || 'เกิดข้อผิดพลาด', 'err'); } finally { setBusy(false); }
     }
 
     async function bootstrap() {
       initStaticForm();
-      state.regMode = detectRegMode();
+      state.regMode = getParam('mode').toLowerCase() === 'walkin' ? 'WALK_IN' : '';
 
-      if (API_URL.includes('YOUR_EXEC') || LIFF_ID.includes('YOUR_LIFF')) {
-        showNotice('ยังไม่ได้ใส่ลิงก์ตั้งค่า', 'กรุณาตรวจสอบค่า API_URL และ LIFF_ID ก่อนอัปโหลด');
-        return;
+      if (getParam('preview')) {
+        state.preview = true;
+        buildPreviewShadeChips();
+        $('previewBar').classList.remove('hidden');
+        return applyPreviewPreset('full');
       }
 
       try {
         $('bootText').textContent = 'กำลังยืนยันบัญชี LINE...';
         await liff.init({ liffId: LIFF_ID });
-        if (!liff.isLoggedIn()) {
-          liff.login({ redirectUri: window.location.href });
-          return;
-        }
+        if (!liff.isLoggedIn()) return liff.login({ redirectUri: window.location.href });
         const lp = await liff.getProfile();
         state.userId = lp.userId;
         state.displayName = lp.displayName || '';
@@ -1678,20 +1313,15 @@
 
         if (profRes.ok && profRes.registered && profRes.profile) {
           state.profile = profRes.profile;
-          renderMainApp();
-          return;
+          return renderMainApp();
         }
-
-        if (!state.config.regOpen) {
-          showNotice('ปิดรับลงทะเบียน', state.config.regStatusMessage || 'ขณะนี้ยังไม่เปิดรับลงทะเบียน');
-          return;
-        }
+        if (!state.config.regOpen) return showNotice('ปิดรับลงทะเบียน', state.config.regStatusMessage || 'ขณะนี้ยังไม่เปิดรับลงทะเบียน');
 
         $('grpOtherUni').classList.toggle('hidden', !state.config.allowNonTu);
         $('grpGeneral').classList.toggle('hidden', !state.config.allowNonTu);
         const isWalkin = state.config.regType === 'WALK_IN';
         $('regModeBadge').textContent = isWalkin ? 'ลงทะเบียนหน้างาน (Walk-in)' : 'ลงทะเบียนล่วงหน้า (Pre-Reg)';
-        $('regModeBadge').className = 'tag ' + (isWalkin ? 'warn' : 'accent');
+        $('regModeBadge').className = 'badge ' + (isWalkin ? 'warn' : 'accent');
 
         $('bootView').classList.add('hidden');
         $('regView').classList.remove('hidden');
