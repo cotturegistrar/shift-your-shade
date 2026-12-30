@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0e0e10" />
-  <title>Shift Your Shade | COT</title>
+  <title>Shift Your Shade | Case of Thammasat</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -14,18 +14,18 @@
     :root {
       color-scheme: dark;
       --bg: #0e0e10;
-      --bg-elevated: #141417;
-      --surface: #18181c;
-      --surface-2: #202025;
-      --field-bg: #111114;
+      --bg-elevated: #141418;
+      --surface: #17171b;
+      --surface-2: #202026;
+      --field-bg: #101014;
       --line: rgba(245, 243, 239, 0.11);
       --line-strong: rgba(245, 243, 239, 0.22);
       --text: #f5f3ef;
-      --text-soft: #d6d3cd;
+      --text-soft: #d7d4ce;
       --muted: #9e9b95;
       --muted-dim: #73706b;
 
-      /* COT org crimson + 6 spectral shades from Shift Your Shade deck */
+      /* COT crimson + 6 spectral shades from Shift Your Shade CI */
       --cot-crimson: #7e1422;
       --crimson: #8f2232;
       --orange: #e27437;
@@ -37,7 +37,6 @@
       --radius-xl: 20px;
       --radius-lg: 16px;
       --radius-md: 12px;
-      --radius-sm: 8px;
 
       --font-th: 'Anuphan', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-en: 'Plus Jakarta Sans', 'Anuphan', sans-serif;
@@ -58,10 +57,36 @@
       color: var(--text);
       font-family: var(--font-th);
       font-size: 15px;
-      line-height: 1.58;
+      line-height: 1.56;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
       overflow-x: hidden;
+    }
+
+    /* Directional editorial poster wash (COT crimson + soft spectral hint) */
+    .hero-wash {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 360px;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 68% 58% at 92% 6%, rgba(125, 82, 165, 0.14) 0%, rgba(62, 118, 182, 0.09) 34%, rgba(226, 116, 55, 0.06) 62%, rgba(14, 14, 16, 0) 100%),
+        linear-gradient(180deg, rgba(126, 20, 34, 0.28) 0%, rgba(126, 20, 34, 0.10) 40%, rgba(14, 14, 16, 0) 100%);
+    }
+
+    /* Subtle print/poster grain texture */
+    .grain-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 220px 220px;
     }
 
     .num {
@@ -71,18 +96,20 @@
 
     .hidden { display: none !important; }
 
-    /* Topbar: authentic COT seal + hairline */
+    /* Topbar: Case of Thammasat logo + name only */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(14, 14, 16, 0.94);
-      border-bottom: 1px solid var(--line);
+      background: rgba(14, 14, 16, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(245, 243, 239, 0.09);
     }
     .topbar-inner {
       max-width: 480px;
       margin: 0 auto;
-      padding: 12px 18px;
+      padding: 11px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -92,57 +119,63 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      text-decoration: none;
       color: var(--text);
+      min-width: 0;
     }
     .cot-seal {
-      width: 28px;
-      height: 28px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       background: var(--cot-crimson);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      border: 1px solid rgba(245, 243, 239, 0.16);
+      overflow: hidden;
+      border: 1px solid rgba(245, 243, 239, 0.22);
+      box-shadow: 0 2px 10px rgba(126, 20, 34, 0.35);
     }
-    .cot-seal svg {
-      width: 20px;
-      height: 10px;
+    .cot-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
       display: block;
     }
-    .brand-copy {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.1;
-    }
-    .brand-code {
+    .cot-logo-fallback {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
       font-family: var(--font-en);
-      font-size: 12.5px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
       color: var(--text);
     }
     .brand-full {
       font-family: var(--font-en);
-      font-size: 9.5px;
-      font-weight: 500;
-      letter-spacing: 0.1em;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--muted);
-      margin-top: 2px;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .topbar-faq {
-      background: transparent;
+      background: rgba(245, 243, 239, 0.03);
       border: 1px solid var(--line-strong);
       border-radius: 999px;
       padding: 5px 13px;
       font-family: var(--font-en);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 600;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.06em;
       color: var(--text-soft);
       cursor: pointer;
+      flex-shrink: 0;
       transition: background 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease);
     }
     .topbar-faq:hover {
@@ -151,24 +184,26 @@
       border-color: var(--text);
     }
 
-    /* Discrete organizer preview bar (?preview=1) */
+    /* Organizer Preview Controls (?preview=1 only) */
     .preview-bar {
+      position: relative;
+      z-index: 2;
       max-width: 480px;
-      margin: 12px auto 0;
+      margin: 10px auto 0;
       padding: 0 18px;
     }
     .preview-inner {
-      background: #141417;
+      background: rgba(20, 20, 24, 0.92);
       border: 1px dashed rgba(240, 195, 82, 0.45);
       border-radius: 12px;
-      padding: 10px 12px;
+      padding: 9px 11px;
     }
     .preview-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
       font-size: 11px;
       font-weight: 600;
       color: var(--yellow);
@@ -179,13 +214,13 @@
       gap: 5px;
     }
     .pv-chip {
-      padding: 4px 9px;
+      padding: 4px 8.5px;
       border-radius: 999px;
       border: 1px solid var(--line);
       background: var(--surface);
       color: var(--muted);
       font-family: inherit;
-      font-size: 11px;
+      font-size: 10.8px;
       font-weight: 500;
       cursor: pointer;
       display: inline-flex;
@@ -207,38 +242,39 @@
 
     /* Main Container */
     .app {
+      position: relative;
+      z-index: 2;
       max-width: 480px;
       margin: 0 auto;
-      padding: 22px 18px 104px;
+      padding: 16px 18px 104px;
     }
 
     /* Editorial Hero Header */
     .hero {
       position: relative;
-      padding-bottom: 20px;
-      margin-bottom: 20px;
-      border-bottom: 1px solid var(--line);
+      padding-bottom: 16px;
+      margin-bottom: 16px;
     }
     .hero-top {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 14px;
+      gap: 10px;
     }
     .hero-meta {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .meta-date {
       font-family: var(--font-en);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--muted);
+      color: var(--text-soft);
     }
     .pill {
       display: inline-flex;
@@ -246,108 +282,104 @@
       gap: 6px;
       padding: 3px 10px;
       border-radius: 999px;
-      font-size: 11px;
+      font-family: var(--font-en);
+      font-size: 10.5px;
       font-weight: 600;
+      letter-spacing: 0.04em;
       border: 1px solid var(--line-strong);
-      background: var(--surface);
+      background: rgba(23, 23, 27, 0.85);
       color: var(--text-soft);
       white-space: nowrap;
     }
-    .pill-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--green);
-    }
     .pill.accent {
-      background: rgba(143, 34, 50, 0.22);
-      border-color: rgba(210, 100, 118, 0.45);
-      color: #f3c6cd;
+      background: linear-gradient(135deg, rgba(143, 34, 50, 0.42), rgba(126, 20, 34, 0.22));
+      border-color: rgba(217, 122, 137, 0.5);
+      color: #f8dce0;
     }
     .pill.warn {
-      background: rgba(226, 116, 55, 0.16);
-      border-color: rgba(226, 116, 55, 0.48);
-      color: #f7c3a3;
+      background: linear-gradient(135deg, rgba(226, 116, 55, 0.30), rgba(226, 116, 55, 0.12));
+      border-color: rgba(240, 152, 99, 0.55);
+      color: #fce0cc;
     }
     .pill.ok {
-      background: rgba(56, 159, 114, 0.16);
+      background: rgba(56, 159, 114, 0.18);
       border-color: rgba(56, 159, 114, 0.48);
       color: #a9e5cb;
     }
-    .hero-prism {
-      width: 78px;
-      height: 48px;
-      flex-shrink: 0;
-      margin-top: 2px;
+    .project-kicker {
+      font-family: var(--font-en);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text-soft);
+      line-height: 1.2;
     }
     .hero h1 {
-      margin: 0;
+      margin: 2px 0 0;
       font-family: var(--font-en);
-      font-size: 27px;
-      font-weight: 700;
-      line-height: 1.15;
-      letter-spacing: -0.025em;
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
       color: var(--text);
     }
-    .hero h1 .h1-suffix {
-      display: block;
-      font-size: 17px;
-      font-weight: 500;
-      color: var(--muted);
+    .reg-subhead {
+      margin-top: 5px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-soft);
       letter-spacing: -0.005em;
+    }
+    .hero-prism {
+      width: 96px;
+      height: 62px;
+      flex-shrink: 0;
       margin-top: 4px;
     }
+    .spectrum-rule {
+      height: 2px;
+      width: 100%;
+      margin: 14px 0 10px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--crimson) 0%, var(--orange) 20%, var(--yellow) 40%, var(--green) 60%, var(--blue) 80%, var(--purple) 100%);
+      opacity: 0.85;
+    }
     .hero-tagline {
-      margin: 10px 0 0;
+      margin: 0;
       font-family: var(--font-serif);
       font-style: italic;
-      font-size: 17.5px;
+      font-size: 16px;
       line-height: 1.3;
       color: var(--text-soft);
       letter-spacing: 0.01em;
     }
     .hero-lead {
-      margin: 6px 0 0;
-      font-size: 13.5px;
+      margin: 4px 0 0;
+      font-size: 13px;
       color: var(--muted);
-      line-height: 1.55;
+      line-height: 1.5;
     }
-
-    /* Clean segmented spectral hairline */
-    .spectrum-rule {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      height: 3px;
-      width: 100%;
-      overflow: hidden;
-    }
-    .spectrum-rule span:nth-child(1) { background: var(--crimson); }
-    .spectrum-rule span:nth-child(2) { background: var(--orange); }
-    .spectrum-rule span:nth-child(3) { background: var(--yellow); }
-    .spectrum-rule span:nth-child(4) { background: var(--green); }
-    .spectrum-rule span:nth-child(5) { background: var(--blue); }
-    .spectrum-rule span:nth-child(6) { background: var(--purple); }
 
     /* Stepper */
     .stepper {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .step-item {
-      padding-top: 9px;
+      padding-top: 8px;
       border-top: 2px solid var(--line);
-      font-size: 12px;
+      font-size: 11.8px;
       color: var(--muted-dim);
       font-weight: 500;
       transition: color 0.3s var(--ease), border-color 0.3s var(--ease);
     }
     .step-item .s-num {
       font-family: var(--font-en);
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
+      font-size: 9.8px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
       display: block;
       margin-bottom: 1px;
     }
@@ -361,21 +393,33 @@
       color: #a9e5cb;
     }
 
-    /* Flat Editorial Card */
+    /* Editorial Card with delicate top specular edge */
     .card {
-      background: var(--surface);
+      position: relative;
+      background: linear-gradient(180deg, rgba(28, 28, 34, 0.96) 0%, rgba(21, 21, 25, 0.98) 100%);
       border: 1px solid var(--line);
       border-radius: var(--radius-xl);
       padding: 20px 18px;
       margin-bottom: 14px;
+      overflow: hidden;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 16%;
+      right: 16%;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(245, 243, 239, 0), rgba(245, 243, 239, 0.24), rgba(245, 243, 239, 0));
+      pointer-events: none;
     }
     .card-head {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
       gap: 12px;
-      padding-bottom: 12px;
-      margin-bottom: 16px;
+      padding-bottom: 11px;
+      margin-bottom: 15px;
       border-bottom: 1px solid var(--line);
     }
     .card-title {
@@ -385,24 +429,31 @@
       color: var(--text);
       letter-spacing: -0.01em;
     }
+    .step-counter {
+      font-family: var(--font-en);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted-dim);
+      font-variant-numeric: tabular-nums;
+    }
     .muted { color: var(--muted); font-size: 13.5px; }
-    .caption { color: var(--muted); font-size: 12px; line-height: 1.45; }
+    .caption { color: var(--muted); font-size: 11.8px; line-height: 1.45; }
 
     /* Consent Panel */
     .consent-panel {
-      background: var(--field-bg);
+      background: linear-gradient(180deg, rgba(16, 16, 20, 0.96), rgba(13, 13, 17, 0.96));
       border: 1px solid var(--line);
       border-radius: var(--radius-lg);
-      padding: 14px;
-      margin-bottom: 22px;
+      padding: 13px 14px;
+      margin-bottom: 20px;
     }
     .consent-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      padding-bottom: 9px;
-      margin-bottom: 6px;
+      padding-bottom: 8px;
+      margin-bottom: 5px;
       border-bottom: 1px solid var(--line);
     }
     .consent-head strong {
@@ -414,9 +465,9 @@
       display: flex;
       align-items: flex-start;
       gap: 11px;
-      padding: 9px 0;
+      padding: 8.5px 0;
       cursor: pointer;
-      font-size: 12.8px;
+      font-size: 12.6px;
       line-height: 1.52;
       color: var(--text-soft);
     }
@@ -427,17 +478,16 @@
       display: flex;
       align-items: flex-start;
       gap: 11px;
-      padding: 13px 14px;
+      padding: 12px 13px;
       border-radius: var(--radius-md);
       background: var(--field-bg);
       border: 1px solid var(--line);
       cursor: pointer;
-      font-size: 12.8px;
+      font-size: 12.4px;
       line-height: 1.52;
       color: var(--text-soft);
       margin-bottom: 20px;
     }
-    /* Crisp custom checkbox */
     input[type="checkbox"] {
       appearance: none;
       -webkit-appearance: none;
@@ -469,14 +519,14 @@
     }
     .opt-tag {
       display: inline-block;
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 500;
-      color: var(--muted);
+      color: var(--muted-dim);
       border: 1px solid var(--line);
       border-radius: 999px;
-      padding: 0 7px;
+      padding: 0 6.5px;
       margin-right: 5px;
-      line-height: 1.6;
+      line-height: 1.55;
       vertical-align: middle;
     }
 
@@ -484,13 +534,13 @@
     .section-divider {
       height: 1px;
       background: var(--line);
-      margin: 20px 0 18px;
+      margin: 20px 0 16px;
     }
     .section-kicker {
       font-family: var(--font-en);
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 600;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--muted-dim);
       margin: 0 0 12px;
@@ -504,7 +554,7 @@
       margin-bottom: 6px;
     }
     .req {
-      color: #d97a89;
+      color: #df8291;
       margin-left: 3px;
       font-weight: 600;
     }
@@ -535,8 +585,8 @@
     select option { background: #18181c; color: #f5f3ef; }
     input::placeholder { color: var(--muted-dim); font-size: 14px; }
     input:focus, select:focus {
-      border-color: var(--text);
-      background: #141418;
+      border-color: var(--text-soft);
+      background: #141419;
     }
 
     /* Group Radio Cards */
@@ -569,7 +619,7 @@
     }
     .choice-btn.selected {
       border-color: var(--text);
-      background: var(--surface-2);
+      background: linear-gradient(180deg, rgba(245, 243, 239, 0.08), rgba(245, 243, 239, 0.03));
       color: var(--text);
       font-weight: 600;
     }
@@ -626,14 +676,14 @@
     .summary-row .k { color: var(--muted); flex-shrink: 0; }
     .summary-row .v { color: var(--text); font-weight: 500; text-align: right; word-break: break-word; }
 
-    /* Buttons: editorial matte off-white primary */
+    /* Buttons: high-contrast editorial matte off-white primary */
     .btn {
       width: 100%;
-      padding: 13px 16px;
+      padding: 13.5px 16px;
       border-radius: var(--radius-md);
       border: 1px solid transparent;
       font-family: inherit;
-      font-size: 14.5px;
+      font-size: 15px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
@@ -645,23 +695,19 @@
     .btn:active { transform: scale(0.985); }
     .btn:disabled { opacity: 0.36; cursor: not-allowed; transform: none; }
     .btn-primary {
-      background: var(--text);
+      background: linear-gradient(180deg, #faf8f5 0%, #edeae3 100%);
       color: var(--bg);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
     }
-    .btn-primary:hover:not(:disabled) { background: #e8e5de; }
+    .btn-primary:hover:not(:disabled) { background: #ffffff; }
     .btn-secondary {
-      background: transparent;
+      background: rgba(245, 243, 239, 0.03);
       color: var(--text);
       border-color: var(--line-strong);
     }
     .btn-secondary:hover:not(:disabled) {
       background: var(--surface-2);
       border-color: var(--text-soft);
-    }
-    .btn-crimson {
-      background: var(--cot-crimson);
-      color: var(--text);
-      border-color: rgba(245, 243, 239, 0.12);
     }
     .btn-sm { padding: 8px 13px; font-size: 12.8px; width: auto; }
     .btn-row { display: grid; grid-template-columns: 106px 1fr; gap: 10px; margin-top: 20px; }
@@ -673,19 +719,19 @@
       text-decoration: underline;
       text-underline-offset: 3px;
       font-family: inherit;
-      font-size: 12px;
+      font-size: 11.8px;
       font-weight: 500;
       cursor: pointer;
     }
 
-    /* Inline Notices */
+    /* Notices */
     .inline-err {
       padding: 12px 14px;
       border-radius: var(--radius-md);
       margin-bottom: 14px;
       font-size: 13px;
       font-weight: 500;
-      background: rgba(143, 34, 50, 0.2);
+      background: rgba(143, 34, 50, 0.22);
       border: 1px solid rgba(217, 122, 137, 0.45);
       color: #f6ccd3;
     }
@@ -693,7 +739,7 @@
       padding: 14px 15px;
       border-radius: var(--radius-lg);
       margin-bottom: 16px;
-      background: rgba(56, 159, 114, 0.13);
+      background: rgba(56, 159, 114, 0.14);
       border: 1px solid rgba(56, 159, 114, 0.4);
       display: flex;
       justify-content: space-between;
@@ -706,7 +752,7 @@
       font-size: 14px;
       margin-bottom: 2px;
     }
-    .success-banner p { margin: 0; font-size: 12.8px; color: #d8f3e7; line-height: 1.5; }
+    .success-banner p { margin: 0; font-size: 12.6px; color: #d8f3e7; line-height: 1.5; }
     .success-banner .close-x {
       background: none;
       border: none;
@@ -725,6 +771,18 @@
       border-radius: 22px;
       overflow: hidden;
       margin-bottom: 14px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.36);
+    }
+    .badge-pass::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 12%;
+      right: 12%;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(245, 243, 239, 0), rgba(245, 243, 239, 0.34), rgba(245, 243, 239, 0));
+      z-index: 2;
+      pointer-events: none;
     }
     .badge-slot-wrap {
       display: flex;
@@ -741,10 +799,11 @@
       border: 1px solid var(--line-strong);
     }
     .badge-accent {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      display: block;
       height: 4px;
       width: 100%;
+      background: linear-gradient(90deg, var(--crimson) 0%, var(--orange) 20%, var(--yellow) 40%, var(--green) 60%, var(--blue) 80%, var(--purple) 100%);
+      transition: background 0.5s var(--ease);
     }
     .badge-head {
       padding: 18px 20px 16px;
@@ -752,6 +811,8 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 14px;
+      background: linear-gradient(148deg, rgba(126, 20, 34, 0.24) 0%, rgba(23, 23, 27, 0) 64%);
+      transition: background 0.55s var(--ease);
     }
     .badge-eyebrow {
       font-family: var(--font-en);
@@ -763,15 +824,15 @@
       margin-bottom: 6px;
     }
     .badge-name {
-      font-size: 24px;
+      font-size: 26px;
       font-weight: 700;
       margin: 0;
-      line-height: 1.18;
+      line-height: 1.15;
       letter-spacing: -0.02em;
       color: var(--text);
     }
     .badge-sub {
-      font-size: 12.5px;
+      font-size: 12.4px;
       color: var(--muted);
       margin-top: 4px;
       line-height: 1.4;
@@ -779,8 +840,8 @@
     .badge-right { text-align: right; flex-shrink: 0; }
     .badge-code {
       font-family: var(--font-en);
-      font-size: 18px;
-      font-weight: 700;
+      font-size: 20px;
+      font-weight: 800;
       letter-spacing: 0.06em;
       color: var(--text);
     }
@@ -802,8 +863,6 @@
       border: 1px solid var(--line);
       color: var(--muted);
     }
-
-    /* Perforated tear line with side notches */
     .badge-perf {
       position: relative;
       height: 20px;
@@ -828,7 +887,6 @@
       margin: 0 18px;
       border-top: 1px dashed var(--line-strong);
     }
-
     .badge-qr-sec {
       padding: 8px 20px 20px;
       text-align: center;
@@ -838,26 +896,23 @@
       align-items: center;
       justify-content: center;
       background: #ffffff;
-      padding: 12px;
-      border-radius: 14px;
+      padding: 13px;
+      border-radius: 15px;
       margin: 0 auto 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
     }
     .qr-frame img, .qr-frame canvas {
-      width: 168px !important;
-      height: 168px !important;
+      width: 172px !important;
+      height: 172px !important;
       display: block;
     }
-
     .badge-metrics {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       border-top: 1px solid var(--line);
       background: var(--bg-elevated);
     }
-    .metric-cell {
-      padding: 13px 6px;
-      text-align: center;
-    }
+    .metric-cell { padding: 13px 6px; text-align: center; }
     .metric-cell + .metric-cell { border-left: 1px solid var(--line); }
     .metric-val {
       font-family: var(--font-en);
@@ -872,11 +927,7 @@
       font-weight: 600;
       padding-top: 3px;
     }
-    .metric-lbl {
-      font-size: 10.8px;
-      color: var(--muted);
-      margin-top: 3px;
-    }
+    .metric-lbl { font-size: 10.6px; color: var(--muted); margin-top: 3px; }
 
     /* Points & Progress */
     .pts-row {
@@ -953,7 +1004,7 @@
     }
     .spec-pill.lit { color: var(--text); font-weight: 600; }
 
-    /* List Items */
+    /* Lists */
     .list-item {
       padding: 13px 0;
       border-bottom: 1px solid var(--line);
@@ -974,7 +1025,6 @@
       margin-right: 5px;
       vertical-align: middle;
     }
-
     .redeem-card {
       padding: 13px 14px;
       border-radius: var(--radius-md);
@@ -991,7 +1041,7 @@
       margin-top: 10px;
     }
 
-    /* FAQ */
+    /* FAQ & PDPA Modal Typography */
     .faq-item {
       border-bottom: 1px solid var(--line);
       padding: 13px 0;
@@ -1000,25 +1050,88 @@
     .faq-q { font-size: 14px; font-weight: 600; color: var(--text); margin: 0 0 5px; }
     .faq-a { font-size: 13px; color: var(--muted); margin: 0; line-height: 1.58; }
 
-    /* Quiet Org Footer */
+    .pdpa-sec {
+      padding: 11px 0;
+      border-bottom: 1px solid rgba(245, 243, 239, 0.08);
+    }
+    .pdpa-sec:last-of-type { border-bottom: none; }
+    .pdpa-sec h4 {
+      margin: 0 0 5px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .pdpa-sec p, .pdpa-sec li {
+      margin: 0;
+      font-size: 12.6px;
+      color: var(--text-soft);
+      line-height: 1.58;
+    }
+    .pdpa-sec ul {
+      margin: 4px 0 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 3px;
+    }
+
+    /* Quiet Org Footer with Official Social Links */
     .org-footer {
       margin-top: 26px;
-      padding-top: 16px;
+      padding-top: 18px;
       border-top: 1px solid var(--line);
       text-align: center;
       color: var(--muted-dim);
     }
     .org-footer .f-org {
       font-family: var(--font-en);
-      font-size: 10px;
-      font-weight: 600;
+      font-size: 10.5px;
+      font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--muted);
+      color: var(--text-soft);
     }
     .org-footer .f-motto {
       font-size: 11.5px;
       margin-top: 3px;
+      color: var(--muted);
+    }
+    .social-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .social-link {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--line-strong);
+      background: rgba(23, 23, 27, 0.85);
+      color: var(--text-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: background 0.22s var(--ease), color 0.22s var(--ease), border-color 0.22s var(--ease), transform 0.15s var(--ease);
+    }
+    .social-link:hover {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+      transform: translateY(-1px);
+    }
+    .social-link svg {
+      width: 16px;
+      height: 16px;
+      display: block;
+    }
+    .social-handle {
+      margin-top: 9px;
+      font-family: var(--font-en);
+      font-size: 10.5px;
+      letter-spacing: 0.04em;
+      color: var(--muted-dim);
     }
 
     /* Bottom Navigation */
@@ -1028,7 +1141,9 @@
       left: 0;
       right: 0;
       z-index: 20;
-      background: rgba(14, 14, 16, 0.96);
+      background: rgba(14, 14, 16, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-top: 1px solid var(--line);
       padding: 6px 12px max(10px, env(safe-area-inset-bottom));
     }
@@ -1124,7 +1239,7 @@
       position: fixed;
       inset: 0;
       z-index: 40;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0, 0, 0, 0.74);
       display: flex;
       align-items: flex-end;
       justify-content: center;
@@ -1134,7 +1249,7 @@
     .modal-box {
       width: 100%;
       max-width: 460px;
-      max-height: 82vh;
+      max-height: 84vh;
       overflow-y: auto;
       background: var(--surface);
       border: 1px solid var(--line-strong);
@@ -1146,10 +1261,10 @@
       justify-content: space-between;
       align-items: center;
       padding-bottom: 12px;
-      margin-bottom: 12px;
+      margin-bottom: 6px;
       border-bottom: 1px solid var(--line);
     }
-    .modal-head h3 { margin: 0; font-size: 16px; font-weight: 600; color: var(--text); }
+    .modal-head h3 { margin: 0; font-size: 15.5px; font-weight: 600; color: var(--text); }
     .modal-close {
       background: transparent;
       border: 1px solid var(--line);
@@ -1162,8 +1277,8 @@
       font-size: 17px;
       color: var(--text-soft);
       cursor: pointer;
+      flex-shrink: 0;
     }
-    .modal-box p { font-size: 13.5px; color: var(--text-soft); line-height: 1.6; }
 
     .fade-in { animation: fadeUp 0.45s var(--ease) both; }
     @keyframes fadeUp {
@@ -1173,6 +1288,8 @@
   </style>
 </head>
 <body>
+  <div class="hero-wash" aria-hidden="true"></div>
+  <div class="grain-layer" aria-hidden="true"></div>
   <div id="toast" class="toast hidden"></div>
   <div id="busy" class="busy-overlay hidden">
     <div class="spinner"></div>
@@ -1184,14 +1301,11 @@
     <div class="topbar-inner">
       <div class="brand">
         <span class="cot-seal" aria-hidden="true">
-          <svg viewBox="0 0 38 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <text x="1" y="13.5" fill="#f5f3ef" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="800" letter-spacing="0.5">COT</text>
-          </svg>
+          <img src="cot-logo.jpg" alt="Case of Thammasat" class="cot-logo-img"
+               onerror="this.remove();this.nextElementSibling.style.display='inline-flex';" />
+          <span class="cot-logo-fallback">COT</span>
         </span>
-        <div class="brand-copy">
-          <span class="brand-code">COT</span>
-          <span class="brand-full">Case of Thammasat</span>
-        </div>
+        <span class="brand-full">Case of Thammasat</span>
       </div>
       <button type="button" class="topbar-faq" onclick="toggleFaq(true)">FAQ</button>
     </div>
@@ -1205,7 +1319,8 @@
         <button type="button" class="link-btn" style="color:var(--yellow);font-size:11px;" onclick="exitPreview()">ออก</button>
       </div>
       <div class="preview-chips" id="pvStageChips">
-        <button type="button" class="pv-chip" data-pv="reg" onclick="openPreviewReg()">หน้าฟอร์ม</button>
+        <button type="button" class="pv-chip" data-pv="reg" onclick="openPreviewReg('PRE')">Pre-register</button>
+        <button type="button" class="pv-chip" data-pv="walkin" onclick="openPreviewReg('WALK_IN')">Walk-in</button>
         <button type="button" class="pv-chip" data-pv="white" onclick="applyPreviewPreset('white')">ยังไม่เช็กอิน</button>
         <button type="button" class="pv-chip" data-pv="mid" onclick="applyPreviewPreset('mid')">3/7 กำลังสำรวจ</button>
         <button type="button" class="pv-chip" data-pv="vivid" onclick="applyPreviewPreset('vivid')">5/7 จองได้</button>
@@ -1215,17 +1330,51 @@
     </div>
   </div>
 
-  <!-- PDPA Modal -->
+  <!-- PDPA Privacy Notice Modal -->
   <div id="pdpaModal" class="modal-bg hidden" onclick="if(event.target===this)togglePdpa(false)">
     <div class="modal-box">
       <div class="modal-head">
-        <h3>นโยบายความเป็นส่วนตัว</h3>
+        <h3>ประกาศความเป็นส่วนตัว (Privacy Notice)</h3>
         <button type="button" class="modal-close" onclick="togglePdpa(false)" aria-label="ปิด">×</button>
       </div>
-      <p>โครงการ <strong>Shift Your Shade</strong> โดย <strong>Case of Thammasat (COT)</strong> เก็บข้อมูลส่วนบุคคลเท่าที่จำเป็นเพื่อใช้ลงทะเบียน คำนวณแต้มกิจกรรม จองสิทธิ์พูดคุยกับผู้เชี่ยวชาญ และสรุปผลคำตอบภาพรวมโดยไม่ระบุชื่อ รวมถึงการบันทึกภาพและวิดีโอบรรยากาศงานเพื่อประชาสัมพันธ์และสรุปผลโครงการ</p>
-      <p>หากต้องการตรวจสอบ แก้ไข หรือขอลบข้อมูล สามารถติดต่อทีมงานได้ทางแชต LINE OA <strong>@152rmnfm</strong></p>
-      <p class="caption" id="pdpaVerText" style="margin-bottom:14px;">เวอร์ชันเอกสาร v1.0</p>
-      <button type="button" class="btn btn-primary" onclick="togglePdpa(false)">เข้าใจแล้ว</button>
+
+      <div class="pdpa-sec">
+        <h4>1. ผู้ควบคุมข้อมูลส่วนบุคคล</h4>
+        <p>ชุมนุม <strong>Case of Thammasat (COT)</strong> มหาวิทยาลัยธรรมศาสตร์ ผู้จัดโครงการ <strong>Shift Your Shade</strong></p>
+      </div>
+
+      <div class="pdpa-sec">
+        <h4>2. ข้อมูลส่วนบุคคลที่จัดเก็บ</h4>
+        <p>ชื่อ-นามสกุล ชื่อเล่น ข้อมูลการศึกษาหรือสังกัด อีเมล เบอร์โทรศัพท์ ช่องทางโซเชียล (กรณีกรอก) LINE User ID ประวัติการเข้าร่วมกิจกรรมและแต้มสะสม คำตอบแบบสอบถาม รวมถึงภาพถ่ายและวิดีโอบรรยากาศภายในงาน</p>
+      </div>
+
+      <div class="pdpa-sec">
+        <h4>3. วัตถุประสงค์และฐานการประมวลผลข้อมูล</h4>
+        <ul>
+          <li><strong>การลงทะเบียนและดำเนินกิจกรรม:</strong> ยืนยันสิทธิ์ ออก QR Code เช็กอิน บันทึกแต้มสะสม จองรอบพูดคุยกับผู้เชี่ยวชาญ และแจ้งข้อมูลสำคัญของงาน</li>
+          <li><strong>การบันทึกภาพและวิดีโอบรรยากาศงาน:</strong> ใช้เพื่อประชาสัมพันธ์และสรุปผลโครงการ หากไม่ประสงค์ให้เผยแพร่ภาพเจาะจง สามารถแจ้งทีมงานประจำจุดลงทะเบียนหรือทักแชตได้</li>
+          <li><strong>การแลกเปลี่ยนข้อมูลเมื่อ Connect (สมัครใจ):</strong> แสดงชื่อเล่น คณะ และช่องทางติดต่อ (IG / LINE ID) เฉพาะผู้ที่สแกน Connect กัน และเฉพาะผู้ที่กดยินยอมเท่านั้น</li>
+          <li><strong>การวิเคราะห์และสรุปผลโครงการ:</strong> นำคำตอบแบบสอบถามไปประมวลผลเป็นข้อมูลเชิงสถิติภาพรวมโดยไม่ระบุตัวตน</li>
+        </ul>
+      </div>
+
+      <div class="pdpa-sec">
+        <h4>4. การเปิดเผยข้อมูลและระยะเวลาจัดเก็บ</h4>
+        <p>จัดเก็บและประมวลผลผ่านระบบที่จำเป็นต่อการจัดงาน ได้แก่ <strong>LINE</strong> และ <strong>Google Workspace</strong> ไม่มีการจำหน่ายข้อมูลส่วนบุคคลเพื่อการตลาด และจะเก็บรักษาข้อมูลไว้<strong>ตลอดระยะเวลาที่จำเป็นเพื่อให้บรรลุวัตถุประสงค์ที่ระบุในประกาศฉบับนี้</strong> หรือตามที่กฎหมายที่เกี่ยวข้องกำหนด เมื่อพ้นความจำเป็นจะดำเนินการลบ ทำลาย หรือทำให้ไม่สามารถระบุตัวตนได้</p>
+      </div>
+
+      <div class="pdpa-sec">
+        <h4>5. สิทธิของเจ้าของข้อมูลส่วนบุคคล</h4>
+        <p>ตาม พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 ท่านมีสิทธิขอเข้าถึง ขอรับสำเนา ขอแก้ไข ขอให้ลบหรือทำลาย ขอระงับการใช้ คัดค้าน ถอนความยินยอมได้ทุกเมื่อ (ไม่กระทบต่อการประมวลผลที่ได้ดำเนินการไปก่อนถอนความยินยอม) รวมถึงสิทธิร้องเรียนต่อสำนักงานคณะกรรมการคุ้มครองข้อมูลส่วนบุคคล (สคส.)</p>
+      </div>
+
+      <div class="pdpa-sec">
+        <h4>6. ช่องทางติดต่อ</h4>
+        <p>ติดต่อทีมงานผู้ควบคุมข้อมูลได้ที่แชต LINE OA <strong>@152rmnfm</strong></p>
+      </div>
+
+      <p class="caption" id="pdpaVerText" style="margin:10px 0 14px;">เวอร์ชันเอกสาร v1.0 · อัปเดต 30 ธันวาคม 2569</p>
+      <button type="button" class="btn btn-primary" onclick="togglePdpa(false)">รับทราบ</button>
     </div>
   </div>
 
@@ -1248,7 +1397,7 @@
         <h3 id="confirmTitle">ยืนยันการทำรายการ</h3>
         <button type="button" class="modal-close" onclick="closeConfirm(false)" aria-label="ปิด">×</button>
       </div>
-      <p id="confirmMsg" style="margin:0 0 18px;"></p>
+      <p id="confirmMsg" style="margin:0 0 18px;font-size:13.5px;color:var(--text-soft);line-height:1.58;"></p>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
         <button type="button" class="btn btn-secondary" onclick="closeConfirm(false)">ยกเลิก</button>
         <button type="button" class="btn btn-primary" id="confirmOkBtn" onclick="closeConfirm(true)">ยืนยัน</button>
@@ -1269,20 +1418,34 @@
         <div class="hero-top">
           <div>
             <div class="hero-meta"><span class="meta-date">30 Jan 2027</span></div>
-            <h1>Shift Your Shade</h1>
-            <p class="hero-tagline">Your potential is worth the wait</p>
+            <h1 style="font-size:29px;">Shift Your Shade</h1>
           </div>
-          <svg class="hero-prism" viewBox="0 0 88 54" fill="none" aria-hidden="true">
-            <line x1="2" y1="29" x2="21" y2="29" stroke="#f5f3ef" stroke-width="1.4" stroke-opacity="0.7" stroke-linecap="round"/>
-            <polygon points="31,6 13,44 49,44" fill="#232328" stroke="rgba(245,243,239,0.22)" stroke-width="1"/>
-            <line x1="39" y1="24" x2="84" y2="11" stroke="#8f2232" stroke-width="2.1" stroke-linecap="round"/>
-            <line x1="40" y1="26" x2="85" y2="18" stroke="#e27437" stroke-width="2.1" stroke-linecap="round"/>
-            <line x1="41" y1="28" x2="86" y2="25" stroke="#f0c352" stroke-width="2.1" stroke-linecap="round"/>
-            <line x1="42" y1="30" x2="85" y2="32" stroke="#389f72" stroke-width="2.1" stroke-linecap="round"/>
-            <line x1="43" y1="32" x2="84" y2="39" stroke="#3e76b6" stroke-width="2.1" stroke-linecap="round"/>
-            <line x1="44" y1="34" x2="82" y2="46" stroke="#7d52a5" stroke-width="2.1" stroke-linecap="round"/>
+          <svg class="hero-prism" viewBox="0 0 108 68" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="pn-in" x1="0" y1="36" x2="26" y2="36" gradientUnits="userSpaceOnUse"><stop stop-color="#f5f3ef" stop-opacity="0"/><stop offset="1" stop-color="#f5f3ef" stop-opacity="0.85"/></linearGradient>
+              <linearGradient id="pn-glass" x1="34" y1="7" x2="54" y2="56" gradientUnits="userSpaceOnUse"><stop stop-color="#f5f3ef" stop-opacity="0.22"/><stop offset="0.55" stop-color="#26262e" stop-opacity="0.7"/><stop offset="1" stop-color="#141418" stop-opacity="0.9"/></linearGradient>
+              <linearGradient id="pn-c1" x1="46" y1="28" x2="105" y2="11" gradientUnits="userSpaceOnUse"><stop stop-color="#8f2232" stop-opacity="0.95"/><stop offset="1" stop-color="#8f2232" stop-opacity="0.15"/></linearGradient>
+              <linearGradient id="pn-c2" x1="48" y1="31" x2="106" y2="20" gradientUnits="userSpaceOnUse"><stop stop-color="#e27437" stop-opacity="0.95"/><stop offset="1" stop-color="#e27437" stop-opacity="0.15"/></linearGradient>
+              <linearGradient id="pn-c3" x1="49" y1="34" x2="107" y2="29" gradientUnits="userSpaceOnUse"><stop stop-color="#f0c352" stop-opacity="0.95"/><stop offset="1" stop-color="#f0c352" stop-opacity="0.15"/></linearGradient>
+              <linearGradient id="pn-c4" x1="50" y1="36" x2="106" y2="38" gradientUnits="userSpaceOnUse"><stop stop-color="#389f72" stop-opacity="0.95"/><stop offset="1" stop-color="#389f72" stop-opacity="0.15"/></linearGradient>
+              <linearGradient id="pn-c5" x1="51" y1="39" x2="105" y2="47" gradientUnits="userSpaceOnUse"><stop stop-color="#3e76b6" stop-opacity="0.95"/><stop offset="1" stop-color="#3e76b6" stop-opacity="0.15"/></linearGradient>
+              <linearGradient id="pn-c6" x1="52" y1="42" x2="103" y2="56" gradientUnits="userSpaceOnUse"><stop stop-color="#7d52a5" stop-opacity="0.95"/><stop offset="1" stop-color="#7d52a5" stop-opacity="0.15"/></linearGradient>
+            </defs>
+            <line x1="2" y1="36" x2="26" y2="36" stroke="url(#pn-in)" stroke-width="1.6" stroke-linecap="round"/>
+            <polygon points="36,7 14,55 58,55" fill="url(#pn-glass)" stroke="rgba(245,243,239,0.28)" stroke-width="1.1"/>
+            <polygon points="36,7 26,55 58,55" fill="rgba(245,243,239,0.03)"/>
+            <line x1="36" y1="7" x2="27" y2="55" stroke="rgba(245,243,239,0.12)" stroke-width="0.8"/>
+            <line x1="46" y1="28" x2="104" y2="11" stroke="url(#pn-c1)" stroke-width="2.3" stroke-linecap="round"/>
+            <line x1="48" y1="31" x2="106" y2="20" stroke="url(#pn-c2)" stroke-width="2.3" stroke-linecap="round"/>
+            <line x1="49" y1="34" x2="107" y2="29" stroke="url(#pn-c3)" stroke-width="2.3" stroke-linecap="round"/>
+            <line x1="50" y1="36" x2="106" y2="38" stroke="url(#pn-c4)" stroke-width="2.3" stroke-linecap="round"/>
+            <line x1="51" y1="39" x2="105" y2="47" stroke="url(#pn-c5)" stroke-width="2.3" stroke-linecap="round"/>
+            <line x1="52" y1="42" x2="103" y2="56" stroke="url(#pn-c6)" stroke-width="2.3" stroke-linecap="round"/>
+            <circle cx="46" cy="34" r="3" fill="#f5f3ef" fill-opacity="0.28"/>
           </svg>
         </div>
+        <div class="spectrum-rule"></div>
+        <p class="hero-tagline">Your potential is worth the wait</p>
       </div>
       <div class="card">
         <h2 id="noticeTitle" style="margin:0 0 8px;font-size:17.5px;font-weight:600;">ยังไม่สามารถดำเนินการได้</h2>
@@ -1292,6 +1455,7 @@
       <footer class="org-footer">
         <div class="f-org">Case of Thammasat</div>
         <div class="f-motto">Together, we build a better tomorrow.</div>
+        <div data-social-footer></div>
       </footer>
     </div>
 
@@ -1302,21 +1466,37 @@
           <div style="min-width:0;">
             <div class="hero-meta">
               <span class="meta-date">30 Jan 2027</span>
-              <span id="regModeBadge" class="pill accent">ลงทะเบียนล่วงหน้า</span>
+              <span id="regModeBadge" class="pill accent">Pre-register</span>
             </div>
-            <h1>Shift Your Shade <span class="h1-suffix">- Registration</span></h1>
+            <div class="project-kicker">Shift Your Shade</div>
+            <h1>Registration</h1>
+            <div class="reg-subhead">ลงทะเบียนเข้าร่วมงาน</div>
           </div>
-          <svg class="hero-prism" viewBox="0 0 88 54" fill="none" aria-hidden="true">
-            <line x1="2" y1="29" x2="21" y2="29" stroke="#f5f3ef" stroke-width="1.4" stroke-opacity="0.7" stroke-linecap="round"/>
-            <polygon points="31,6 13,44 49,44" fill="#232328" stroke="rgba(245,243,239,0.22)" stroke-width="1"/>
-            <line x1="39" y1="24" x2="84" y2="11" stroke="#8f2232" stroke-width="2.1" stroke-linecap="round"/>
-            <line x1="40" y1="26" x2="85" y2="18" stroke="#e27437" stroke-width="2.1" stroke-linecap="round"/>
-            <line x1="41" y1="28" x2="86" y2="25" stroke="#f0c352" stroke-width="2.1" stroke-linecap="round"/>
-            <line x1="42" y1="30" x2="85" y2="32" stroke="#389f72" stroke-width="2.1" stroke-linecap="round"/>
-            <line x1="43" y1="32" x2="84" y2="39" stroke="#3e76b6" stroke-width="2.1" stroke-linecap="round"/>
-            <line x1="44" y1="34" x2="82" y2="46" stroke="#7d52a5" stroke-width="2.1" stroke-linecap="round"/>
+          <svg class="hero-prism" viewBox="0 0 108 68" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="pr-in" x1="0" y1="36" x2="26" y2="36" gradientUnits="userSpaceOnUse"><stop stop-color="#f5f3ef" stop-opacity="0"/><stop offset="1" stop-color="#f5f3ef" stop-opacity="0.9"/></linearGradient>
+              <linearGradient id="pr-glass" x1="34" y1="7" x2="54" y2="56" gradientUnits="userSpaceOnUse"><stop stop-color="#f5f3ef" stop-opacity="0.24"/><stop offset="0.55" stop-color="#282831" stop-opacity="0.72"/><stop offset="1" stop-color="#141418" stop-opacity="0.92"/></linearGradient>
+              <linearGradient id="pr-c1" x1="46" y1="28" x2="105" y2="11" gradientUnits="userSpaceOnUse"><stop stop-color="#8f2232" stop-opacity="0.98"/><stop offset="1" stop-color="#8f2232" stop-opacity="0.16"/></linearGradient>
+              <linearGradient id="pr-c2" x1="48" y1="31" x2="106" y2="20" gradientUnits="userSpaceOnUse"><stop stop-color="#e27437" stop-opacity="0.98"/><stop offset="1" stop-color="#e27437" stop-opacity="0.16"/></linearGradient>
+              <linearGradient id="pr-c3" x1="49" y1="34" x2="107" y2="29" gradientUnits="userSpaceOnUse"><stop stop-color="#f0c352" stop-opacity="0.98"/><stop offset="1" stop-color="#f0c352" stop-opacity="0.16"/></linearGradient>
+              <linearGradient id="pr-c4" x1="50" y1="36" x2="106" y2="38" gradientUnits="userSpaceOnUse"><stop stop-color="#389f72" stop-opacity="0.98"/><stop offset="1" stop-color="#389f72" stop-opacity="0.16"/></linearGradient>
+              <linearGradient id="pr-c5" x1="51" y1="39" x2="105" y2="47" gradientUnits="userSpaceOnUse"><stop stop-color="#3e76b6" stop-opacity="0.98"/><stop offset="1" stop-color="#3e76b6" stop-opacity="0.16"/></linearGradient>
+              <linearGradient id="pr-c6" x1="52" y1="42" x2="103" y2="56" gradientUnits="userSpaceOnUse"><stop stop-color="#7d52a5" stop-opacity="0.98"/><stop offset="1" stop-color="#7d52a5" stop-opacity="0.16"/></linearGradient>
+            </defs>
+            <line x1="2" y1="36" x2="26" y2="36" stroke="url(#pr-in)" stroke-width="1.7" stroke-linecap="round"/>
+            <polygon points="36,7 14,55 58,55" fill="url(#pr-glass)" stroke="rgba(245,243,239,0.32)" stroke-width="1.15"/>
+            <polygon points="36,7 26,55 58,55" fill="rgba(245,243,239,0.035)"/>
+            <line x1="36" y1="7" x2="27" y2="55" stroke="rgba(245,243,239,0.14)" stroke-width="0.85"/>
+            <line x1="46" y1="28" x2="104" y2="11" stroke="url(#pr-c1)" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="48" y1="31" x2="106" y2="20" stroke="url(#pr-c2)" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="49" y1="34" x2="107" y2="29" stroke="url(#pr-c3)" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="50" y1="36" x2="106" y2="38" stroke="url(#pr-c4)" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="51" y1="39" x2="105" y2="47" stroke="url(#pr-c5)" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="52" y1="42" x2="103" y2="56" stroke="url(#pr-c6)" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="46" cy="34" r="3.4" fill="#f5f3ef" fill-opacity="0.32"/>
           </svg>
         </div>
+        <div class="spectrum-rule"></div>
         <p class="hero-tagline">Your potential is worth the wait</p>
         <p class="hero-lead">ช้าลงอีกนิด เปิดมุมมองใหม่ และค่อย ๆ ค้นหาศักยภาพในแบบของคุณไปด้วยกัน</p>
       </div>
@@ -1333,21 +1513,21 @@
       <div id="regStep1" class="card">
         <div class="card-head">
           <h2 class="card-title">ข้อมูลผู้เข้าร่วม</h2>
-          <span class="caption num">01 / 03</span>
+          <span class="step-counter">01 / 03</span>
         </div>
 
         <div class="consent-panel">
           <div class="consent-head">
             <strong>ความยินยอมก่อนลงทะเบียน</strong>
-            <button type="button" class="link-btn" onclick="togglePdpa(true)">อ่านรายละเอียด</button>
+            <button type="button" class="link-btn" onclick="togglePdpa(true)">อ่านประกาศฯ</button>
           </div>
           <label class="check-row">
             <input id="cPdpa" type="checkbox" />
-            <span><span class="req">*</span> ยินยอมให้เก็บข้อมูลเพื่อการลงทะเบียน กิจกรรมภายในงาน และสรุปผลภาพรวมโดยไม่ระบุชื่อ</span>
+            <span><span class="req">*</span> ยินยอมให้เก็บและใช้ข้อมูลส่วนบุคคลเพื่อการลงทะเบียน เข้าร่วมกิจกรรม และสรุปผลโครงการในภาพรวมแบบไม่ระบุตัวตน</span>
           </label>
           <label class="check-row">
             <input id="cPhoto" type="checkbox" />
-            <span><span class="req">*</span> รับทราบและยินยอมให้บันทึกภาพและวิดีโอบรรยากาศงานเพื่อการประชาสัมพันธ์และสรุปโครงการ</span>
+            <span><span class="req">*</span> รับทราบการบันทึกภาพและวิดีโอบรรยากาศงานเพื่อการประชาสัมพันธ์และสรุปโครงการ (แจ้งทีมงานได้หากไม่ประสงค์ให้เผยแพร่ภาพเจาะจง)</span>
           </label>
         </div>
 
@@ -1471,7 +1651,7 @@
 
         <label class="check-box-standalone">
           <input id="cShare" type="checkbox" />
-          <span><span class="opt-tag">ไม่บังคับ</span>อนุญาตให้แสดงชื่อเล่น คณะ และช่องทางติดต่อ (IG / LINE ID) ให้เฉพาะคนที่สแกนแลกเปลี่ยนกันในงาน</span>
+          <span><span class="opt-tag">ไม่บังคับ</span>อนุญาตให้แสดงชื่อเล่น คณะ และช่องทางติดต่อ (IG / LINE ID) ให้เฉพาะผู้ที่สแกน Connect กันในงาน</span>
         </label>
 
         <button type="button" class="btn btn-primary" onclick="goRegStep(2)">ถัดไป</button>
@@ -1481,7 +1661,7 @@
       <div id="regStep2" class="card hidden">
         <div class="card-head">
           <h2 class="card-title">คำถามก่อนเริ่มงาน</h2>
-          <span class="caption num">02 / 03</span>
+          <span class="step-counter">02 / 03</span>
         </div>
         <p class="muted" style="margin:0 0 8px;">ตอบตามความรู้สึกตอนนี้ได้เลย ไม่มีคำตอบที่ถูกหรือผิด</p>
         <div id="qContainer"></div>
@@ -1495,7 +1675,7 @@
       <div id="regStep3" class="card hidden">
         <div class="card-head">
           <h2 class="card-title">ตรวจสอบข้อมูลก่อนส่ง</h2>
-          <span class="caption num">03 / 03</span>
+          <span class="step-counter">03 / 03</span>
         </div>
         <div id="regSummary"></div>
         <div class="btn-row">
@@ -1507,6 +1687,7 @@
       <footer class="org-footer">
         <div class="f-org">Case of Thammasat</div>
         <div class="f-motto">Together, we build a better tomorrow.</div>
+        <div data-social-footer></div>
       </footer>
     </div>
 
@@ -1524,15 +1705,8 @@
 
         <section class="badge-pass" id="ticketCard">
           <div class="badge-slot-wrap"><div class="badge-slot"></div></div>
-          <div class="badge-accent" id="ticketAccentLine">
-            <span style="background:var(--crimson);"></span>
-            <span style="background:var(--orange);"></span>
-            <span style="background:var(--yellow);"></span>
-            <span style="background:var(--green);"></span>
-            <span style="background:var(--blue);"></span>
-            <span style="background:var(--purple);"></span>
-          </div>
-          <div class="badge-head">
+          <div class="badge-accent" id="ticketAccentLine"></div>
+          <div class="badge-head" id="ticketHead">
             <div style="min-width:0;">
               <div class="badge-eyebrow">Shift Your Shade · 30 Jan 2027</div>
               <p class="badge-name" id="pNickname">-</p>
@@ -1586,7 +1760,7 @@
         <div class="card">
           <div class="card-head" style="margin-bottom:13px;padding-bottom:10px;">
             <h2 class="card-title" style="font-size:15px;">กิจกรรมภายในงาน</h2>
-            <span class="caption num" id="pLitCount">0 / 7</span>
+            <span class="step-counter" id="pLitCount">0 / 7</span>
           </div>
           <div class="spectrum-grid" id="spectrumBar"></div>
         </div>
@@ -1604,14 +1778,16 @@
         <footer class="org-footer">
           <div class="f-org">Case of Thammasat</div>
           <div class="f-motto">Your potential is worth the wait</div>
+          <div data-social-footer></div>
         </footer>
       </div>
 
       <!-- Tab: Connect -->
       <div id="tabConnect" class="hidden fade-in">
-        <div class="hero" style="padding-bottom:16px;margin-bottom:16px;">
+        <div class="hero" style="padding-bottom:14px;margin-bottom:16px;">
           <div class="hero-meta"><span class="meta-date">Blend Your Shade</span></div>
-          <h1 style="font-size:24px;">Connect with People</h1>
+          <h1 style="font-size:26px;">Connect with People</h1>
+          <div class="spectrum-rule" style="margin:10px 0 8px;"></div>
           <p class="hero-lead">ทำความรู้จักกับเพื่อนใหม่ต่างมุมมอง แล้วเก็บแต้มสะสมไปพร้อมกัน</p>
         </div>
 
@@ -1638,9 +1814,10 @@
 
       <!-- Tab: Expert -->
       <div id="tabExpert" class="hidden fade-in">
-        <div class="hero" style="padding-bottom:16px;margin-bottom:16px;">
+        <div class="hero" style="padding-bottom:14px;margin-bottom:16px;">
           <div class="hero-meta"><span class="meta-date">Blend Your Shade</span></div>
-          <h1 style="font-size:24px;">Connect with Experts</h1>
+          <h1 style="font-size:26px;">Connect with Experts</h1>
+          <div class="spectrum-rule" style="margin:10px 0 8px;"></div>
           <p class="hero-lead">ใช้แต้มสะสมแลกรอบพูดคุยแลกเปลี่ยนมุมมองแบบใกล้ชิด</p>
         </div>
 
@@ -1685,6 +1862,29 @@
     const API_URL = 'https://script.google.com/macros/s/AKfycbzm8hlNUhBAfKZ10kAp9omX0PpEc3ycvtRLFAIdiJ7ljXCtBGaGuz27fDAY87cNhGG9/exec';
     const LIFF_ID = '2013490055-n0LxC7X1';
 
+    const SOCIAL_LINKS = [
+      {
+        name: 'Instagram',
+        url: 'https://www.instagram.com/caseofthammasat',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none"/></svg>'
+      },
+      {
+        name: 'Facebook',
+        url: 'https://www.facebook.com/profile.php?id=61567471224777',
+        svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.8c0-.9.3-1.6 1.6-1.6h1.7V3.3c-.3 0-1.4-.1-2.6-.1-2.6 0-4.3 1.5-4.3 4.4v2.2H7.2V13h2.7v8h3.6z"/></svg>'
+      },
+      {
+        name: 'TikTok',
+        url: 'https://www.tiktok.com/@caseofthammasat',
+        svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.3 7.3a4.6 4.6 0 0 1-3.6-1.8V14a5.4 5.4 0 1 1-4.6-5.3v2.9a2.6 2.6 0 1 0 1.8 2.4V2h2.8a4.6 4.6 0 0 0 3.6 3v2.3z"/></svg>'
+      },
+      {
+        name: 'LinkedIn',
+        url: 'https://www.linkedin.com/company/caseofthammasat',
+        svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.9 8.5v10.6H3.4V8.5h3.5zM5.2 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM20.6 13v6.1h-3.5v-5.7c0-1.4-.5-2.4-1.8-2.4-1 0-1.6.7-1.9 1.3-.1.2-.1.6-.1.9v5.9H9.8s.1-9.6 0-10.6h3.5V10c.5-.7 1.3-1.7 3.2-1.7 2.3 0 4.1 1.5 4.1 4.7z"/></svg>'
+      }
+    ];
+
     const TU_FACULTIES = [
       'คณะนิติศาสตร์', 'คณะพาณิชยศาสตร์และการบัญชี', 'คณะรัฐศาสตร์', 'คณะเศรษฐศาสตร์',
       'คณะสังคมสงเคราะห์ศาสตร์', 'คณะสังคมวิทยาและมานุษยวิทยา', 'คณะศิลปศาสตร์', 'คณะวารสารศาสตร์และสื่อสารมวลชน',
@@ -1705,14 +1905,13 @@
       '6. คุณเคยรู้สึกว่าตัวเอง "ยังดีไม่พอ" แม้จะพยายามอย่างเต็มที่แล้วใช่หรือไม่'
     ];
 
-    /* Exact spectral shades harmonized with Shift Your Shade prism deck */
     const SHADE_META = {
-      CRIMSON: { label: 'แดงเลือดหมู', eng: 'Crimson', color: '#8f2232' },
-      ORANGE:  { label: 'ส้ม',        eng: 'Orange',  color: '#e27437' },
-      YELLOW:  { label: 'เหลือง',     eng: 'Yellow',  color: '#f0c352' },
-      GREEN:   { label: 'เขียว',      eng: 'Green',   color: '#389f72' },
-      BLUE:    { label: 'น้ำเงิน',    eng: 'Blue',    color: '#3e76b6' },
-      PURPLE:  { label: 'ม่วง',       eng: 'Purple',  color: '#7d52a5' }
+      CRIMSON: { label: 'แดงเลือดหมู', eng: 'Crimson', color: '#8f2232', wash: 'rgba(143, 34, 50, 0.28)' },
+      ORANGE:  { label: 'ส้ม',        eng: 'Orange',  color: '#e27437', wash: 'rgba(226, 116, 55, 0.22)' },
+      YELLOW:  { label: 'เหลือง',     eng: 'Yellow',  color: '#f0c352', wash: 'rgba(240, 195, 82, 0.18)' },
+      GREEN:   { label: 'เขียว',      eng: 'Green',   color: '#389f72', wash: 'rgba(56, 159, 114, 0.22)' },
+      BLUE:    { label: 'น้ำเงิน',    eng: 'Blue',    color: '#3e76b6', wash: 'rgba(62, 118, 182, 0.24)' },
+      PURPLE:  { label: 'ม่วง',       eng: 'Purple',  color: '#7d52a5', wash: 'rgba(125, 82, 165, 0.26)' }
     };
 
     const SPECTRUM_ITEMS = [
@@ -1738,6 +1937,28 @@
       return String(s == null ? '' : s)
         .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function openExternal(url, ev) {
+      try {
+        if (typeof liff !== 'undefined' && liff.isInClient()) {
+          if (ev) ev.preventDefault();
+          liff.openWindow({ url, external: true });
+          return false;
+        }
+      } catch (e) {}
+      return true;
+    }
+
+    function renderSocialFooters() {
+      const html =
+        '<div class="social-row">' +
+        SOCIAL_LINKS.map(s =>
+          `<a class="social-link" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(s.name)}" title="${esc(s.name)}" onclick="return openExternal(this.href, event)">${s.svg}</a>`
+        ).join('') +
+        '</div>' +
+        '<div class="social-handle">@caseofthammasat</div>';
+      document.querySelectorAll('[data-social-footer]').forEach(el => { el.innerHTML = html; });
     }
 
     function resolveStage(earned) {
@@ -1806,13 +2027,13 @@
             contents: [
               { type: 'text', text: 'CASE OF THAMMASAT · 30 JAN 2027', size: 'xxs', color: '#9e9b95', weight: 'bold' },
               { type: 'text', text: 'Shift Your Shade', size: 'xl', color: '#f5f3ef', weight: 'bold', margin: 'sm' },
-              { type: 'text', text: 'รหัสผู้เข้าร่วม ' + code, size: 'sm', color: '#d6d3cd', margin: 'xs' }
+              { type: 'text', text: 'รหัสผู้เข้าร่วม ' + code, size: 'sm', color: '#d7d4ce', margin: 'xs' }
             ]
           },
           body: {
             type: 'box',
             layout: 'vertical',
-            backgroundColor: '#18181c',
+            backgroundColor: '#17171b',
             paddingAll: '18px',
             spacing: 'sm',
             contents: [
@@ -1910,8 +2131,11 @@
       document.querySelectorAll('#pvStageChips .pv-chip').forEach(b => b.classList.toggle('active', b.dataset.pv === stageKey));
       document.querySelectorAll('#pvShadeChips .pv-chip').forEach(b => b.classList.toggle('active', b.dataset.shade === state.previewShade));
     }
-    function openPreviewReg() {
-      syncPreviewActiveChips('reg');
+    function openPreviewReg(mode = 'PRE') {
+      const isWalkin = mode === 'WALK_IN';
+      $('regModeBadge').textContent = isWalkin ? 'Walk-in' : 'Pre-register';
+      $('regModeBadge').className = 'pill ' + (isWalkin ? 'warn' : 'accent');
+      syncPreviewActiveChips(isWalkin ? 'walkin' : 'reg');
       ['bootView', 'mainView', 'bottomNav', 'noticeView'].forEach(id => $(id).classList.add('hidden'));
       $('regView').classList.remove('hidden');
       goRegStep(1);
@@ -2102,22 +2326,15 @@
 
     /* Main Participant App Rendering */
     function renderBadgeAccent(shadeKey) {
-      const el = $('ticketAccentLine');
+      const accent = $('ticketAccentLine');
+      const head = $('ticketHead');
       const sm = SHADE_META[shadeKey];
       if (sm) {
-        el.style.display = 'block';
-        el.style.background = sm.color;
-        el.innerHTML = '';
+        accent.style.background = `linear-gradient(90deg, ${sm.color} 0%, ${sm.color}cc 60%, ${sm.color} 100%)`;
+        head.style.background = `linear-gradient(148deg, ${sm.wash} 0%, rgba(23, 23, 27, 0) 68%)`;
       } else {
-        el.style.display = 'grid';
-        el.style.background = 'none';
-        el.innerHTML =
-          '<span style="background:var(--crimson);"></span>' +
-          '<span style="background:var(--orange);"></span>' +
-          '<span style="background:var(--yellow);"></span>' +
-          '<span style="background:var(--green);"></span>' +
-          '<span style="background:var(--blue);"></span>' +
-          '<span style="background:var(--purple);"></span>';
+        accent.style.background = 'linear-gradient(90deg, var(--crimson) 0%, var(--orange) 20%, var(--yellow) 40%, var(--green) 60%, var(--blue) 80%, var(--purple) 100%)';
+        head.style.background = 'linear-gradient(148deg, rgba(126, 20, 34, 0.24) 0%, rgba(23, 23, 27, 0) 64%)';
       }
     }
 
@@ -2154,8 +2371,8 @@
       $('qrCanvas').innerHTML = '';
       new QRCode($('qrCanvas'), {
         text: 'SYS:' + p.shadeCode,
-        width: 168,
-        height: 168,
+        width: 172,
+        height: 172,
         colorDark: '#0e0e10',
         colorLight: '#ffffff',
         correctLevel: QRCode.CorrectLevel.M
@@ -2282,13 +2499,14 @@
 
     async function bootstrap() {
       initStaticForm();
+      renderSocialFooters();
       state.regMode = getParam('mode').toLowerCase() === 'walkin' ? 'WALK_IN' : '';
 
       if (getParam('preview')) {
         state.preview = true;
         buildPreviewShadeChips();
         $('previewBar').classList.remove('hidden');
-        return openPreviewReg();
+        return openPreviewReg('PRE');
       }
 
       try {
@@ -2306,7 +2524,7 @@
         ]);
         if (!cfgRes.ok) throw new Error('ไม่สามารถโหลดข้อมูลโครงการได้');
         state.config = cfgRes.config;
-        $('pdpaVerText').textContent = 'เวอร์ชันเอกสาร ' + (state.config.pdpaVersion || 'v1.0');
+        $('pdpaVerText').textContent = `เวอร์ชันเอกสาร ${state.config.pdpaVersion || 'v1.0'} · อัปเดต 30 ธันวาคม 2569`;
 
         if (profRes.ok && profRes.registered && profRes.profile) {
           state.profile = profRes.profile;
@@ -2319,7 +2537,7 @@
         $('grpOtherUni').classList.toggle('hidden', !state.config.allowNonTu);
         $('grpGeneral').classList.toggle('hidden', !state.config.allowNonTu);
         const isWalkin = state.config.regType === 'WALK_IN';
-        $('regModeBadge').textContent = isWalkin ? 'ลงทะเบียนหน้างาน' : 'ลงทะเบียนล่วงหน้า';
+        $('regModeBadge').textContent = isWalkin ? 'Walk-in' : 'Pre-register';
         $('regModeBadge').className = 'pill ' + (isWalkin ? 'warn' : 'accent');
 
         $('bootView').classList.add('hidden');
