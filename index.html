@@ -2,2552 +2,1220 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0e0e10" />
-  <title>Shift Your Shade | Case of Thammasat</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Shift Your Shade — Digital Pass</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <!-- LINE LIFF v2 SDK -->
+  <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+  <!-- QR generator (สร้าง QR บนหน้าบัตร) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <!-- Optional: เปิดกล้องสแกน QR (ถ้าเปิดกล้องไม่ได้ยังพิมพ์รหัส 6 ตัวได้ปกติ) -->
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+
   <style>
     :root {
-      color-scheme: dark;
       --bg: #0e0e10;
-      --bg-elevated: #141418;
       --surface: #17171b;
       --surface-2: #202026;
-      --field-bg: #101014;
-      --line: rgba(245, 243, 239, 0.11);
-      --line-strong: rgba(245, 243, 239, 0.22);
-      --text: #f5f3ef;
-      --text-soft: #d7d4ce;
-      --muted: #9e9b95;
-      --muted-dim: #73706b;
-
-      /* COT crimson + 6 spectral shades from Shift Your Shade CI */
-      --cot-crimson: #7e1422;
+      --border: #2c2c35;
+      --text: #f4f4f6;
+      --muted: #9e9ea9;
       --crimson: #8f2232;
       --orange: #e27437;
       --yellow: #f0c352;
       --green: #389f72;
       --blue: #3e76b6;
       --purple: #7d52a5;
-
-      --radius-xl: 20px;
-      --radius-lg: 16px;
-      --radius-md: 12px;
-
-      --font-th: 'Anuphan', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-en: 'Plus Jakarta Sans', 'Anuphan', sans-serif;
-      --font-serif: 'Instrument Serif', Georgia, serif;
-      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --accent: #3e76b6;
+      --radius: 16px;
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      min-height: 100%;
-      background-color: var(--bg);
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Anuphan', 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
       color: var(--text);
-      font-family: var(--font-th);
-      font-size: 15px;
-      line-height: 1.56;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-      overflow-x: hidden;
-    }
-
-    /* Directional editorial poster wash (COT crimson + soft spectral hint) */
-    .hero-wash {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 360px;
-      pointer-events: none;
-      z-index: 0;
-      background:
-        radial-gradient(ellipse 68% 58% at 92% 6%, rgba(125, 82, 165, 0.14) 0%, rgba(62, 118, 182, 0.09) 34%, rgba(226, 116, 55, 0.06) 62%, rgba(14, 14, 16, 0) 100%),
-        linear-gradient(180deg, rgba(126, 20, 34, 0.28) 0%, rgba(126, 20, 34, 0.10) 40%, rgba(14, 14, 16, 0) 100%);
-    }
-
-    /* Subtle print/poster grain texture */
-    .grain-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-      opacity: 0.032;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-      background-repeat: repeat;
-      background-size: 220px 220px;
-    }
-
-    .num {
-      font-family: var(--font-en);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .hidden { display: none !important; }
-
-    /* Topbar: Case of Thammasat logo + name only */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(14, 14, 16, 0.78);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(245, 243, 239, 0.09);
-    }
-    .topbar-inner {
-      max-width: 480px;
-      margin: 0 auto;
-      padding: 11px 18px;
+      min-height: 100vh;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--text);
-      min-width: 0;
-    }
-    .cot-seal {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: var(--cot-crimson);
-      display: inline-flex;
-      align-items: center;
       justify-content: center;
-      flex-shrink: 0;
-      overflow: hidden;
-      border: 1px solid rgba(245, 243, 239, 0.22);
-      box-shadow: 0 2px 10px rgba(126, 20, 34, 0.35);
-    }
-    .cot-logo-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .cot-logo-fallback {
-      display: none;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      height: 100%;
-      font-family: var(--font-en);
-      font-size: 9px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      color: var(--text);
-    }
-    .brand-full {
-      font-family: var(--font-en);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .topbar-faq {
-      background: rgba(245, 243, 239, 0.03);
-      border: 1px solid var(--line-strong);
-      border-radius: 999px;
-      padding: 5px 13px;
-      font-family: var(--font-en);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      color: var(--text-soft);
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: background 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease);
-    }
-    .topbar-faq:hover {
-      background: var(--surface-2);
-      color: var(--text);
-      border-color: var(--text);
+      padding: 16px 14px 48px;
     }
 
-    /* Organizer Preview Controls (?preview=1 only) */
-    .preview-bar {
-      position: relative;
-      z-index: 2;
-      max-width: 480px;
-      margin: 10px auto 0;
-      padding: 0 18px;
-    }
-    .preview-inner {
-      background: rgba(20, 20, 24, 0.92);
-      border: 1px dashed rgba(240, 195, 82, 0.45);
-      border-radius: 12px;
-      padding: 9px 11px;
-    }
-    .preview-head {
+    .app { width: 100%; max-width: 430px; }
+
+    .header {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 7px;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--yellow);
-    }
-    .preview-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
-    .pv-chip {
-      padding: 4px 8.5px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 10.8px;
-      font-weight: 500;
-      cursor: pointer;
-      display: inline-flex;
       align-items: center;
-      gap: 5px;
-    }
-    .pv-chip.active {
-      border-color: var(--text);
-      background: var(--text);
-      color: var(--bg);
-      font-weight: 600;
-    }
-    .pv-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-
-    /* Main Container */
-    .app {
-      position: relative;
-      z-index: 2;
-      max-width: 480px;
-      margin: 0 auto;
-      padding: 16px 18px 104px;
-    }
-
-    /* Editorial Hero Header */
-    .hero {
-      position: relative;
-      padding-bottom: 16px;
       margin-bottom: 16px;
     }
-    .hero-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .hero-meta {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-    .meta-date {
-      font-family: var(--font-en);
-      font-size: 11.5px;
+    .brand {
+      font-family: 'Plus Jakarta Sans', 'Anuphan', sans-serif;
       font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--text-soft);
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
     }
-    .pill {
+    .brand-sub { font-size: 0.72rem; color: var(--muted); }
+    .mode-pill {
+      font-size: 0.68rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(240, 195, 82, 0.14);
+      color: var(--yellow);
+      border: 1px solid rgba(240, 195, 82, 0.35);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--surface);
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 9px 6px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .tab-btn.active {
+      background: var(--surface-2);
+      color: var(--text);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    /* Pass Card */
+    .pass-card {
+      position: relative;
+      overflow: hidden;
+      border-top: 3px solid var(--accent);
+    }
+    .pass-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .user-name { font-size: 1.25rem; font-weight: 700; line-height: 1.25; }
+    .shade-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-family: var(--font-en);
-      font-size: 10.5px;
+      font-size: 0.72rem;
       font-weight: 600;
-      letter-spacing: 0.04em;
-      border: 1px solid var(--line-strong);
-      background: rgba(23, 23, 27, 0.85);
-      color: var(--text-soft);
-      white-space: nowrap;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-top: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
     }
-    .pill.accent {
-      background: linear-gradient(135deg, rgba(143, 34, 50, 0.42), rgba(126, 20, 34, 0.22));
-      border-color: rgba(217, 122, 137, 0.5);
-      color: #f8dce0;
+    .shade-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+
+    .rays-box {
+      text-align: right;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 12px;
+      min-width: 84px;
     }
-    .pill.warn {
-      background: linear-gradient(135deg, rgba(226, 116, 55, 0.30), rgba(226, 116, 55, 0.12));
-      border-color: rgba(240, 152, 99, 0.55);
-      color: #fce0cc;
-    }
-    .pill.ok {
-      background: rgba(56, 159, 114, 0.18);
-      border-color: rgba(56, 159, 114, 0.48);
-      color: #a9e5cb;
-    }
-    .project-kicker {
-      font-family: var(--font-en);
-      font-size: 18px;
+    .rays-val {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.35rem;
       font-weight: 700;
-      letter-spacing: -0.015em;
-      color: var(--text-soft);
-      line-height: 1.2;
+      color: var(--yellow);
+      line-height: 1.1;
     }
-    .hero h1 {
-      margin: 2px 0 0;
-      font-family: var(--font-en);
-      font-size: 32px;
-      font-weight: 800;
-      line-height: 1.05;
-      letter-spacing: -0.03em;
-      color: var(--text);
-    }
-    .reg-subhead {
-      margin-top: 5px;
-      font-size: 14.5px;
-      font-weight: 600;
-      color: var(--text-soft);
-      letter-spacing: -0.005em;
-    }
-    .hero-prism {
-      width: 96px;
-      height: 62px;
-      flex-shrink: 0;
-      margin-top: 4px;
-    }
-    .spectrum-rule {
-      height: 2px;
-      width: 100%;
-      margin: 14px 0 10px;
-      border-radius: 99px;
-      background: linear-gradient(90deg, var(--crimson) 0%, var(--orange) 20%, var(--yellow) 40%, var(--green) 60%, var(--blue) 80%, var(--purple) 100%);
-      opacity: 0.85;
-    }
-    .hero-tagline {
-      margin: 0;
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: 16px;
-      line-height: 1.3;
-      color: var(--text-soft);
-      letter-spacing: 0.01em;
-    }
-    .hero-lead {
-      margin: 4px 0 0;
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.5;
-    }
+    .rays-lbl { font-size: 0.68rem; color: var(--muted); }
 
-    /* Stepper */
-    .stepper {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-    .step-item {
-      padding-top: 8px;
-      border-top: 2px solid var(--line);
-      font-size: 11.8px;
-      color: var(--muted-dim);
-      font-weight: 500;
-      transition: color 0.3s var(--ease), border-color 0.3s var(--ease);
-    }
-    .step-item .s-num {
-      font-family: var(--font-en);
-      font-size: 9.8px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      display: block;
-      margin-bottom: 1px;
-    }
-    .step-item.active {
-      border-top-color: var(--text);
-      color: var(--text);
-      font-weight: 600;
-    }
-    .step-item.done {
-      border-top-color: var(--green);
-      color: #a9e5cb;
-    }
-
-    /* Editorial Card with delicate top specular edge */
-    .card {
-      position: relative;
-      background: linear-gradient(180deg, rgba(28, 28, 34, 0.96) 0%, rgba(21, 21, 25, 0.98) 100%);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-xl);
-      padding: 20px 18px;
-      margin-bottom: 14px;
-      overflow: hidden;
-    }
-    .card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 16%;
-      right: 16%;
-      height: 1px;
-      background: linear-gradient(90deg, rgba(245, 243, 239, 0), rgba(245, 243, 239, 0.24), rgba(245, 243, 239, 0));
-      pointer-events: none;
-    }
-    .card-head {
+    /* Static Applicant Code + Copy Button */
+    .static-row {
       display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 11px;
-      margin-bottom: 15px;
-      border-bottom: 1px solid var(--line);
-    }
-    .card-title {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--text);
-      letter-spacing: -0.01em;
-    }
-    .step-counter {
-      font-family: var(--font-en);
-      font-size: 11px;
-      font-weight: 500;
-      color: var(--muted-dim);
-      font-variant-numeric: tabular-nums;
-    }
-    .muted { color: var(--muted); font-size: 13.5px; }
-    .caption { color: var(--muted); font-size: 11.8px; line-height: 1.45; }
-
-    /* Consent Panel */
-    .consent-panel {
-      background: linear-gradient(180deg, rgba(16, 16, 20, 0.96), rgba(13, 13, 17, 0.96));
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      padding: 13px 14px;
-      margin-bottom: 20px;
-    }
-    .consent-head {
-      display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 10px;
-      padding-bottom: 8px;
-      margin-bottom: 5px;
-      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 14px;
     }
-    .consent-head strong {
-      font-size: 12.5px;
+    .static-meta { font-size: 0.7rem; color: var(--muted); margin-bottom: 2px; }
+    .static-code {
+      font-family: 'Plus Jakarta Sans', monospace;
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      user-select: all;
+    }
+    .copy-btn {
+      font-family: inherit;
+      font-size: 0.78rem;
       font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #292933;
       color: var(--text);
-    }
-    .check-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 11px;
-      padding: 8.5px 0;
       cursor: pointer;
-      font-size: 12.6px;
-      line-height: 1.52;
-      color: var(--text-soft);
+      white-space: nowrap;
+      transition: all 0.16s ease;
     }
-    .check-row + .check-row {
-      border-top: 1px solid rgba(245, 243, 239, 0.06);
-    }
-    .check-box-standalone {
-      display: flex;
-      align-items: flex-start;
-      gap: 11px;
-      padding: 12px 13px;
-      border-radius: var(--radius-md);
-      background: var(--field-bg);
-      border: 1px solid var(--line);
-      cursor: pointer;
-      font-size: 12.4px;
-      line-height: 1.52;
-      color: var(--text-soft);
-      margin-bottom: 20px;
-    }
-    input[type="checkbox"] {
-      appearance: none;
-      -webkit-appearance: none;
-      width: 18px;
-      height: 18px;
-      margin: 2px 0 0;
-      border-radius: 5px;
-      border: 1.5px solid var(--line-strong);
-      background: var(--surface);
-      flex-shrink: 0;
-      position: relative;
-      cursor: pointer;
-      transition: background 0.2s var(--ease), border-color 0.2s var(--ease);
-    }
-    input[type="checkbox"]:checked {
-      background: var(--text);
-      border-color: var(--text);
-    }
-    input[type="checkbox"]:checked::after {
-      content: '';
-      position: absolute;
-      left: 5px;
-      top: 1.5px;
-      width: 5px;
-      height: 9px;
-      border: solid var(--bg);
-      border-width: 0 2px 2px 0;
-      transform: rotate(42deg);
-    }
-    .opt-tag {
-      display: inline-block;
-      font-size: 10px;
-      font-weight: 500;
-      color: var(--muted-dim);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 0 6.5px;
-      margin-right: 5px;
-      line-height: 1.55;
-      vertical-align: middle;
+    .copy-btn:active { transform: scale(0.97); }
+    .copy-btn.copied {
+      background: rgba(56, 159, 114, 0.22);
+      border-color: var(--green);
+      color: #8ee5bc;
     }
 
-    /* Form Fields */
-    .section-divider {
-      height: 1px;
-      background: var(--line);
-      margin: 20px 0 16px;
+    /* Rotating Connect QR Block */
+    .qr-panel {
+      background: #121216;
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
     }
-    .section-kicker {
-      font-family: var(--font-en);
-      font-size: 10px;
-      font-weight: 600;
+    .qr-title { font-size: 0.76rem; color: var(--muted); margin-bottom: 10px; }
+    .qr-frame {
+      display: inline-flex;
+      padding: 10px;
+      background: #fff;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+    .rotating-code {
+      font-family: 'Plus Jakarta Sans', monospace;
+      font-size: 1.65rem;
+      font-weight: 700;
       letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted-dim);
-      margin: 0 0 12px;
+      color: var(--text);
+      margin-bottom: 8px;
+      user-select: none; /* กันกดเลือกก๊อปรหัสหมุนไปแปะแชท */
     }
-    .field { margin-bottom: 14px; }
-    .field label {
-      display: block;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text-soft);
+    .timer-track {
+      width: 100%;
+      height: 5px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
       margin-bottom: 6px;
     }
-    .req {
-      color: #df8291;
-      margin-left: 3px;
-      font-weight: 600;
-    }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .grid-prefix { display: grid; grid-template-columns: 104px 1fr; gap: 10px; }
-
-    input[type="text"], input[type="email"], input[type="tel"], select {
+    .timer-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--green));
       width: 100%;
-      padding: 12px 13px;
-      border-radius: var(--radius-md);
-      background: var(--field-bg);
-      color: var(--text);
-      border: 1px solid var(--line);
-      font-family: inherit;
-      font-size: 16px;
-      line-height: 1.35;
-      outline: none;
-      transition: border-color 0.25s var(--ease), background 0.25s var(--ease);
+      transition: width 0.5s linear;
     }
-    select {
-      appearance: none;
-      -webkit-appearance: none;
-      padding-right: 34px;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='%239e9b95' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 11px center;
-    }
-    select option { background: #18181c; color: #f5f3ef; }
-    input::placeholder { color: var(--muted-dim); font-size: 14px; }
-    input:focus, select:focus {
-      border-color: var(--text-soft);
-      background: #141419;
-    }
-
-    /* Group Radio Cards */
-    .group-grid { display: grid; gap: 8px; }
-    .choice-btn {
-      width: 100%;
-      text-align: left;
-      padding: 12px 14px;
-      border-radius: var(--radius-md);
-      background: var(--field-bg);
-      color: var(--muted);
-      border: 1px solid var(--line);
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      transition: border-color 0.22s var(--ease), color 0.22s var(--ease), background 0.22s var(--ease);
-    }
-    .choice-btn::before {
-      content: '';
-      width: 15px;
-      height: 15px;
-      border-radius: 50%;
-      border: 1.5px solid var(--muted-dim);
-      flex-shrink: 0;
-      transition: all 0.22s var(--ease);
-    }
-    .choice-btn.selected {
-      border-color: var(--text);
-      background: linear-gradient(180deg, rgba(245, 243, 239, 0.08), rgba(245, 243, 239, 0.03));
-      color: var(--text);
-      font-weight: 600;
-    }
-    .choice-btn.selected::before {
-      border-color: var(--text);
-      border-width: 5px;
-      background: var(--bg);
-    }
-
-    /* Survey Yes/No */
-    .q-card {
-      padding: 15px 0;
-      border-bottom: 1px solid var(--line);
-    }
-    .q-card:last-child { border-bottom: none; padding-bottom: 4px; }
-    .q-card p {
-      margin: 0 0 11px;
-      font-size: 14.5px;
-      font-weight: 500;
-      color: var(--text);
-      line-height: 1.52;
-    }
-    .yn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .yn-btn {
-      padding: 11px;
-      border-radius: var(--radius-md);
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 500;
-      background: var(--field-bg);
-      color: var(--muted);
-      border: 1px solid var(--line);
-      cursor: pointer;
-      transition: all 0.22s var(--ease);
-    }
-    .yn-btn.selected {
-      background: var(--text);
-      color: var(--bg);
-      border-color: var(--text);
-      font-weight: 600;
-    }
-
-    /* Step 3 Summary */
-    .summary-row {
+    .timer-row {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 16px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--line);
-      font-size: 13.5px;
-    }
-    .summary-row:last-child { border-bottom: none; }
-    .summary-row .k { color: var(--muted); flex-shrink: 0; }
-    .summary-row .v { color: var(--text); font-weight: 500; text-align: right; word-break: break-word; }
-
-    /* Buttons: high-contrast editorial matte off-white primary */
-    .btn {
-      width: 100%;
-      padding: 13.5px 16px;
-      border-radius: var(--radius-md);
-      border: 1px solid transparent;
-      font-family: inherit;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: opacity 0.2s var(--ease), background 0.22s var(--ease), border-color 0.22s var(--ease), transform 0.12s var(--ease);
+      font-size: 0.73rem;
+      color: var(--muted);
     }
-    .btn:active { transform: scale(0.985); }
-    .btn:disabled { opacity: 0.36; cursor: not-allowed; transform: none; }
-    .btn-primary {
-      background: linear-gradient(180deg, #faf8f5 0%, #edeae3 100%);
-      color: var(--bg);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
-    }
-    .btn-primary:hover:not(:disabled) { background: #ffffff; }
-    .btn-secondary {
-      background: rgba(245, 243, 239, 0.03);
-      color: var(--text);
-      border-color: var(--line-strong);
-    }
-    .btn-secondary:hover:not(:disabled) {
-      background: var(--surface-2);
-      border-color: var(--text-soft);
-    }
-    .btn-sm { padding: 8px 13px; font-size: 12.8px; width: auto; }
-    .btn-row { display: grid; grid-template-columns: 106px 1fr; gap: 10px; margin-top: 20px; }
     .link-btn {
       background: none;
       border: none;
-      padding: 0;
-      color: var(--text-soft);
-      text-decoration: underline;
-      text-underline-offset: 3px;
+      color: var(--blue);
       font-family: inherit;
-      font-size: 11.8px;
-      font-weight: 500;
-      cursor: pointer;
-    }
-
-    /* Notices */
-    .inline-err {
-      padding: 12px 14px;
-      border-radius: var(--radius-md);
-      margin-bottom: 14px;
-      font-size: 13px;
-      font-weight: 500;
-      background: rgba(143, 34, 50, 0.22);
-      border: 1px solid rgba(217, 122, 137, 0.45);
-      color: #f6ccd3;
-    }
-    .success-banner {
-      padding: 14px 15px;
-      border-radius: var(--radius-lg);
-      margin-bottom: 16px;
-      background: rgba(56, 159, 114, 0.14);
-      border: 1px solid rgba(56, 159, 114, 0.4);
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
-    .success-banner .s-lead {
-      color: #a9e5cb;
+      font-size: 0.73rem;
       font-weight: 600;
-      font-size: 14px;
-      margin-bottom: 2px;
-    }
-    .success-banner p { margin: 0; font-size: 12.6px; color: #d8f3e7; line-height: 1.5; }
-    .success-banner .close-x {
-      background: none;
-      border: none;
-      color: #a9e5cb;
       cursor: pointer;
-      font-size: 18px;
-      line-height: 1;
-      padding: 0 2px;
     }
 
-    /* Digital Lanyard Event Badge */
-    .badge-pass {
-      position: relative;
-      background: var(--surface);
-      border: 1px solid var(--line-strong);
-      border-radius: 22px;
-      overflow: hidden;
-      margin-bottom: 14px;
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.36);
+    .hint-note {
+      font-size: 0.74rem;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(62, 118, 182, 0.08);
+      border: 1px solid rgba(62, 118, 182, 0.25);
     }
-    .badge-pass::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 12%;
-      right: 12%;
-      height: 1px;
-      background: linear-gradient(90deg, rgba(245, 243, 239, 0), rgba(245, 243, 239, 0.34), rgba(245, 243, 239, 0));
-      z-index: 2;
-      pointer-events: none;
-    }
-    .badge-slot-wrap {
-      display: flex;
-      justify-content: center;
-      padding: 11px 0 9px;
-      background: var(--bg-elevated);
-      border-bottom: 1px solid var(--line);
-    }
-    .badge-slot {
-      width: 52px;
-      height: 8px;
-      border-radius: 999px;
-      background: var(--bg);
-      border: 1px solid var(--line-strong);
-    }
-    .badge-accent {
+
+    /* Forms & Inputs */
+    label.field-lbl {
       display: block;
-      height: 4px;
-      width: 100%;
-      background: linear-gradient(90deg, var(--crimson) 0%, var(--orange) 20%, var(--yellow) 40%, var(--green) 60%, var(--blue) 80%, var(--purple) 100%);
-      transition: background 0.5s var(--ease);
-    }
-    .badge-head {
-      padding: 18px 20px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 14px;
-      background: linear-gradient(148deg, rgba(126, 20, 34, 0.24) 0%, rgba(23, 23, 27, 0) 64%);
-      transition: background 0.55s var(--ease);
-    }
-    .badge-eyebrow {
-      font-family: var(--font-en);
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
+      font-size: 0.78rem;
       color: var(--muted);
       margin-bottom: 6px;
     }
-    .badge-name {
-      font-size: 26px;
-      font-weight: 700;
-      margin: 0;
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-      color: var(--text);
-    }
-    .badge-sub {
-      font-size: 12.4px;
-      color: var(--muted);
-      margin-top: 4px;
-      line-height: 1.4;
-    }
-    .badge-right { text-align: right; flex-shrink: 0; }
-    .badge-code {
-      font-family: var(--font-en);
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      color: var(--text);
-    }
-    .badge-status {
-      display: inline-block;
-      margin-top: 6px;
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-size: 10.5px;
-      font-weight: 600;
-    }
-    .badge-status.checked {
-      background: rgba(56, 159, 114, 0.18);
-      border: 1px solid rgba(56, 159, 114, 0.48);
-      color: #a9e5cb;
-    }
-    .badge-status.pending {
-      background: var(--surface-2);
-      border: 1px solid var(--line);
-      color: var(--muted);
-    }
-    .badge-perf {
-      position: relative;
-      height: 20px;
-      display: flex;
-      align-items: center;
-    }
-    .badge-perf::before, .badge-perf::after {
-      content: '';
-      position: absolute;
-      top: 50%;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: var(--bg);
-      border: 1px solid var(--line-strong);
-      transform: translateY(-50%);
-    }
-    .badge-perf::before { left: -10px; }
-    .badge-perf::after { right: -10px; }
-    .badge-perf-line {
+    input[type="text"], input[type="email"], input[type="password"], select {
       width: 100%;
-      margin: 0 18px;
-      border-top: 1px dashed var(--line-strong);
-    }
-    .badge-qr-sec {
-      padding: 8px 20px 20px;
-      text-align: center;
-    }
-    .qr-frame {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: #ffffff;
-      padding: 13px;
-      border-radius: 15px;
-      margin: 0 auto 12px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
-    }
-    .qr-frame img, .qr-frame canvas {
-      width: 172px !important;
-      height: 172px !important;
-      display: block;
-    }
-    .badge-metrics {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border-top: 1px solid var(--line);
-      background: var(--bg-elevated);
-    }
-    .metric-cell { padding: 13px 6px; text-align: center; }
-    .metric-cell + .metric-cell { border-left: 1px solid var(--line); }
-    .metric-val {
-      font-family: var(--font-en);
-      font-size: 19px;
-      font-weight: 700;
-      line-height: 1.25;
-      color: var(--text);
-    }
-    .metric-val.th {
-      font-family: var(--font-th);
-      font-size: 13px;
-      font-weight: 600;
-      padding-top: 3px;
-    }
-    .metric-lbl { font-size: 10.6px; color: var(--muted); margin-top: 3px; }
-
-    /* Points & Progress */
-    .pts-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 12px;
-    }
-    .pts-big {
-      font-family: var(--font-en);
-      font-size: 32px;
-      font-weight: 700;
-      line-height: 1;
-      letter-spacing: -0.02em;
-    }
-    .pts-unit {
-      font-family: var(--font-th);
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--muted);
-      margin-left: 5px;
-    }
-    .progress-track {
-      height: 6px;
-      border-radius: 99px;
-      background: var(--field-bg);
-      border: 1px solid var(--line);
-      overflow: hidden;
-      margin-top: 14px;
-    }
-    .progress-fill {
-      height: 100%;
-      border-radius: 99px;
-      background: linear-gradient(90deg, var(--crimson), var(--orange), var(--yellow), var(--green), var(--blue), var(--purple));
-      transition: width 0.65s var(--ease);
-    }
-    .stage-scale {
-      display: flex;
-      justify-content: space-between;
-      margin-top: 7px;
-      font-family: var(--font-en);
-      font-size: 10px;
-      color: var(--muted-dim);
-    }
-
-    /* 7 Activity Dots */
-    .spectrum-grid {
-      display: grid;
-      grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 4px;
-    }
-    .spec-pill {
-      padding: 9px 1px;
+      padding: 12px;
       border-radius: 10px;
-      text-align: center;
-      font-size: 8.8px;
-      letter-spacing: -0.015em;
-      border: 1px solid var(--line);
-      background: var(--field-bg);
-      color: var(--muted-dim);
-      font-weight: 500;
-      white-space: nowrap;
-      overflow: hidden;
-      transition: border-color 0.45s var(--ease), color 0.45s var(--ease), background 0.45s var(--ease);
-    }
-    .spec-dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      margin: 0 auto 6px;
-      border: 1.5px solid var(--muted-dim);
-      background: transparent;
-      transition: background 0.45s var(--ease), border-color 0.45s var(--ease);
-    }
-    .spec-pill.lit { color: var(--text); font-weight: 600; }
-
-    /* Lists */
-    .list-item {
-      padding: 13px 0;
-      border-bottom: 1px solid var(--line);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-    .list-item:last-child { border-bottom: none; padding-bottom: 2px; }
-    .list-item .info { min-width: 0; }
-    .list-item .title { font-weight: 600; font-size: 14.5px; color: var(--text); }
-    .list-item .sub { font-size: 12.5px; color: var(--muted); word-break: break-word; margin-top: 2px; }
-    .shade-chip {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      margin-right: 5px;
-      vertical-align: middle;
-    }
-    .redeem-card {
-      padding: 13px 14px;
-      border-radius: var(--radius-md);
-      margin-bottom: 10px;
-      background: var(--field-bg);
-      border: 1px solid rgba(56, 159, 114, 0.36);
-      border-left: 3px solid var(--green);
-    }
-    .redeem-card:last-child { margin-bottom: 0; }
-    .input-inline {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    /* FAQ & PDPA Modal Typography */
-    .faq-item {
-      border-bottom: 1px solid var(--line);
-      padding: 13px 0;
-    }
-    .faq-item:last-child { border-bottom: none; }
-    .faq-q { font-size: 14px; font-weight: 600; color: var(--text); margin: 0 0 5px; }
-    .faq-a { font-size: 13px; color: var(--muted); margin: 0; line-height: 1.58; }
-
-    .pdpa-sec {
-      padding: 11px 0;
-      border-bottom: 1px solid rgba(245, 243, 239, 0.08);
-    }
-    .pdpa-sec:last-of-type { border-bottom: none; }
-    .pdpa-sec h4 {
-      margin: 0 0 5px;
-      font-size: 13px;
-      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
       color: var(--text);
-    }
-    .pdpa-sec p, .pdpa-sec li {
-      margin: 0;
-      font-size: 12.6px;
-      color: var(--text-soft);
-      line-height: 1.58;
-    }
-    .pdpa-sec ul {
-      margin: 4px 0 0;
-      padding-left: 18px;
-      display: grid;
-      gap: 3px;
-    }
-
-    /* Quiet Org Footer with Official Social Links */
-    .org-footer {
-      margin-top: 26px;
-      padding-top: 18px;
-      border-top: 1px solid var(--line);
-      text-align: center;
-      color: var(--muted-dim);
-    }
-    .org-footer .f-org {
-      font-family: var(--font-en);
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--text-soft);
-    }
-    .org-footer .f-motto {
-      font-size: 11.5px;
-      margin-top: 3px;
-      color: var(--muted);
-    }
-    .social-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 14px;
-    }
-    .social-link {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 1px solid var(--line-strong);
-      background: rgba(23, 23, 27, 0.85);
-      color: var(--text-soft);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      transition: background 0.22s var(--ease), color 0.22s var(--ease), border-color 0.22s var(--ease), transform 0.15s var(--ease);
-    }
-    .social-link:hover {
-      background: var(--text);
-      color: var(--bg);
-      border-color: var(--text);
-      transform: translateY(-1px);
-    }
-    .social-link svg {
-      width: 16px;
-      height: 16px;
-      display: block;
-    }
-    .social-handle {
-      margin-top: 9px;
-      font-family: var(--font-en);
-      font-size: 10.5px;
-      letter-spacing: 0.04em;
-      color: var(--muted-dim);
-    }
-
-    /* Bottom Navigation */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 20;
-      background: rgba(14, 14, 16, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-top: 1px solid var(--line);
-      padding: 6px 12px max(10px, env(safe-area-inset-bottom));
-    }
-    .bottom-nav-inner {
-      max-width: 480px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 4px;
-    }
-    .nav-btn {
-      position: relative;
-      background: none;
-      border: none;
-      color: var(--muted-dim);
-      padding: 8px 6px 6px;
-      border-radius: 10px;
       font-family: inherit;
-      font-size: 11px;
-      font-weight: 500;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      transition: color 0.25s var(--ease);
-    }
-    .nav-btn svg { width: 19px; height: 19px; stroke-width: 1.75; }
-    .nav-btn.active { color: var(--text); font-weight: 600; }
-    .nav-btn.active::before {
-      content: '';
-      position: absolute;
-      top: -6px;
-      left: 28%;
-      right: 28%;
-      height: 2px;
-      background: var(--text);
-      border-radius: 99px;
-    }
-
-    /* Loading, Overlay, Toast & Modals */
-    .loading-screen {
-      min-height: 70vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 24px;
-    }
-    .spinner {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      border: 2px solid var(--line-strong);
-      border-top-color: var(--text);
-      animation: spin 0.85s linear infinite;
+      font-size: 0.95rem;
+      outline: none;
       margin-bottom: 12px;
     }
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    .busy-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      background: rgba(14, 14, 16, 0.88);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+    input:focus, select:focus { border-color: var(--accent); }
+    input.code-input {
+      font-family: 'Plus Jakarta Sans', monospace;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-align: center;
+      text-transform: uppercase;
     }
-    .toast {
-      position: fixed;
-      top: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 60;
-      width: calc(100% - 32px);
-      max-width: 440px;
-      padding: 12px 15px;
-      border-radius: var(--radius-md);
-      font-size: 13px;
-      font-weight: 500;
+
+    .btn {
+      display: inline-block;
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 11px;
+      border: none;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      transition: opacity 0.16s ease, transform 0.12s ease;
+    }
+    .btn:active { transform: scale(0.99); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-secondary {
       background: var(--surface-2);
       color: var(--text);
-      border: 1px solid var(--line-strong);
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.52);
+      border: 1px solid var(--border);
+      margin-top: 8px;
     }
-    .toast.ok { background: #142a21; border-color: rgba(56, 159, 114, 0.55); color: #dcf5e9; }
-    .toast.err { background: #2c1318; border-color: rgba(217, 122, 137, 0.55); color: #f9d6dc; }
 
-    .modal-bg {
-      position: fixed;
-      inset: 0;
-      z-index: 40;
-      background: rgba(0, 0, 0, 0.74);
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      padding: 10px;
-    }
-    .modal-bg.center { align-items: center; padding: 18px; }
-    .modal-box {
-      width: 100%;
-      max-width: 460px;
-      max-height: 84vh;
-      overflow-y: auto;
-      background: var(--surface);
-      border: 1px solid var(--line-strong);
-      border-radius: 20px;
-      padding: 20px 18px;
-    }
-    .modal-head {
+    .stat-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 12px;
-      margin-bottom: 6px;
-      border-bottom: 1px solid var(--line);
-    }
-    .modal-head h3 { margin: 0; font-size: 15.5px; font-weight: 600; color: var(--text); }
-    .modal-close {
-      background: transparent;
-      border: 1px solid var(--line);
-      border-radius: 50%;
-      width: 30px;
-      height: 30px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 17px;
-      color: var(--text-soft);
-      cursor: pointer;
-      flex-shrink: 0;
+      font-size: 0.84rem;
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      background: var(--surface-2);
+      border-radius: 10px;
     }
 
-    .fade-in { animation: fadeUp 0.45s var(--ease) both; }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+    .log-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.84rem;
     }
+    .log-item:last-child { border-bottom: none; }
+    .log-meta { font-size: 0.7rem; color: var(--muted); }
+    .log-pts.plus { color: #78e0b0; font-weight: 700; }
+    .log-pts.minus { color: #f08989; font-weight: 700; }
+
+    .scanner-box {
+      border-radius: 12px;
+      overflow: hidden;
+      margin-top: 10px;
+      border: 1px solid var(--border);
+      background: #000;
+    }
+
+    .dev-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.74rem;
+      color: var(--yellow);
+      background: rgba(240, 195, 82, 0.08);
+      border: 1px dashed rgba(240, 195, 82, 0.35);
+      line-height: 1.5;
+    }
+
+    .shade-picker {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .shade-opt {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 8px 6px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .shade-opt.selected { border-color: #fff; background: #2c2c38; font-weight: 700; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%) translateY(24px);
+      background: #23232b;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 99;
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast.success { border-color: var(--green); color: #9ff0c9; }
+    .toast.error { border-color: var(--crimson); color: #ffb3bc; }
+
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <div class="hero-wash" aria-hidden="true"></div>
-  <div class="grain-layer" aria-hidden="true"></div>
-  <div id="toast" class="toast hidden"></div>
-  <div id="busy" class="busy-overlay hidden">
-    <div class="spinner"></div>
-    <div id="busyText" style="font-size:13px;color:var(--text-soft);">กำลังบันทึกข้อมูล...</div>
-  </div>
-
-  <!-- Top Header -->
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <span class="cot-seal" aria-hidden="true">
-          <img src="cot-logo.jpg" alt="Case of Thammasat" class="cot-logo-img"
-               onerror="this.remove();this.nextElementSibling.style.display='inline-flex';" />
-          <span class="cot-logo-fallback">COT</span>
-        </span>
-        <span class="brand-full">Case of Thammasat</span>
+  <div class="app">
+    <div class="header">
+      <div>
+        <div class="brand" id="eventTitle">Shift Your Shade</div>
+        <div class="brand-sub">Case of Thammasat · Digital Pass</div>
       </div>
-      <button type="button" class="topbar-faq" onclick="toggleFaq(true)">FAQ</button>
-    </div>
-  </header>
-
-  <!-- Organizer Preview Controls (?preview=1 only) -->
-  <div id="previewBar" class="preview-bar hidden">
-    <div class="preview-inner">
-      <div class="preview-head">
-        <span>Preview Mode</span>
-        <button type="button" class="link-btn" style="color:var(--yellow);font-size:11px;" onclick="exitPreview()">ออก</button>
-      </div>
-      <div class="preview-chips" id="pvStageChips">
-        <button type="button" class="pv-chip" data-pv="reg" onclick="openPreviewReg('PRE')">Pre-register</button>
-        <button type="button" class="pv-chip" data-pv="walkin" onclick="openPreviewReg('WALK_IN')">Walk-in</button>
-        <button type="button" class="pv-chip" data-pv="white" onclick="applyPreviewPreset('white')">ยังไม่เช็กอิน</button>
-        <button type="button" class="pv-chip" data-pv="mid" onclick="applyPreviewPreset('mid')">3/7 กำลังสำรวจ</button>
-        <button type="button" class="pv-chip" data-pv="vivid" onclick="applyPreviewPreset('vivid')">5/7 จองได้</button>
-        <button type="button" class="pv-chip" data-pv="full" onclick="applyPreviewPreset('full')">7/7 ครบแล้ว</button>
-      </div>
-      <div class="preview-chips" id="pvShadeChips" style="margin-top:6px;"></div>
-    </div>
-  </div>
-
-  <!-- PDPA Privacy Notice Modal -->
-  <div id="pdpaModal" class="modal-bg hidden" onclick="if(event.target===this)togglePdpa(false)">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3>ประกาศความเป็นส่วนตัว (Privacy Notice)</h3>
-        <button type="button" class="modal-close" onclick="togglePdpa(false)" aria-label="ปิด">×</button>
-      </div>
-
-      <div class="pdpa-sec">
-        <h4>1. ผู้ควบคุมข้อมูลส่วนบุคคล</h4>
-        <p>ชุมนุม <strong>Case of Thammasat (COT)</strong> มหาวิทยาลัยธรรมศาสตร์ ผู้จัดโครงการ <strong>Shift Your Shade</strong></p>
-      </div>
-
-      <div class="pdpa-sec">
-        <h4>2. ข้อมูลส่วนบุคคลที่จัดเก็บ</h4>
-        <p>ชื่อ-นามสกุล ชื่อเล่น ข้อมูลการศึกษาหรือสังกัด อีเมล เบอร์โทรศัพท์ ช่องทางโซเชียล (กรณีกรอก) LINE User ID ประวัติการเข้าร่วมกิจกรรมและแต้มสะสม คำตอบแบบสอบถาม รวมถึงภาพถ่ายและวิดีโอบรรยากาศภายในงาน</p>
-      </div>
-
-      <div class="pdpa-sec">
-        <h4>3. วัตถุประสงค์และฐานการประมวลผลข้อมูล</h4>
-        <ul>
-          <li><strong>การลงทะเบียนและดำเนินกิจกรรม:</strong> ยืนยันสิทธิ์ ออก QR Code เช็กอิน บันทึกแต้มสะสม จองรอบพูดคุยกับผู้เชี่ยวชาญ และแจ้งข้อมูลสำคัญของงาน</li>
-          <li><strong>การบันทึกภาพและวิดีโอบรรยากาศงาน:</strong> ใช้เพื่อประชาสัมพันธ์และสรุปผลโครงการ หากไม่ประสงค์ให้เผยแพร่ภาพเจาะจง สามารถแจ้งทีมงานประจำจุดลงทะเบียนหรือทักแชตได้</li>
-          <li><strong>การแลกเปลี่ยนข้อมูลเมื่อ Connect (สมัครใจ):</strong> แสดงชื่อเล่น คณะ และช่องทางติดต่อ (IG / LINE ID) เฉพาะผู้ที่สแกน Connect กัน และเฉพาะผู้ที่กดยินยอมเท่านั้น</li>
-          <li><strong>การวิเคราะห์และสรุปผลโครงการ:</strong> นำคำตอบแบบสอบถามไปประมวลผลเป็นข้อมูลเชิงสถิติภาพรวมโดยไม่ระบุตัวตน</li>
-        </ul>
-      </div>
-
-      <div class="pdpa-sec">
-        <h4>4. การเปิดเผยข้อมูลและระยะเวลาจัดเก็บ</h4>
-        <p>จัดเก็บและประมวลผลผ่านระบบที่จำเป็นต่อการจัดงาน ได้แก่ <strong>LINE</strong> และ <strong>Google Workspace</strong> ไม่มีการจำหน่ายข้อมูลส่วนบุคคลเพื่อการตลาด และจะเก็บรักษาข้อมูลไว้<strong>ตลอดระยะเวลาที่จำเป็นเพื่อให้บรรลุวัตถุประสงค์ที่ระบุในประกาศฉบับนี้</strong> หรือตามที่กฎหมายที่เกี่ยวข้องกำหนด เมื่อพ้นความจำเป็นจะดำเนินการลบ ทำลาย หรือทำให้ไม่สามารถระบุตัวตนได้</p>
-      </div>
-
-      <div class="pdpa-sec">
-        <h4>5. สิทธิของเจ้าของข้อมูลส่วนบุคคล</h4>
-        <p>ตาม พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 ท่านมีสิทธิขอเข้าถึง ขอรับสำเนา ขอแก้ไข ขอให้ลบหรือทำลาย ขอระงับการใช้ คัดค้าน ถอนความยินยอมได้ทุกเมื่อ (ไม่กระทบต่อการประมวลผลที่ได้ดำเนินการไปก่อนถอนความยินยอม) รวมถึงสิทธิร้องเรียนต่อสำนักงานคณะกรรมการคุ้มครองข้อมูลส่วนบุคคล (สคส.)</p>
-      </div>
-
-      <div class="pdpa-sec">
-        <h4>6. ช่องทางติดต่อ</h4>
-        <p>ติดต่อทีมงานผู้ควบคุมข้อมูลได้ที่แชต LINE OA <strong>@152rmnfm</strong></p>
-      </div>
-
-      <p class="caption" id="pdpaVerText" style="margin:10px 0 14px;">เวอร์ชันเอกสาร v1.0 · อัปเดต 30 ธันวาคม 2569</p>
-      <button type="button" class="btn btn-primary" onclick="togglePdpa(false)">รับทราบ</button>
-    </div>
-  </div>
-
-  <!-- FAQ Modal -->
-  <div id="faqModal" class="modal-bg hidden" onclick="if(event.target===this)toggleFaq(false)">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3>คำถามที่พบบ่อย</h3>
-        <button type="button" class="modal-close" onclick="toggleFaq(false)" aria-label="ปิด">×</button>
-      </div>
-      <div id="faqBody"></div>
-      <button type="button" class="btn btn-secondary" style="margin-top:16px;" onclick="toggleFaq(false)">ปิดหน้าต่าง</button>
-    </div>
-  </div>
-
-  <!-- Custom Confirm Modal -->
-  <div id="confirmModal" class="modal-bg center hidden" onclick="if(event.target===this)closeConfirm(false)">
-    <div class="modal-box" style="max-width:360px;">
-      <div class="modal-head" style="margin-bottom:10px;padding-bottom:10px;">
-        <h3 id="confirmTitle">ยืนยันการทำรายการ</h3>
-        <button type="button" class="modal-close" onclick="closeConfirm(false)" aria-label="ปิด">×</button>
-      </div>
-      <p id="confirmMsg" style="margin:0 0 18px;font-size:13.5px;color:var(--text-soft);line-height:1.58;"></p>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-        <button type="button" class="btn btn-secondary" onclick="closeConfirm(false)">ยกเลิก</button>
-        <button type="button" class="btn btn-primary" id="confirmOkBtn" onclick="closeConfirm(true)">ยืนยัน</button>
-      </div>
-    </div>
-  </div>
-
-  <main class="app">
-    <!-- Loading View -->
-    <div id="bootView" class="loading-screen">
-      <div class="spinner"></div>
-      <div class="muted" id="bootText">กำลังเปิดหน้างาน...</div>
+      <span class="mode-pill hidden" id="mockBadge">MOCK MODE</span>
     </div>
 
-    <!-- Notice / Closed View -->
-    <div id="noticeView" class="hidden fade-in">
-      <div class="hero">
-        <div class="hero-top">
-          <div>
-            <div class="hero-meta"><span class="meta-date">30 Jan 2027</span></div>
-            <h1 style="font-size:29px;">Shift Your Shade</h1>
-          </div>
-          <svg class="hero-prism" viewBox="0 0 108 68" fill="none" aria-hidden="true">
-            <defs>
-              <linearGradient id="pn-in" x1="0" y1="36" x2="26" y2="36" gradientUnits="userSpaceOnUse"><stop stop-color="#f5f3ef" stop-opacity="0"/><stop offset="1" stop-color="#f5f3ef" stop-opacity="0.85"/></linearGradient>
-              <linearGradient id="pn-glass" x1="34" y1="7" x2="54" y2="56" gradientUnits="userSpaceOnUse"><stop stop-color="#f5f3ef" stop-opacity="0.22"/><stop offset="0.55" stop-color="#26262e" stop-opacity="0.7"/><stop offset="1" stop-color="#141418" stop-opacity="0.9"/></linearGradient>
-              <linearGradient id="pn-c1" x1="46" y1="28" x2="105" y2="11" gradientUnits="userSpaceOnUse"><stop stop-color="#8f2232" stop-opacity="0.95"/><stop offset="1" stop-color="#8f2232" stop-opacity="0.15"/></linearGradient>
-              <linearGradient id="pn-c2" x1="48" y1="31" x2="106" y2="20" gradientUnits="userSpaceOnUse"><stop stop-color="#e27437" stop-opacity="0.95"/><stop offset="1" stop-color="#e27437" stop-opacity="0.15"/></linearGradient>
-              <linearGradient id="pn-c3" x1="49" y1="34" x2="107" y2="29" gradientUnits="userSpaceOnUse"><stop stop-color="#f0c352" stop-opacity="0.95"/><stop offset="1" stop-color="#f0c352" stop-opacity="0.15"/></linearGradient>
-              <linearGradient id="pn-c4" x1="50" y1="36" x2="106" y2="38" gradientUnits="userSpaceOnUse"><stop stop-color="#389f72" stop-opacity="0.95"/><stop offset="1" stop-color="#389f72" stop-opacity="0.15"/></linearGradient>
-              <linearGradient id="pn-c5" x1="51" y1="39" x2="105" y2="47" gradientUnits="userSpaceOnUse"><stop stop-color="#3e76b6" stop-opacity="0.95"/><stop offset="1" stop-color="#3e76b6" stop-opacity="0.15"/></linearGradient>
-              <linearGradient id="pn-c6" x1="52" y1="42" x2="103" y2="56" gradientUnits="userSpaceOnUse"><stop stop-color="#7d52a5" stop-opacity="0.95"/><stop offset="1" stop-color="#7d52a5" stop-opacity="0.15"/></linearGradient>
-            </defs>
-            <line x1="2" y1="36" x2="26" y2="36" stroke="url(#pn-in)" stroke-width="1.6" stroke-linecap="round"/>
-            <polygon points="36,7 14,55 58,55" fill="url(#pn-glass)" stroke="rgba(245,243,239,0.28)" stroke-width="1.1"/>
-            <polygon points="36,7 26,55 58,55" fill="rgba(245,243,239,0.03)"/>
-            <line x1="36" y1="7" x2="27" y2="55" stroke="rgba(245,243,239,0.12)" stroke-width="0.8"/>
-            <line x1="46" y1="28" x2="104" y2="11" stroke="url(#pn-c1)" stroke-width="2.3" stroke-linecap="round"/>
-            <line x1="48" y1="31" x2="106" y2="20" stroke="url(#pn-c2)" stroke-width="2.3" stroke-linecap="round"/>
-            <line x1="49" y1="34" x2="107" y2="29" stroke="url(#pn-c3)" stroke-width="2.3" stroke-linecap="round"/>
-            <line x1="50" y1="36" x2="106" y2="38" stroke="url(#pn-c4)" stroke-width="2.3" stroke-linecap="round"/>
-            <line x1="51" y1="39" x2="105" y2="47" stroke="url(#pn-c5)" stroke-width="2.3" stroke-linecap="round"/>
-            <line x1="52" y1="42" x2="103" y2="56" stroke="url(#pn-c6)" stroke-width="2.3" stroke-linecap="round"/>
-            <circle cx="46" cy="34" r="3" fill="#f5f3ef" fill-opacity="0.28"/>
-          </svg>
-        </div>
-        <div class="spectrum-rule"></div>
-        <p class="hero-tagline">Your potential is worth the wait</p>
-      </div>
-      <div class="card">
-        <h2 id="noticeTitle" style="margin:0 0 8px;font-size:17.5px;font-weight:600;">ยังไม่สามารถดำเนินการได้</h2>
-        <p id="noticeMsg" class="muted" style="margin:0 0 18px;">-</p>
-        <button type="button" class="btn btn-secondary" onclick="location.reload()">ลองใหม่อีกครั้ง</button>
-      </div>
-      <footer class="org-footer">
-        <div class="f-org">Case of Thammasat</div>
-        <div class="f-motto">Together, we build a better tomorrow.</div>
-        <div data-social-footer></div>
-      </footer>
+    <!-- LINE-ONLY GATE (แสดงเมื่อเปิดนอกแอป LINE ตอนตั้งค่า LIFF_ID แล้ว) -->
+    <div id="lineGateView" class="card hidden" style="text-align: center; padding: 26px 18px;">
+      <h2 style="font-size: 1.08rem; margin-bottom: 8px;">กรุณาเปิดผ่านแอป LINE</h2>
+      <p style="font-size: 0.82rem; color: var(--muted); line-height: 1.55; margin-bottom: 18px;">
+        หน้านี้ใช้งานผ่าน LINE OA ของงานเท่านั้น เพื่อผูกบัตรและส่งรหัสผู้เข้าร่วมกลับเข้าแชทของคุณ
+      </p>
+      <a id="openInLineBtn" class="btn btn-primary" href="#">เปิดในแอป LINE</a>
     </div>
 
-    <!-- Registration View -->
-    <div id="regView" class="hidden fade-in">
-      <div class="hero">
-        <div class="hero-top">
-          <div style="min-width:0;">
-            <div class="hero-meta">
-              <span class="meta-date">30 Jan 2027</span>
-              <span id="regModeBadge" class="pill accent">Pre-register</span>
-            </div>
-            <div class="project-kicker">Shift Your Shade</div>
-            <h1>Registration</h1>
-            <div class="reg-subhead">ลงทะเบียนเข้าร่วมงาน</div>
-          </div>
-          <svg class="hero-prism" viewBox="0 0 108 68" fill="none" aria-hidden="true">
-            <defs>
-              <linearGradient id="pr-in" x1="0" y1="36" x2="26" y2="36" gradientUnits="userSpaceOnUse"><stop stop-color="#f5f3ef" stop-opacity="0"/><stop offset="1" stop-color="#f5f3ef" stop-opacity="0.9"/></linearGradient>
-              <linearGradient id="pr-glass" x1="34" y1="7" x2="54" y2="56" gradientUnits="userSpaceOnUse"><stop stop-color="#f5f3ef" stop-opacity="0.24"/><stop offset="0.55" stop-color="#282831" stop-opacity="0.72"/><stop offset="1" stop-color="#141418" stop-opacity="0.92"/></linearGradient>
-              <linearGradient id="pr-c1" x1="46" y1="28" x2="105" y2="11" gradientUnits="userSpaceOnUse"><stop stop-color="#8f2232" stop-opacity="0.98"/><stop offset="1" stop-color="#8f2232" stop-opacity="0.16"/></linearGradient>
-              <linearGradient id="pr-c2" x1="48" y1="31" x2="106" y2="20" gradientUnits="userSpaceOnUse"><stop stop-color="#e27437" stop-opacity="0.98"/><stop offset="1" stop-color="#e27437" stop-opacity="0.16"/></linearGradient>
-              <linearGradient id="pr-c3" x1="49" y1="34" x2="107" y2="29" gradientUnits="userSpaceOnUse"><stop stop-color="#f0c352" stop-opacity="0.98"/><stop offset="1" stop-color="#f0c352" stop-opacity="0.16"/></linearGradient>
-              <linearGradient id="pr-c4" x1="50" y1="36" x2="106" y2="38" gradientUnits="userSpaceOnUse"><stop stop-color="#389f72" stop-opacity="0.98"/><stop offset="1" stop-color="#389f72" stop-opacity="0.16"/></linearGradient>
-              <linearGradient id="pr-c5" x1="51" y1="39" x2="105" y2="47" gradientUnits="userSpaceOnUse"><stop stop-color="#3e76b6" stop-opacity="0.98"/><stop offset="1" stop-color="#3e76b6" stop-opacity="0.16"/></linearGradient>
-              <linearGradient id="pr-c6" x1="52" y1="42" x2="103" y2="56" gradientUnits="userSpaceOnUse"><stop stop-color="#7d52a5" stop-opacity="0.98"/><stop offset="1" stop-color="#7d52a5" stop-opacity="0.16"/></linearGradient>
-            </defs>
-            <line x1="2" y1="36" x2="26" y2="36" stroke="url(#pr-in)" stroke-width="1.7" stroke-linecap="round"/>
-            <polygon points="36,7 14,55 58,55" fill="url(#pr-glass)" stroke="rgba(245,243,239,0.32)" stroke-width="1.15"/>
-            <polygon points="36,7 26,55 58,55" fill="rgba(245,243,239,0.035)"/>
-            <line x1="36" y1="7" x2="27" y2="55" stroke="rgba(245,243,239,0.14)" stroke-width="0.85"/>
-            <line x1="46" y1="28" x2="104" y2="11" stroke="url(#pr-c1)" stroke-width="2.4" stroke-linecap="round"/>
-            <line x1="48" y1="31" x2="106" y2="20" stroke="url(#pr-c2)" stroke-width="2.4" stroke-linecap="round"/>
-            <line x1="49" y1="34" x2="107" y2="29" stroke="url(#pr-c3)" stroke-width="2.4" stroke-linecap="round"/>
-            <line x1="50" y1="36" x2="106" y2="38" stroke="url(#pr-c4)" stroke-width="2.4" stroke-linecap="round"/>
-            <line x1="51" y1="39" x2="105" y2="47" stroke="url(#pr-c5)" stroke-width="2.4" stroke-linecap="round"/>
-            <line x1="52" y1="42" x2="103" y2="56" stroke="url(#pr-c6)" stroke-width="2.4" stroke-linecap="round"/>
-            <circle cx="46" cy="34" r="3.4" fill="#f5f3ef" fill-opacity="0.32"/>
-          </svg>
-        </div>
-        <div class="spectrum-rule"></div>
-        <p class="hero-tagline">Your potential is worth the wait</p>
-        <p class="hero-lead">ช้าลงอีกนิด เปิดมุมมองใหม่ และค่อย ๆ ค้นหาศักยภาพในแบบของคุณไปด้วยกัน</p>
-      </div>
+    <!-- REGISTER VIEW -->
+    <div id="registerView" class="card hidden">
+      <h2 style="font-size: 1.1rem; margin-bottom: 6px;">ลงทะเบียนรับบัตรผู้เข้าร่วม</h2>
+      <p style="font-size: 0.8rem; color: var(--muted); margin-bottom: 16px;">
+        ระบบจะสร้างรหัสผู้เข้าร่วมแบบสุ่มถาวรเฉพาะตัวคุณ พร้อมรหัส Connect ที่หมุนใหม่ทุก 2 นาที
+      </p>
 
-      <div class="stepper">
-        <div id="stepLbl1" class="step-item active"><span class="s-num">01</span>ข้อมูลส่วนตัว</div>
-        <div id="stepLbl2" class="step-item"><span class="s-num">02</span>คำถามก่อนเริ่มงาน</div>
-        <div id="stepLbl3" class="step-item"><span class="s-num">03</span>ตรวจสอบ</div>
-      </div>
+      <label class="field-lbl" for="regName">ชื่อเล่น / ชื่อที่จะแสดงบนบัตร</label>
+      <input type="text" id="regName" placeholder="เช่น ดอร่า" maxlength="40" />
 
-      <div id="regErr" class="inline-err hidden"></div>
+      <label class="field-lbl" for="regEmail">อีเมล (ถ้ามี)</label>
+      <input type="email" id="regEmail" placeholder="name@example.com" />
 
-      <!-- Step 1 -->
-      <div id="regStep1" class="card">
-        <div class="card-head">
-          <h2 class="card-title">ข้อมูลผู้เข้าร่วม</h2>
-          <span class="step-counter">01 / 03</span>
-        </div>
+      <label class="field-lbl">เลือกสีบัตรของคุณ</label>
+      <div class="shade-picker" id="shadePicker"></div>
 
-        <div class="consent-panel">
-          <div class="consent-head">
-            <strong>ความยินยอมก่อนลงทะเบียน</strong>
-            <button type="button" class="link-btn" onclick="togglePdpa(true)">อ่านประกาศฯ</button>
-          </div>
-          <label class="check-row">
-            <input id="cPdpa" type="checkbox" />
-            <span><span class="req">*</span> ยินยอมให้เก็บและใช้ข้อมูลส่วนบุคคลเพื่อการลงทะเบียน เข้าร่วมกิจกรรม และสรุปผลโครงการในภาพรวมแบบไม่ระบุตัวตน</span>
-          </label>
-          <label class="check-row">
-            <input id="cPhoto" type="checkbox" />
-            <span><span class="req">*</span> รับทราบการบันทึกภาพและวิดีโอบรรยากาศงานเพื่อการประชาสัมพันธ์และสรุปโครงการ (แจ้งทีมงานได้หากไม่ประสงค์ให้เผยแพร่ภาพเจาะจง)</span>
-          </label>
-        </div>
-
-        <div class="field">
-          <label>ประเภทผู้เข้าร่วม<span class="req">*</span></label>
-          <div class="group-grid" id="groupPicker">
-            <button type="button" class="choice-btn selected" data-group="นักศึกษามหาวิทยาลัยธรรมศาสตร์">นักศึกษามหาวิทยาลัยธรรมศาสตร์</button>
-            <button type="button" class="choice-btn" id="grpOtherUni" data-group="นักศึกษามหาวิทยาลัยอื่น ๆ">นักศึกษามหาวิทยาลัยอื่น ๆ</button>
-            <button type="button" class="choice-btn" id="grpGeneral" data-group="ผู้เข้าร่วมงานทั่วไป">ผู้เข้าร่วมงานทั่วไป</button>
-          </div>
-        </div>
-
-        <div class="grid-prefix">
-          <div class="field">
-            <label for="fTitle">คำนำหน้า<span class="req">*</span></label>
-            <select id="fTitle">
-              <option value="">เลือก</option>
-              <option value="นาย">นาย</option>
-              <option value="นางสาว">นางสาว</option>
-              <option value="นาง">นาง</option>
-              <option value="ไม่ระบุ">ไม่ระบุ</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="fFullName">ชื่อ-นามสกุล<span class="req">*</span></label>
-            <input id="fFullName" type="text" placeholder="ไม่ต้องใส่คำนำหน้า" />
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="fNickname">ชื่อเล่น<span class="req">*</span></label>
-          <input id="fNickname" type="text" placeholder="เช่น มิ้นท์, บีม" />
-        </div>
-
-        <div id="secEdu" class="field">
-          <div class="grid-2">
-            <div>
-              <label for="fEduLevel">ระดับการศึกษา<span class="req">*</span></label>
-              <select id="fEduLevel">
-                <option value="">เลือกระดับ</option>
-                <option value="ปริญญาตรี">ปริญญาตรี</option>
-                <option value="ปริญญาโท">ปริญญาโท</option>
-                <option value="ปริญญาเอก">ปริญญาเอก</option>
-              </select>
-            </div>
-            <div>
-              <label for="fYear">ชั้นปี (2569)<span class="req">*</span></label>
-              <select id="fYear">
-                <option value="">เลือกชั้นปี</option>
-                <option value="ชั้นปี 1">ชั้นปี 1</option>
-                <option value="ชั้นปี 2">ชั้นปี 2</option>
-                <option value="ชั้นปี 3">ชั้นปี 3</option>
-                <option value="ชั้นปี 4">ชั้นปี 4</option>
-                <option value="ชั้นปี 5">ชั้นปี 5</option>
-                <option value="ชั้นปี 6">ชั้นปี 6</option>
-              </select>
-            </div>
-          </div>
-        </div>
-
-        <div id="secOtherUni" class="field hidden">
-          <label for="fInstitution">มหาวิทยาลัย / สถาบัน<span class="req">*</span></label>
-          <input id="fInstitution" type="text" placeholder="ระบุชื่อมหาวิทยาลัย" />
-        </div>
-        <div id="secGeneralOrg" class="field hidden">
-          <label for="fOrg">หน่วยงานที่สังกัด<span class="req">*</span></label>
-          <input id="fOrg" type="text" placeholder="บริษัท องค์กร หรือสถานะ" />
-        </div>
-        <div id="secTuFaculty" class="field">
-          <label for="fTuFaculty">คณะ / สถาบัน / วิทยาลัย<span class="req">*</span></label>
-          <select id="fTuFaculty"></select>
-        </div>
-        <div id="secOtherFaculty" class="field hidden">
-          <label for="fOtherFaculty">คณะ<span class="req">*</span></label>
-          <input id="fOtherFaculty" type="text" placeholder="ระบุชื่อคณะ" />
-        </div>
-        <div id="secMajor" class="field">
-          <label for="fMajor">สาขาวิชา<span class="req">*</span></label>
-          <input id="fMajor" type="text" placeholder="หากไม่มีใส่ -" />
-        </div>
-        <div id="secTuCampus" class="field">
-          <label for="fTuCampus">ศูนย์การศึกษา<span class="req">*</span></label>
-          <select id="fTuCampus">
-            <option value="">เลือกศูนย์การศึกษา</option>
-            <option value="รังสิต">รังสิต</option>
-            <option value="ท่าพระจันทร์">ท่าพระจันทร์</option>
-            <option value="ลำปาง">ลำปาง</option>
-            <option value="พัทยา">พัทยา</option>
-          </select>
-        </div>
-        <div id="secOtherCampus" class="field hidden">
-          <label for="fOtherCampus">ศูนย์การศึกษา / วิทยาเขต<span class="req">*</span></label>
-          <input id="fOtherCampus" type="text" placeholder="หากไม่มีใส่ -" />
-        </div>
-        <div id="secStudentId" class="field">
-          <label for="fStudentId">เลขทะเบียนนักศึกษา<span class="req">*</span></label>
-          <input id="fStudentId" type="text" inputmode="numeric" placeholder="เช่น 670xxxxxxx" />
-        </div>
-
-        <div class="section-divider"></div>
-        <p class="section-kicker">Contact</p>
-
-        <div class="field">
-          <label for="fEmail">อีเมล<span class="req">*</span></label>
-          <input id="fEmail" type="email" placeholder="name@example.com" />
-        </div>
-        <div class="field">
-          <label for="fPhone">เบอร์โทรศัพท์<span class="req">*</span></label>
-          <input id="fPhone" type="tel" placeholder="เช่น 0812345678" />
-        </div>
-        <div class="grid-2">
-          <div class="field">
-            <label for="fIg">Instagram</label>
-            <input id="fIg" type="text" placeholder="@username" />
-          </div>
-          <div class="field">
-            <label for="fLineId">LINE ID</label>
-            <input id="fLineId" type="text" placeholder="ไม่บังคับ" />
-          </div>
-        </div>
-
-        <label class="check-box-standalone">
-          <input id="cShare" type="checkbox" />
-          <span><span class="opt-tag">ไม่บังคับ</span>อนุญาตให้แสดงชื่อเล่น คณะ และช่องทางติดต่อ (IG / LINE ID) ให้เฉพาะผู้ที่สแกน Connect กันในงาน</span>
-        </label>
-
-        <button type="button" class="btn btn-primary" onclick="goRegStep(2)">ถัดไป</button>
-      </div>
-
-      <!-- Step 2 -->
-      <div id="regStep2" class="card hidden">
-        <div class="card-head">
-          <h2 class="card-title">คำถามก่อนเริ่มงาน</h2>
-          <span class="step-counter">02 / 03</span>
-        </div>
-        <p class="muted" style="margin:0 0 8px;">ตอบตามความรู้สึกตอนนี้ได้เลย ไม่มีคำตอบที่ถูกหรือผิด</p>
-        <div id="qContainer"></div>
-        <div class="btn-row">
-          <button type="button" class="btn btn-secondary" onclick="goRegStep(1)">ย้อนกลับ</button>
-          <button type="button" class="btn btn-primary" onclick="goRegStep(3)">ถัดไป</button>
-        </div>
-      </div>
-
-      <!-- Step 3 -->
-      <div id="regStep3" class="card hidden">
-        <div class="card-head">
-          <h2 class="card-title">ตรวจสอบข้อมูลก่อนส่ง</h2>
-          <span class="step-counter">03 / 03</span>
-        </div>
-        <div id="regSummary"></div>
-        <div class="btn-row">
-          <button type="button" class="btn btn-secondary" onclick="goRegStep(2)">ย้อนกลับ</button>
-          <button type="button" class="btn btn-primary" onclick="submitRegistration()">ยืนยันลงทะเบียน</button>
-        </div>
-      </div>
-
-      <footer class="org-footer">
-        <div class="f-org">Case of Thammasat</div>
-        <div class="f-motto">Together, we build a better tomorrow.</div>
-        <div data-social-footer></div>
-      </footer>
+      <button class="btn btn-primary" id="regSubmitBtn">ออกบัตร Digital Pass</button>
     </div>
 
-    <!-- Main Participant Pass View -->
+    <!-- MAIN APP VIEW -->
     <div id="mainView" class="hidden">
-      <!-- Tab: Pass -->
-      <div id="tabPass" class="fade-in">
-        <div id="regSuccessBanner" class="success-banner hidden">
-          <div>
-            <div class="s-lead">ลงทะเบียนเรียบร้อยแล้ว</div>
-            <p id="regSuccessDetail">เก็บบัตรใบนี้ไว้แสดงให้ทีมงานตอนเช็กอินหน้างานได้เลย</p>
-          </div>
-          <button type="button" class="close-x" onclick="$('regSuccessBanner').classList.add('hidden')" aria-label="ปิด">×</button>
-        </div>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="pass">บัตรของฉัน</button>
+        <button class="tab-btn" data-tab="connect">Connect</button>
+        <button class="tab-btn" data-tab="history">ประวัติ / Staff</button>
+      </div>
 
-        <section class="badge-pass" id="ticketCard">
-          <div class="badge-slot-wrap"><div class="badge-slot"></div></div>
-          <div class="badge-accent" id="ticketAccentLine"></div>
-          <div class="badge-head" id="ticketHead">
-            <div style="min-width:0;">
-              <div class="badge-eyebrow">Shift Your Shade · 30 Jan 2027</div>
-              <p class="badge-name" id="pNickname">-</p>
-              <div class="badge-sub" id="pFaculty">-</div>
-            </div>
-            <div class="badge-right">
-              <div class="badge-code" id="pCode">SS000</div>
-              <div id="pCheckinBadge"></div>
-            </div>
-          </div>
-
-          <div class="badge-perf"><div class="badge-perf-line"></div></div>
-
-          <div class="badge-qr-sec">
-            <div class="qr-frame"><div id="qrCanvas"></div></div>
-            <div class="caption">ใช้สแกนเช็กอินหน้างาน และแลกเปลี่ยนกับเพื่อนในงาน</div>
-            <button type="button" id="btnSendReceipt" class="btn btn-secondary btn-sm hidden" style="margin-top:12px;" onclick="sendReceiptToChat(false)">ส่งบัตรเข้าแชต LINE</button>
-          </div>
-
-          <div class="badge-metrics">
-            <div class="metric-cell">
-              <div class="metric-val" id="pEarned">0</div>
-              <div class="metric-lbl">แต้มสะสมรวม</div>
-            </div>
-            <div class="metric-cell">
-              <div class="metric-val" id="pConnects">0</div>
-              <div class="metric-lbl">Connect แล้ว</div>
-            </div>
-            <div class="metric-cell">
-              <div class="metric-val th" id="pShadeText">รอผล</div>
-              <div class="metric-lbl">เฉดสีของคุณ</div>
-            </div>
-          </div>
-        </section>
-
-        <div class="card">
-          <div class="pts-row">
+      <!-- TAB 1: DIGITAL PASS -->
+      <section id="tab-pass">
+        <div class="card pass-card" id="passCard">
+          <div class="pass-top">
             <div>
-              <div class="caption">แต้มคงเหลือ</div>
-              <div style="margin-top:4px;"><span class="pts-big" id="pCurrentRays">0</span><span class="pts-unit">แต้ม</span></div>
+              <div class="user-name" id="userName">-</div>
+              <div class="shade-badge">
+                <span class="shade-dot" id="shadeDot"></span>
+                <span id="shadeLabel">-</span>
+              </div>
             </div>
-            <div style="text-align:right;">
-              <span class="pill" id="pStage">เริ่มต้น</span>
-              <div class="caption" style="margin-top:6px;" id="pGoalHint">จอง Expert ใช้ 60 แต้ม</div>
+            <div class="rays-box">
+              <div class="rays-val" id="raysVal">0</div>
+              <div class="rays-lbl">แต้ม</div>
             </div>
           </div>
-          <div class="progress-track"><div id="pProgress" class="progress-fill" style="width:0%;"></div></div>
-          <div class="stage-scale"><span>0</span><span>30</span><span>60</span><span>100+</span></div>
+
+          <!-- STATIC APPLICANT ID + COPY BUTTON -->
+          <div class="static-row">
+            <div>
+              <div class="static-meta">รหัสผู้เข้าร่วม (ID)</div>
+              <div class="static-code" id="staticCode">SYS-----</div>
+            </div>
+            <button type="button" class="copy-btn" id="copyStaticBtn">คัดลอก</button>
+          </div>
+
+          <!-- ROTATING CONNECT QR + TOKEN -->
+          <div class="qr-panel">
+            <div class="qr-title">ให้เพื่อนสแกนหรือกรอกรหัสนี้เพื่อ Connect (รับแต้ม)</div>
+            <div class="qr-frame">
+              <div id="qrContainer"></div>
+            </div>
+            <div class="rotating-code" id="rotatingCode">--- ---</div>
+            <div class="timer-track">
+              <div class="timer-fill" id="timerFill"></div>
+            </div>
+            <div class="timer-row">
+              <span id="timerText">เปลี่ยนรหัสใน 120 วินาที</span>
+              <button type="button" class="link-btn" id="manualRefreshBtn">รีเฟรชตอนนี้</button>
+            </div>
+          </div>
+
+          <div class="hint-note">
+            <b>แยกใช้ 2 รหัสเพื่อกันโกง:</b><br />
+            • <b>รหัสผู้เข้าร่วม (SYS-...)</b> ก๊อปปี้ไว้ส่งติดต่อทีมงานหรือเช็กอินกิจกรรม<br />
+            • <b>รหัส Connect 6 ตัว</b> เปลี่ยนทุก 2 นาที มากรอกข้ามแชทหรือเดาไม่ได้
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: CONNECT -->
+      <section id="tab-connect" class="hidden">
+        <div class="card">
+          <div class="stat-row">
+            <span>คู่ที่รับแต้มแล้ว</span>
+            <strong id="connQuota">0 / 10 คู่</strong>
+          </div>
+
+          <label class="field-lbl" for="connectInput">กรอกรหัส Connect 6 ตัวของเพื่อน</label>
+          <input
+            type="text"
+            id="connectInput"
+            class="code-input"
+            placeholder="เช่น K9M-4P2"
+            autocomplete="off"
+          />
+
+          <button class="btn btn-primary" id="connectBtn">ยืนยัน Connect</button>
+          <button class="btn btn-secondary" id="toggleScanBtn">เปิดกล้องสแกน QR ของเพื่อน</button>
+          <div id="qrReader" class="scanner-box hidden"></div>
+
+          <div id="mockFriendHint" class="dev-box hidden"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: HISTORY + STAFF CHECK-IN -->
+      <section id="tab-history" class="hidden">
+        <div class="card">
+          <h3 style="font-size: 0.95rem; margin-bottom: 8px;">ประวัติแต้มล่าสุด</h3>
+          <div id="logsList">
+            <div style="font-size: 0.82rem; color: var(--muted);">ยังไม่มีรายการ</div>
+          </div>
         </div>
 
         <div class="card">
-          <div class="card-head" style="margin-bottom:13px;padding-bottom:10px;">
-            <h2 class="card-title" style="font-size:15px;">กิจกรรมภายในงาน</h2>
-            <span class="step-counter" id="pLitCount">0 / 7</span>
-          </div>
-          <div class="spectrum-grid" id="spectrumBar"></div>
-        </div>
-
-        <div class="card">
-          <div class="card-head" style="margin-bottom:13px;padding-bottom:10px;">
-            <h2 class="card-title" style="font-size:15px;">สำหรับวันงาน</h2>
-          </div>
-          <div style="display:grid;gap:9px;">
-            <button id="btnIdentity" class="btn btn-primary" onclick="openIdentityTest()">ทำ Identity Test</button>
-            <button id="btnBooklet" class="btn btn-secondary" onclick="openBooklet()">เปิด Digital Booklet</button>
-          </div>
-        </div>
-
-        <footer class="org-footer">
-          <div class="f-org">Case of Thammasat</div>
-          <div class="f-motto">Your potential is worth the wait</div>
-          <div data-social-footer></div>
-        </footer>
-      </div>
-
-      <!-- Tab: Connect -->
-      <div id="tabConnect" class="hidden fade-in">
-        <div class="hero" style="padding-bottom:14px;margin-bottom:16px;">
-          <div class="hero-meta"><span class="meta-date">Blend Your Shade</span></div>
-          <h1 style="font-size:26px;">Connect with People</h1>
-          <div class="spectrum-rule" style="margin:10px 0 8px;"></div>
-          <p class="hero-lead">ทำความรู้จักกับเพื่อนใหม่ต่างมุมมอง แล้วเก็บแต้มสะสมไปพร้อมกัน</p>
-        </div>
-
-        <div class="card">
-          <p class="muted" style="margin:0 0 14px;">
-            สแกน QR ของเพื่อน รับ <strong id="cPtsInfo" style="color:var(--text);">+10 แต้มทั้งสองฝ่าย</strong>
-            (ถ้าเฉดสีต่างกันรับเพิ่ม +<span id="cBonusInfo">5</span> แต้ม สูงสุด <span id="cCapInfo">10</span> คนแรก)
+          <h3 style="font-size: 0.95rem; margin-bottom: 6px;">Staff Check-in (เช็กอินกิจกรรม)</h3>
+          <p style="font-size: 0.74rem; color: var(--muted); margin-bottom: 12px;">
+            ฝั่งสตาฟใช้รหัสผู้เข้าร่วม <b>SYS-XXXXX</b> ได้เลย
           </p>
-          <button type="button" class="btn btn-primary" onclick="startScanConnect()">สแกน QR ของเพื่อน</button>
-          <div class="input-inline">
-            <input id="manualCodeInput" type="text" placeholder="หรือกรอกรหัส เช่น SS012" />
-            <button type="button" class="btn btn-secondary btn-sm" onclick="submitManualConnect()">Connect</button>
-          </div>
+          <label class="field-lbl" for="staffPin">Staff PIN</label>
+          <input type="password" id="staffPin" placeholder="รหัส PIN สตาฟ" />
+
+          <label class="field-lbl" for="staffTargetCode">รหัสผู้เข้าร่วม (ID)</label>
+          <input type="text" id="staffTargetCode" class="code-input" placeholder="SYS-XXXXX" />
+
+          <label class="field-lbl" for="staffActivity">กิจกรรม</label>
+          <select id="staffActivity"></select>
+
+          <button class="btn btn-primary" id="staffCheckInBtn">ยืนยันเช็กอิน</button>
         </div>
 
-        <div class="card">
-          <div class="card-head" style="margin-bottom:10px;padding-bottom:10px;">
-            <h2 class="card-title" style="font-size:15.5px;">คนที่คุณทำความรู้จักแล้ว</h2>
-            <span class="pill num" id="netCountBadge">0 คน</span>
-          </div>
-          <div id="friendsList"></div>
-        </div>
-      </div>
-
-      <!-- Tab: Expert -->
-      <div id="tabExpert" class="hidden fade-in">
-        <div class="hero" style="padding-bottom:14px;margin-bottom:16px;">
-          <div class="hero-meta"><span class="meta-date">Blend Your Shade</span></div>
-          <h1 style="font-size:26px;">Connect with Experts</h1>
-          <div class="spectrum-rule" style="margin:10px 0 8px;"></div>
-          <p class="hero-lead">ใช้แต้มสะสมแลกรอบพูดคุยแลกเปลี่ยนมุมมองแบบใกล้ชิด</p>
-        </div>
-
-        <div class="card">
-          <div class="card-head" style="margin-bottom:10px;padding-bottom:10px;">
-            <h2 class="card-title" style="font-size:15.5px;">รอบที่คุณจองไว้</h2>
-          </div>
-          <div id="myTickets"></div>
-        </div>
-
-        <div class="card">
-          <div class="card-head" style="margin-bottom:10px;padding-bottom:10px;">
-            <h2 class="card-title" style="font-size:15.5px;">รอบที่เปิดให้จอง</h2>
-            <button type="button" class="link-btn" onclick="loadSlots()">อัปเดต</button>
-          </div>
-          <p class="muted" style="margin:0 0 12px;" id="expertRuleText">ใช้ 60 แต้ม เพื่อแลกรอบพูดคุย</p>
-          <div id="slotsList"><div class="muted">กำลังโหลดรอบว่าง...</div></div>
-        </div>
-      </div>
+        <button class="btn btn-secondary" id="logoutBtn" style="color: #ff9ba7;">สลับบัญชี / ล้างข้อมูลเครื่องนี้</button>
+      </section>
     </div>
-  </main>
+  </div>
 
-  <!-- Bottom Navigation -->
-  <nav id="bottomNav" class="bottom-nav hidden">
-    <div class="bottom-nav-inner">
-      <button type="button" class="nav-btn active" data-tab="Pass" onclick="switchTab('Pass')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M9 7h6"/><circle cx="12" cy="13" r="3"/></svg>
-        <span>บัตรเข้างาน</span>
-      </button>
-      <button type="button" class="nav-btn" data-tab="Connect" onclick="switchTab('Connect')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        <span>Connect</span>
-      </button>
-      <button type="button" class="nav-btn" data-tab="Expert" onclick="switchTab('Expert')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        <span>Expert</span>
-      </button>
-    </div>
-  </nav>
+  <div class="toast" id="toast"></div>
 
   <script>
-    const API_URL = 'https://script.google.com/macros/s/AKfycbzm8hlNUhBAfKZ10kAp9omX0PpEc3ycvtRLFAIdiJ7ljXCtBGaGuz27fDAY87cNhGG9/exec';
-    const LIFF_ID = '2013490055-n0LxC7X1';
-
-    const SOCIAL_LINKS = [
-      {
-        name: 'Instagram',
-        url: 'https://www.instagram.com/caseofthammasat',
-        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none"/></svg>'
-      },
-      {
-        name: 'Facebook',
-        url: 'https://www.facebook.com/profile.php?id=61567471224777',
-        svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.8c0-.9.3-1.6 1.6-1.6h1.7V3.3c-.3 0-1.4-.1-2.6-.1-2.6 0-4.3 1.5-4.3 4.4v2.2H7.2V13h2.7v8h3.6z"/></svg>'
-      },
-      {
-        name: 'TikTok',
-        url: 'https://www.tiktok.com/@caseofthammasat',
-        svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.3 7.3a4.6 4.6 0 0 1-3.6-1.8V14a5.4 5.4 0 1 1-4.6-5.3v2.9a2.6 2.6 0 1 0 1.8 2.4V2h2.8a4.6 4.6 0 0 0 3.6 3v2.3z"/></svg>'
-      },
-      {
-        name: 'LinkedIn',
-        url: 'https://www.linkedin.com/company/caseofthammasat',
-        svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.9 8.5v10.6H3.4V8.5h3.5zM5.2 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM20.6 13v6.1h-3.5v-5.7c0-1.4-.5-2.4-1.8-2.4-1 0-1.6.7-1.9 1.3-.1.2-.1.6-.1.9v5.9H9.8s.1-9.6 0-10.6h3.5V10c.5-.7 1.3-1.7 3.2-1.7 2.3 0 4.1 1.5 4.1 4.7z"/></svg>'
-      }
-    ];
-
-    const TU_FACULTIES = [
-      'คณะนิติศาสตร์', 'คณะพาณิชยศาสตร์และการบัญชี', 'คณะรัฐศาสตร์', 'คณะเศรษฐศาสตร์',
-      'คณะสังคมสงเคราะห์ศาสตร์', 'คณะสังคมวิทยาและมานุษยวิทยา', 'คณะศิลปศาสตร์', 'คณะวารสารศาสตร์และสื่อสารมวลชน',
-      'คณะวิทยาศาสตร์และเทคโนโลยี', 'คณะวิศวกรรมศาสตร์', 'คณะสถาปัตยกรรมศาสตร์และการผังเมือง', 'คณะศิลปกรรมศาสตร์',
-      'คณะแพทยศาสตร์', 'คณะสหเวชศาสตร์', 'คณะทันตแพทยศาสตร์', 'คณะพยาบาลศาสตร์',
-      'คณะสาธารณสุขศาสตร์', 'คณะเภสัชศาสตร์', 'คณะวิทยาการเรียนรู้และศึกษาศาสตร์ (LSEd)', 'วิทยาลัยนวัตกรรม (CITU)',
-      'วิทยาลัยสหวิทยาการ', 'วิทยาลัยโลกคดีศึกษา (GSSE)', 'สถาบันเทคโนโลยีนานาชาติสิรินธร (SIIT)',
-      'วิทยาลัยนานาชาติ ปรีดี พนมยงค์ (PBIC)', 'วิทยาลัยแพทยศาสตร์นานาชาติจุฬาภรณ์ (CICM)',
-      'วิทยาลัยพัฒนศาสตร์ ป๋วย อึ๊งภากรณ์ (PSDS)'
-    ];
-
-    const QUESTIONS = [
-      '1. คุณกำลังรู้สึกหลงทางหรือไม่รู้ว่าควรเดินทางไปทางไหนในอนาคตต่อหรือไม่',
-      '2. คุณกำลังคิดว่าคณะหรือสาขาที่คุณกำลังศึกษา ใช่ตัวคุณจริง ๆ หรือไม่',
-      '3. คุณกังวลเกี่ยวกับอนาคตอยู่บ่อยครั้งใช่หรือไม่',
-      '4. คุณมีความรู้สึกกดดันเมื่อเห็นความสำเร็จของคนอื่นใช่หรือไม่',
-      '5. คุณรู้สึกว่าต้องรีบประสบความสำเร็จ หรือวิ่งตามความคาดหวังของคนอื่นอยู่หรือไม่',
-      '6. คุณเคยรู้สึกว่าตัวเอง "ยังดีไม่พอ" แม้จะพยายามอย่างเต็มที่แล้วใช่หรือไม่'
-    ];
-
-    const SHADE_META = {
-      CRIMSON: { label: 'แดงเลือดหมู', eng: 'Crimson', color: '#8f2232', wash: 'rgba(143, 34, 50, 0.28)' },
-      ORANGE:  { label: 'ส้ม',        eng: 'Orange',  color: '#e27437', wash: 'rgba(226, 116, 55, 0.22)' },
-      YELLOW:  { label: 'เหลือง',     eng: 'Yellow',  color: '#f0c352', wash: 'rgba(240, 195, 82, 0.18)' },
-      GREEN:   { label: 'เขียว',      eng: 'Green',   color: '#389f72', wash: 'rgba(56, 159, 114, 0.22)' },
-      BLUE:    { label: 'น้ำเงิน',    eng: 'Blue',    color: '#3e76b6', wash: 'rgba(62, 118, 182, 0.24)' },
-      PURPLE:  { label: 'ม่วง',       eng: 'Purple',  color: '#7d52a5', wash: 'rgba(125, 82, 165, 0.26)' }
+    // ======================================================
+    // APP CONFIG (แก้ตรงนี้จุดเดียว!)
+    // ======================================================
+    const APP_CONFIG = {
+      EVENT_NAME: 'Shift Your Shade',
+      // ถ้าโฮสต์บน GitHub Pages / LIFF ให้ใส่ Web App URL (.../exec) ของ Apps Script
+      // ถ้ารัน Index.html ใน Apps Script โดยตรงปล่อยว่างไว้ได้เลย
+      API_URL: '',
+      // ใส่ LIFF ID เพื่อเปิดระบบเช็ก liff.isInClient() + ยิง sendMessages() อัตโนมัติ
+      LIFF_ID: '',
+      // ลิงก์สำรองเปิด LINE OA กรณีหลุดมานอกแอป
+      LINE_OA_URL: '',
+      // true = โหมดทดสอบหน้าเว็บในเครื่องทันที (ไม่เชื่อมชีต / ไม่บังคับเปิดใน LINE)
+      // พอ Deploy จริงเปลี่ยนเป็น false
+      MOCK_MODE: true,
+      STORAGE_KEY: 'sys_cot_shade_code_v2',
     };
 
-    const SPECTRUM_ITEMS = [
-      { id: 'CHECKIN',  label: 'Check-in', color: '#f5f3ef', tint: 'rgba(245,243,239,0.10)', acts: ['CHECKIN'] },
-      { id: 'IDENTITY', label: 'Identity', color: '#7d52a5', tint: 'rgba(125,82,165,0.16)',  acts: ['IDENTITY'] },
-      { id: 'PITCH',    label: 'Pitch',    color: '#8f2232', tint: 'rgba(143,34,50,0.20)',   acts: ['GAME_PITCH'] },
-      { id: 'PERSONA',  label: 'Persona',  color: '#e27437', tint: 'rgba(226,116,55,0.16)',  acts: ['GAME_PERSONA', 'BAR_ZONE'] },
-      { id: 'FAILFIX',  label: 'Fail&Fix', color: '#f0c352', tint: 'rgba(240,195,82,0.14)',  acts: ['GAME_FAILFIX'] },
-      { id: 'SELF',     label: 'Yourself', color: '#389f72', tint: 'rgba(56,159,114,0.16)',  acts: ['SELF_MAILBOX'] },
-      { id: 'SPON',     label: 'Sponsor',  color: '#3e76b6', tint: 'rgba(62,118,182,0.16)',  acts: ['SPONSOR_1', 'SPONSOR_2', 'SPONSOR_3'] }
-    ];
-
-    const state = {
-      userId: '', displayName: '', regMode: '',
-      config: null, profile: null,
-      group: 'นักศึกษามหาวิทยาลัยธรรมศาสตร์',
-      answers: {}, justRegistered: false, receiptSent: false,
-      preview: false, previewPreset: 'full', previewShade: 'PURPLE'
+    const SHADE_COLORS = {
+      Crimson: '#8f2232',
+      Orange: '#e27437',
+      Yellow: '#f0c352',
+      Green: '#389f72',
+      Blue: '#3e76b6',
+      Purple: '#7d52a5',
     };
 
-    function $(id) { return document.getElementById(id); }
-    function esc(s) {
-      return String(s == null ? '' : s)
-        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-    }
+    const SAFE_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 
-    function openExternal(url, ev) {
-      try {
-        if (typeof liff !== 'undefined' && liff.isInClient()) {
-          if (ev) ev.preventDefault();
-          liff.openWindow({ url, external: true });
-          return false;
-        }
-      } catch (e) {}
-      return true;
-    }
+    let state = {
+      user: null,
+      pass: null,
+      logs: [],
+      activities: [],
+      config: { maxPaidConnections: 10, connectPoints: 10 },
+      selectedShade: 'Blue',
+      lineUserId: '',
+      activeTab: 'pass',
+      timerId: null,
+      remainingSec: 0,
+      ttlSec: 120,
+      refreshing: false,
+      scanner: null,
+      scanning: false,
+    };
 
-    function renderSocialFooters() {
-      const html =
-        '<div class="social-row">' +
-        SOCIAL_LINKS.map(s =>
-          `<a class="social-link" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(s.name)}" title="${esc(s.name)}" onclick="return openExternal(this.href, event)">${s.svg}</a>`
-        ).join('') +
-        '</div>' +
-        '<div class="social-handle">@caseofthammasat</div>';
-      document.querySelectorAll('[data-social-footer]').forEach(el => { el.innerHTML = html; });
-    }
+    // ======================================================
+    // MOCK BACKEND (ใช้ตอน MOCK_MODE: true เท่านั้น)
+    // ======================================================
+    const mockDb = {
+      fails: 0,
+      lockUntil: 0,
+      connected: new Set(),
+      friend: { Shade_Code: 'SYS-8Q4N7', Display_Name: 'โบเก้ (จำลอง)', Shade_Color: 'Blue' },
+      activities: [
+        { Activity_ID: 'ACT01', Activity_Name: 'Registration Check-in', Points: 20 },
+        { Activity_ID: 'ACT02', Activity_Name: 'Main Stage Session', Points: 15 },
+      ],
+    };
 
-    function resolveStage(earned) {
-      const pts = Number(earned || 0);
-      if (pts >= 100) return 'สำรวจครบแล้ว';
-      if (pts >= 60) return 'พร้อมจอง Expert';
-      if (pts >= 30) return 'กำลังสำรวจ';
-      return 'เริ่มต้น';
-    }
-
-    let toastTimer;
-    function showToast(msg, type = '') {
-      const el = $('toast');
-      el.textContent = msg;
-      el.className = 'toast ' + type;
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add('hidden'), 3600);
-    }
-
-    function setBusy(on, text = 'กำลังบันทึกข้อมูล...') {
-      $('busyText').textContent = text;
-      $('busy').classList.toggle('hidden', !on);
-    }
-
-    function togglePdpa(show) { $('pdpaModal').classList.toggle('hidden', !show); }
-
-    let confirmResolver = null;
-    function askConfirm(title, message, okLabel = 'ยืนยัน') {
-      $('confirmTitle').textContent = title;
-      $('confirmMsg').textContent = message;
-      $('confirmOkBtn').textContent = okLabel;
-      $('confirmModal').classList.remove('hidden');
-      return new Promise(resolve => { confirmResolver = resolve; });
-    }
-    function closeConfirm(result) {
-      $('confirmModal').classList.add('hidden');
-      if (confirmResolver) {
-        const fn = confirmResolver;
-        confirmResolver = null;
-        fn(Boolean(result));
+    function mockHashToken(code, bucket) {
+      const str = code + ':' + bucket + ':mock-secret';
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
       }
+      let out = '';
+      for (let i = 0; i < 6; i++) {
+        h ^= (h >>> 13) + i * 97;
+        h = Math.imul(h, 16777619);
+        out += SAFE_CHARS[Math.abs(h) % SAFE_CHARS.length];
+      }
+      return out;
     }
 
-    function canSendToChat() {
-      if (state.preview) return false;
-      try {
-        if (typeof liff === 'undefined' || !liff.isInClient()) return false;
-        const ctx = liff.getContext();
-        return Boolean(ctx && (ctx.type === 'utou' || ctx.type === 'room' || ctx.type === 'group'));
-      } catch (e) { return false; }
-    }
-
-    function buildReceiptFlex(p) {
-      const code = String(p.shadeCode || '-').trim();
+    function mockBuildPass(code) {
+      const ttl = 120;
+      const now = Math.floor(Date.now() / 1000);
+      const token = mockHashToken(code, Math.floor(now / ttl));
       return {
-        type: 'flex',
-        altText: 'บัตรเข้างาน Shift Your Shade รหัส ' + code,
-        contents: {
-          type: 'bubble',
-          size: 'kilo',
-          header: {
-            type: 'box',
-            layout: 'vertical',
-            backgroundColor: '#0e0e10',
-            paddingAll: '18px',
-            contents: [
-              { type: 'text', text: 'CASE OF THAMMASAT · 30 JAN 2027', size: 'xxs', color: '#9e9b95', weight: 'bold' },
-              { type: 'text', text: 'Shift Your Shade', size: 'xl', color: '#f5f3ef', weight: 'bold', margin: 'sm' },
-              { type: 'text', text: 'รหัสผู้เข้าร่วม ' + code, size: 'sm', color: '#d7d4ce', margin: 'xs' }
-            ]
-          },
-          body: {
-            type: 'box',
-            layout: 'vertical',
-            backgroundColor: '#17171b',
-            paddingAll: '18px',
-            spacing: 'sm',
-            contents: [
-              { type: 'box', layout: 'horizontal', contents: [
-                { type: 'text', text: 'ชื่อเล่น', size: 'sm', color: '#9e9b95', flex: 2 },
-                { type: 'text', text: String(p.nickname || p.fullName || '-').slice(0, 40), size: 'sm', color: '#f5f3ef', weight: 'bold', align: 'end', flex: 4, wrap: true }
-              ]},
-              { type: 'box', layout: 'horizontal', contents: [
-                { type: 'text', text: 'คณะ/สังกัด', size: 'sm', color: '#9e9b95', flex: 2 },
-                { type: 'text', text: String(p.faculty || '-').slice(0, 60), size: 'sm', color: '#f5f3ef', align: 'end', flex: 4, wrap: true }
-              ]},
-              { type: 'box', layout: 'horizontal', contents: [
-                { type: 'text', text: 'สถานะ', size: 'sm', color: '#9e9b95', flex: 2 },
-                { type: 'text', text: p.checkedIn ? 'เช็กอินแล้ว' : 'รอเช็กอินหน้างาน', size: 'sm', color: p.checkedIn ? '#389f72' : '#e27437', weight: 'bold', align: 'end', flex: 4 }
-              ]}
-            ]
-          },
-          footer: {
-            type: 'box',
-            layout: 'vertical',
-            backgroundColor: '#0e0e10',
-            paddingAll: '12px',
-            contents: [{
-              type: 'button',
-              style: 'primary',
-              color: '#7e1422',
-              height: 'sm',
-              action: { type: 'uri', label: 'เปิดบัตรเข้างาน', uri: 'https://liff.line.me/' + LIFF_ID }
-            }]
-          }
-        }
+        staticCode: code,
+        token,
+        tokenDisplay: token.slice(0, 3) + '-' + token.slice(3),
+        qrPayload: 'SYS|' + code + '|' + token,
+        ttlSec: ttl,
+        expiresInSec: ttl - (now % ttl),
       };
     }
 
-    async function sendReceiptToChat(silent = false) {
-      if (state.preview || !state.profile) return false;
-      if (!canSendToChat()) {
-        if (!silent) showToast('ส่งเข้าแชตได้เมื่อเปิดผ่านแชต LINE OA @152rmnfm เท่านั้น', '');
-        return false;
+    async function callApi(action, payload = {}) {
+      if (APP_CONFIG.MOCK_MODE) {
+        return handleMockApi(action, payload);
       }
-      try {
-        await liff.sendMessages([buildReceiptFlex(state.profile)]);
-        state.receiptSent = true;
-        if (!silent) showToast('ส่งบัตรเข้าแชต LINE เรียบร้อยแล้ว', 'ok');
-        return true;
-      } catch (e) {
-        if (!silent) showToast('ส่งเข้าแชตไม่สำเร็จ กรุณาแคปหน้าจอบัตรนี้เก็บไว้แทนนะ', 'err');
-        return false;
+
+      // 1) ถ้ารันใน Apps Script Web App โดยตรง
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        return new Promise((resolve, reject) => {
+          google.script.run
+            .withSuccessHandler(resolve)
+            .withFailureHandler((err) => reject(new Error(err.message || 'Server error')))
+            .handleClientRequest({ action, ...payload });
+        });
       }
-    }
 
-    function renderFaqContent() {
-      const cfg = state.config || {};
-      const items = [
-        ['ลงทะเบียนเสร็จแล้วต้องทำอย่างไรต่อ?', 'กลับมาเปิดดูบัตรและ QR Code ได้ตลอดผ่านเมนูในแชต LINE OA @152rmnfm และนำมาให้ทีมงานสแกนเช็กอินในวันงาน'],
-        ['สะสมแต้มในงานได้จากไหนบ้าง?', `ร่วมกิจกรรมตามจุดต่าง ๆ ในงาน และสแกน QR Connect กับเพื่อน (+${cfg.connectPoints || 10} แต้มทั้งสองฝ่าย ถ้าเฉดสีต่างกันรับเพิ่ม +${cfg.diffShadeBonus || 5} แต้ม สูงสุด ${cfg.connectPaidCap || 10} คนแรก)`],
-        ['ต้องมีกี่แต้มถึงจะจองคุยกับ Expert ได้?', `ใช้ ${cfg.expertCost || 60} แต้ม และ Connect กับเพื่อนอย่างน้อย ${cfg.expertMinConnect || 0} คน`],
-        ['ติดปัญหาการใช้งานติดต่อใคร?', 'ทักแชต LINE OA @152rmnfm หรือสอบถามทีมงานประจำจุดลงทะเบียนหน้างานได้เลย']
-      ];
-      $('faqBody').innerHTML = items.map(([q, a]) => `<div class="faq-item"><p class="faq-q">${esc(q)}</p><p class="faq-a">${esc(a)}</p></div>`).join('');
-    }
-    function toggleFaq(show) {
-      if (show) renderFaqContent();
-      $('faqModal').classList.toggle('hidden', !show);
-    }
-
-    function showNotice(title, msg) {
-      ['bootView', 'regView', 'mainView', 'bottomNav'].forEach(id => $(id).classList.add('hidden'));
-      $('noticeTitle').textContent = title;
-      $('noticeMsg').textContent = msg;
-      $('noticeView').classList.remove('hidden');
-    }
-
-    function getParam(key) {
-      const p = new URLSearchParams(window.location.search);
-      let val = p.get(key) || '';
-      if (!val && p.get('liff.state')) {
-        try {
-          const inner = decodeURIComponent(p.get('liff.state'));
-          const q = inner.includes('?') ? inner.split('?')[1] : inner.replace(/^\//, '');
-          val = new URLSearchParams(q).get(key) || '';
-        } catch (e) {}
+      // 2) ถ้ารันแยกบน GitHub Pages / LINE LIFF (ใช้ text/plain เพื่อเลี่ยง CORS preflight)
+      if (!APP_CONFIG.API_URL) {
+        throw new Error('ยังไม่ได้ตั้งค่า APP_CONFIG.API_URL');
       }
-      return val;
-    }
-
-    /* Preview Mode helpers */
-    function buildPreviewShadeChips() {
-      $('pvShadeChips').innerHTML = Object.keys(SHADE_META).map(k => {
-        const m = SHADE_META[k];
-        return `<button type="button" class="pv-chip" data-shade="${k}" onclick="setPreviewShade('${k}')"><span class="pv-dot" style="background:${m.color};"></span>${esc(m.eng)}</button>`;
-      }).join('');
-    }
-    function syncPreviewActiveChips(stageKey) {
-      document.querySelectorAll('#pvStageChips .pv-chip').forEach(b => b.classList.toggle('active', b.dataset.pv === stageKey));
-      document.querySelectorAll('#pvShadeChips .pv-chip').forEach(b => b.classList.toggle('active', b.dataset.shade === state.previewShade));
-    }
-    function openPreviewReg(mode = 'PRE') {
-      const isWalkin = mode === 'WALK_IN';
-      $('regModeBadge').textContent = isWalkin ? 'Walk-in' : 'Pre-register';
-      $('regModeBadge').className = 'pill ' + (isWalkin ? 'warn' : 'accent');
-      syncPreviewActiveChips(isWalkin ? 'walkin' : 'reg');
-      ['bootView', 'mainView', 'bottomNav', 'noticeView'].forEach(id => $(id).classList.add('hidden'));
-      $('regView').classList.remove('hidden');
-      goRegStep(1);
-    }
-    function setPreviewShade(k) {
-      state.previewShade = k;
-      if (state.previewPreset === 'white') state.previewPreset = 'mid';
-      applyPreviewPreset(state.previewPreset);
-    }
-    function applyPreviewPreset(key) {
-      state.previewPreset = key;
-      const presets = {
-        white: { checkedIn: false, currentRays: 10, totalEarned: 10, identityShade: '', connectCount: 0, litActs: {}, friends: [], redemptions: [] },
-        mid:   { checkedIn: true, currentRays: 40, totalEarned: 40, identityShade: state.previewShade, connectCount: 2, litActs: { CHECKIN: true, IDENTITY: true, GAME_PITCH: true }, friends: [{ nickname: 'มิ้นท์', shadeCode: 'SS014', faculty: 'คณะพาณิชยศาสตร์และการบัญชี', yearLevel: 'ชั้นปี 3', identityShade: 'BLUE', igContact: 'IG: @mint.tbs' }], redemptions: [] },
-        vivid: { checkedIn: true, currentRays: 70, totalEarned: 70, identityShade: state.previewShade, connectCount: 3, litActs: { CHECKIN: true, IDENTITY: true, GAME_PITCH: true, GAME_PERSONA: true, GAME_FAILFIX: true }, friends: [{ nickname: 'มิ้นท์', shadeCode: 'SS014', faculty: 'คณะพาณิชยศาสตร์และการบัญชี', yearLevel: 'ชั้นปี 3', identityShade: 'BLUE', igContact: 'IG: @mint.tbs' }], redemptions: [{ houseCode: 'B', slotId: 'R2', redeemId: 'EX-104', cost: 60, status: 'READY' }] },
-        full:  { checkedIn: true, currentRays: 55, totalEarned: 115, identityShade: state.previewShade, connectCount: 5, litActs: { CHECKIN: true, IDENTITY: true, GAME_PITCH: true, GAME_PERSONA: true, GAME_FAILFIX: true, SELF_MAILBOX: true, SPONSOR_1: true }, friends: [{ nickname: 'มิ้นท์', shadeCode: 'SS014', faculty: 'คณะพาณิชยศาสตร์และการบัญชี', yearLevel: 'ชั้นปี 3', identityShade: 'BLUE', igContact: 'IG: @mint.tbs' }], redemptions: [{ houseCode: 'A', slotId: 'R1', redeemId: 'EX-209', cost: 60, status: 'ENTERED' }] }
-      };
-      const p = presets[key] || presets.full;
-      state.profile = { nickname: 'ดอร่า', fullName: 'ตัวอย่าง ผู้เข้าร่วม', faculty: 'คณะพาณิชยศาสตร์และการบัญชี', shadeCode: 'SS001', ...p };
-      syncPreviewActiveChips(key);
-      renderMainApp();
-    }
-    function exitPreview() { window.location.href = window.location.origin + window.location.pathname; }
-
-    /* API */
-    async function apiPost(payload, retry = 1) {
-      const res = await fetch(API_URL, {
+      const res = await fetch(APP_CONFIG.API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
+        body: JSON.stringify({ action, ...payload }),
       });
-      if (!res.ok) throw new Error('เชื่อมต่อระบบไม่ได้ในขณะนี้ กรุณาลองใหม่อีกครั้ง');
-      const data = await res.json();
-      if (data && data.status === 'busy' && retry > 0) {
-        await new Promise(r => setTimeout(r, 2000));
-        return apiPost(payload, retry - 1);
-      }
-      return data;
+      return res.json();
     }
 
-    /* Form Setup & Validation */
-    function initStaticForm() {
-      $('fTuFaculty').innerHTML = '<option value="">เลือกคณะ / สถาบัน / วิทยาลัย</option>' +
-        TU_FACULTIES.map(f => `<option value="${esc(f)}">${esc(f)}</option>`).join('');
-      document.querySelectorAll('#groupPicker .choice-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('#groupPicker .choice-btn').forEach(b => b.classList.remove('selected'));
-          btn.classList.add('selected');
-          state.group = btn.dataset.group;
-          applyGroupVisibility();
+    async function handleMockApi(action, payload) {
+      await new Promise((r) => setTimeout(r, 180));
+      if (action === 'register') {
+        let body = '';
+        for (let i = 0; i < 5; i++) body += SAFE_CHARS[Math.floor(Math.random() * SAFE_CHARS.length)];
+        const code = 'SYS-' + body;
+        const user = {
+          Shade_Code: code,
+          Display_Name: payload.displayName,
+          Email: payload.email || '',
+          Shade_Color: payload.shadeColor || 'Blue',
+          Total_Rays: 0,
+          Paid_Connections: 0,
+        };
+        localStorage.setItem('mock_user_' + code, JSON.stringify(user));
+        return {
+          ok: true,
+          isNew: true,
+          user,
+          pass: mockBuildPass(code),
+          logs: [],
+          activities: mockDb.activities,
+          config: { maxPaidConnections: 10, connectPoints: 10 },
+        };
+      }
+      if (action === 'getProfile') {
+        const raw = localStorage.getItem('mock_user_' + payload.shadeCode);
+        if (!raw) return { ok: false, error: 'ไม่พบผู้ใช้ทดสอบ' };
+        const user = JSON.parse(raw);
+        return {
+          ok: true,
+          user,
+          pass: mockBuildPass(user.Shade_Code),
+          logs: JSON.parse(localStorage.getItem('mock_logs_' + user.Shade_Code) || '[]'),
+          activities: mockDb.activities,
+          config: { maxPaidConnections: 10, connectPoints: 10 },
+        };
+      }
+      if (action === 'refreshConnectToken') {
+        return { ok: true, pass: mockBuildPass(payload.shadeCode) };
+      }
+      if (action === 'connect') {
+        if (Date.now() < mockDb.lockUntil) {
+          return { ok: false, error: 'กรอกผิดเกินกำหนด ล็อกชั่วคราว (โหมดจำลอง)' };
+        }
+        const raw = String(payload.input || '').trim().toUpperCase();
+        if (
+          /^SYS-[A-Z0-9]{5}$/.test(raw) ||
+          /^SYS\d{3,}$/.test(raw) ||
+          /^SS-[A-Z0-9]{6}$/.test(raw) ||
+          /^SS\d{3,}$/.test(raw)
+        ) {
+          return {
+            ok: false,
+            error: 'ใช้รหัสคงที่ (SYS-...) รับแต้มไม่ได้นะ ให้ขอรหัส Connect 6 ตัวที่เปลี่ยนทุก 2 นาทีแทน',
+          };
+        }
+        const bucket = Math.floor(Date.now() / 1000 / 120);
+        const fToken = mockHashToken(mockDb.friend.Shade_Code, bucket);
+        const cleaned = raw.startsWith('SYS|') ? (raw.split('|')[2] || '') : raw.replace(/[^A-Z0-9]/g, '');
+        if (cleaned !== fToken) {
+          mockDb.fails++;
+          if (mockDb.fails >= 5) {
+            mockDb.lockUntil = Date.now() + 60000;
+            mockDb.fails = 0;
+            return { ok: false, error: 'กรอกผิดครบ 5 ครั้ง ล็อกชั่วคราว 1 นาที (โหมดจำลอง)' };
+          }
+          return { ok: false, error: 'รหัสไม่ถูกต้อง/หมดอายุ (ลองผิดได้อีก ' + (5 - mockDb.fails) + ' ครั้ง)' };
+        }
+        if (mockDb.connected.has(mockDb.friend.Shade_Code)) {
+          return { ok: false, error: 'เคย Connect กับเพื่อนคนนี้ไปแล้ว' };
+        }
+        mockDb.fails = 0;
+        mockDb.connected.add(mockDb.friend.Shade_Code);
+        const user = JSON.parse(localStorage.getItem('mock_user_' + payload.actorCode));
+        user.Total_Rays += 10;
+        user.Paid_Connections += 1;
+        localStorage.setItem('mock_user_' + payload.actorCode, JSON.stringify(user));
+        const logs = JSON.parse(localStorage.getItem('mock_logs_' + payload.actorCode) || '[]');
+        logs.unshift({
+          Timestamp: new Date().toLocaleTimeString('th-TH'),
+          Note: 'Connect with ' + mockDb.friend.Display_Name,
+          Points: 10,
         });
-      });
-      $('qContainer').innerHTML = QUESTIONS.map((q, i) => {
-        const k = 'q' + (i + 1);
-        return `<div class="q-card"><p>${esc(q)}</p><div class="yn-row"><button type="button" class="yn-btn" id="${k}_yes" onclick="pickAnswer('${k}','ใช่')">ใช่</button><button type="button" class="yn-btn" id="${k}_no" onclick="pickAnswer('${k}','ไม่ใช่')">ไม่ใช่</button></div></div>`;
-      }).join('');
+        localStorage.setItem('mock_logs_' + payload.actorCode, JSON.stringify(logs));
+        return { ok: true, message: 'Connect สำเร็จ! +10 แต้ม', user, logs };
+      }
+      if (action === 'staffCheckIn') {
+        if (payload.staffPin !== '2026') return { ok: false, error: 'Staff PIN ไม่ถูกต้อง (โหมดจำลองใช้ 2026)' };
+        const user = JSON.parse(localStorage.getItem('mock_user_' + payload.participantCode) || 'null');
+        if (!user) return { ok: false, error: 'ไม่พบรหัสผู้เข้าร่วมนี้' };
+        user.Total_Rays += 20;
+        localStorage.setItem('mock_user_' + payload.participantCode, JSON.stringify(user));
+        return { ok: true, message: 'เช็กอินสำเร็จ! +20 แต้ม (จำลอง)' };
+      }
+      return { ok: false, error: 'Unknown mock action' };
     }
-    function pickAnswer(k, v) {
-      state.answers[k] = v;
-      $(k + '_yes').className = 'yn-btn' + (v === 'ใช่' ? ' selected' : '');
-      $(k + '_no').className = 'yn-btn' + (v === 'ไม่ใช่' ? ' selected' : '');
+
+    // ======================================================
+    // UI HELPERS
+    // ======================================================
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
-    function applyGroupVisibility() {
-      const isTU = state.group === 'นักศึกษามหาวิทยาลัยธรรมศาสตร์';
-      const isOther = state.group === 'นักศึกษามหาวิทยาลัยอื่น ๆ';
-      const isGen = state.group === 'ผู้เข้าร่วมงานทั่วไป';
-      $('secEdu').classList.toggle('hidden', isGen);
-      $('secOtherUni').classList.toggle('hidden', !isOther);
-      $('secGeneralOrg').classList.toggle('hidden', !isGen);
-      $('secTuFaculty').classList.toggle('hidden', !isTU);
-      $('secOtherFaculty').classList.toggle('hidden', !isOther);
-      $('secMajor').classList.toggle('hidden', isGen);
-      $('secTuCampus').classList.toggle('hidden', !isTU);
-      $('secOtherCampus').classList.toggle('hidden', !isOther);
-      $('secStudentId').classList.toggle('hidden', isGen);
-    }
-    function showRegErr(msg) {
-      const el = $('regErr');
-      if (!msg) { el.classList.add('hidden'); return; }
+
+    let toastTimer = null;
+    function showToast(msg, type = '') {
+      const el = document.getElementById('toast');
       el.textContent = msg;
-      el.classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-    function validateStep1() {
-      if (!$('cPdpa').checked) return 'กรุณากดยินยอมการใช้ข้อมูลส่วนบุคคลด้านบนก่อนดำเนินการต่อ';
-      if (!$('cPhoto').checked) return 'กรุณากดรับทราบการบันทึกภาพและวิดีโอด้านบนก่อนดำเนินการต่อ';
-      if (!$('fTitle').value) return 'กรุณาเลือกคำนำหน้า';
-      if (!$('fFullName').value.trim()) return 'กรุณากรอกชื่อ-นามสกุล';
-      if (!$('fNickname').value.trim()) return 'กรุณากรอกชื่อเล่น';
-      const isTU = state.group === 'นักศึกษามหาวิทยาลัยธรรมศาสตร์';
-      const isOther = state.group === 'นักศึกษามหาวิทยาลัยอื่น ๆ';
-      if (isTU || isOther) {
-        if (!$('fEduLevel').value) return 'กรุณาเลือกระดับการศึกษา';
-        if (!$('fYear').value) return 'กรุณาเลือกชั้นปี';
-        if (isTU && !$('fTuFaculty').value) return 'กรุณาเลือกคณะ / สถาบัน / วิทยาลัย';
-        if (isOther && !$('fInstitution').value.trim()) return 'กรุณาระบุชื่อมหาวิทยาลัย / สถาบัน';
-        if (isOther && !$('fOtherFaculty').value.trim()) return 'กรุณาระบุชื่อคณะ';
-        if (!$('fMajor').value.trim()) return 'กรุณากรอกสาขาวิชา (หากไม่มีใส่ -)';
-        if (isTU && !$('fTuCampus').value) return 'กรุณาเลือกศูนย์การศึกษา';
-        if (isOther && !$('fOtherCampus').value.trim()) return 'กรุณาระบุศูนย์การศึกษา / วิทยาเขต (หากไม่มีใส่ -)';
-        if (!$('fStudentId').value.trim()) return 'กรุณากรอกเลขทะเบียนนักศึกษา';
-      } else if (!$('fOrg').value.trim()) {
-        return 'กรุณาระบุหน่วยงานที่สังกัด';
-      }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('fEmail').value.trim())) return 'กรุณากรอกอีเมลให้ถูกต้อง';
-      if (!/^0\d{8,9}$/.test($('fPhone').value.replace(/\D/g, ''))) return 'กรุณากรอกเบอร์โทรศัพท์ 9-10 หลักที่ขึ้นต้นด้วย 0';
-      return '';
-    }
-    function renderStep3Summary() {
-      const isTU = state.group === 'นักศึกษามหาวิทยาลัยธรรมศาสตร์';
-      const isOther = state.group === 'นักศึกษามหาวิทยาลัยอื่น ๆ';
-      const rows = [
-        ['ประเภทผู้เข้าร่วม', state.group],
-        ['ชื่อ-นามสกุล', $('fTitle').value + ' ' + $('fFullName').value.trim()],
-        ['ชื่อเล่น', $('fNickname').value.trim()],
-        ['สังกัด', isTU ? 'มหาวิทยาลัยธรรมศาสตร์' : (isOther ? $('fInstitution').value.trim() : $('fOrg').value.trim())]
-      ];
-      if (isTU || isOther) {
-        rows.push(['ระดับ / ชั้นปี', $('fEduLevel').value + ' · ' + $('fYear').value]);
-        rows.push(['คณะ', isTU ? $('fTuFaculty').value : $('fOtherFaculty').value.trim()]);
-        rows.push(['สาขาวิชา', $('fMajor').value.trim()]);
-        rows.push(['ศูนย์การศึกษา', isTU ? $('fTuCampus').value : $('fOtherCampus').value.trim()]);
-        rows.push(['เลขทะเบียนนักศึกษา', $('fStudentId').value.trim()]);
-      }
-      rows.push(['อีเมล', $('fEmail').value.trim()], ['เบอร์โทรศัพท์', $('fPhone').value.replace(/\D/g, '')]);
-      if ($('fIg').value.trim()) rows.push(['Instagram', $('fIg').value.trim()]);
-      if ($('fLineId').value.trim()) rows.push(['LINE ID', $('fLineId').value.trim()]);
-      rows.push(['คำถามก่อนเริ่มงาน', 'ตอบครบ 6 ข้อ'], ['แสดงช่องทางเมื่อ Connect', $('cShare').checked ? 'แสดง' : 'ไม่แสดง']);
-      $('regSummary').innerHTML = rows.map(([k, v]) => `<div class="summary-row"><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span></div>`).join('');
-    }
-    function goRegStep(step) {
-      showRegErr('');
-      if (step === 2) { const err = validateStep1(); if (err) return showRegErr(err); }
-      if (step === 3) {
-        for (let i = 1; i <= 6; i++) if (!state.answers['q' + i]) return showRegErr('กรุณาตอบคำถามข้อ ' + i + ' ให้ครบก่อนนะครับ');
-        renderStep3Summary();
-      }
-      [1, 2, 3].forEach(n => {
-        $('regStep' + n).classList.toggle('hidden', n !== step);
-        $('stepLbl' + n).className = 'step-item' + (n === step ? ' active' : (n < step ? ' done' : ''));
-      });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-    async function submitRegistration() {
-      if (state.preview) {
-        showToast('โหมด Preview ไม่มีการบันทึกข้อมูลจริง', '');
-        return applyPreviewPreset('white');
-      }
-      showRegErr('');
-      const err = validateStep1();
-      if (err) { showRegErr(err); return goRegStep(1); }
-      const isTU = state.group === 'นักศึกษามหาวิทยาลัยธรรมศาสตร์';
-      const isOther = state.group === 'นักศึกษามหาวิทยาลัยอื่น ๆ';
-      const contacts = [];
-      if ($('fIg').value.trim()) contacts.push('IG: ' + $('fIg').value.trim());
-      if ($('fLineId').value.trim()) contacts.push('LINE: ' + $('fLineId').value.trim());
-      setBusy(true, 'กำลังบันทึกการลงทะเบียน...');
-      try {
-        const res = await apiPost({
-          action: 'register', userId: state.userId, displayName: state.displayName, regMode: state.regMode,
-          participantGroup: state.group, title: $('fTitle').value, fullName: $('fFullName').value.trim(),
-          nickname: $('fNickname').value.trim(),
-          educationLevel: (isTU || isOther) ? $('fEduLevel').value : '-',
-          yearLevel: (isTU || isOther) ? $('fYear').value : '-',
-          institution: isTU ? 'มหาวิทยาลัยธรรมศาสตร์' : (isOther ? $('fInstitution').value.trim() : $('fOrg').value.trim()),
-          faculty: isTU ? $('fTuFaculty').value : (isOther ? $('fOtherFaculty').value.trim() : '-'),
-          major: (isTU || isOther) ? $('fMajor').value.trim() : '-',
-          campus: isTU ? $('fTuCampus').value : (isOther ? $('fOtherCampus').value.trim() : '-'),
-          studentId: (isTU || isOther) ? $('fStudentId').value.trim() : '-',
-          email: $('fEmail').value.trim(), phone: $('fPhone').value.replace(/\D/g, ''),
-          igContact: contacts.join(' | '), shareContactConsent: $('cShare').checked,
-          photoConsent: $('cPhoto').checked, pdpaConsent: $('cPdpa').checked,
-          q1: state.answers.q1, q2: state.answers.q2, q3: state.answers.q3,
-          q4: state.answers.q4, q5: state.answers.q5, q6: state.answers.q6
-        });
-        if (!res.ok) return showRegErr(res.message || 'บันทึกข้อมูลไม่สำเร็จ กรุณาลองอีกครั้ง');
-        state.profile = res.profile;
-        state.justRegistered = true;
-        const sent = await sendReceiptToChat(true);
-        renderMainApp();
-        showToast(sent ? 'ลงทะเบียนสำเร็จ และส่งบัตรเข้าแชต LINE แล้ว' : 'ลงทะเบียนสำเร็จแล้ว รหัส ' + state.profile.shadeCode, 'ok');
-      } catch (e) {
-        showRegErr(e.message || 'เกิดข้อผิดพลาดในการเชื่อมต่อ');
-      } finally {
-        setBusy(false);
-      }
+      el.className = 'toast show ' + type;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.className = 'toast'; }, 2600);
     }
 
-    /* Main Participant App Rendering */
-    function renderBadgeAccent(shadeKey) {
-      const accent = $('ticketAccentLine');
-      const head = $('ticketHead');
-      const sm = SHADE_META[shadeKey];
-      if (sm) {
-        accent.style.background = `linear-gradient(90deg, ${sm.color} 0%, ${sm.color}cc 60%, ${sm.color} 100%)`;
-        head.style.background = `linear-gradient(148deg, ${sm.wash} 0%, rgba(23, 23, 27, 0) 68%)`;
+    /** ปุ่มคัดลอกแบบรองรับ LINE LIFF / iOS Safari WebView */
+    function copyText(text, btnEl) {
+      const onSuccess = () => {
+        showToast('คัดลอกแล้ว: ' + text, 'success');
+        if (btnEl) {
+          const orig = btnEl.dataset.orig || btnEl.textContent;
+          btnEl.dataset.orig = orig;
+          btnEl.textContent = 'คัดลอกแล้ว ✓';
+          btnEl.classList.add('copied');
+          setTimeout(() => {
+            btnEl.textContent = orig;
+            btnEl.classList.remove('copied');
+          }, 1800);
+        }
+      };
+
+      const fallback = () => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, text.length); // จำเป็นสำหรับ iOS Safari / LIFF
+        try {
+          if (document.execCommand('copy')) onSuccess();
+          else showToast('กดค้างที่รหัสเพื่อคัดลอก', 'error');
+        } catch (e) {
+          showToast('กดค้างที่รหัสเพื่อคัดลอก', 'error');
+        }
+        document.body.removeChild(ta);
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(onSuccess).catch(fallback);
       } else {
-        accent.style.background = 'linear-gradient(90deg, var(--crimson) 0%, var(--orange) 20%, var(--yellow) 40%, var(--green) 60%, var(--blue) 80%, var(--purple) 100%)';
-        head.style.background = 'linear-gradient(148deg, rgba(126, 20, 34, 0.24) 0%, rgba(23, 23, 27, 0) 64%)';
+        fallback();
       }
     }
 
-    function renderMainApp() {
-      ['bootView', 'regView', 'noticeView'].forEach(id => $(id).classList.add('hidden'));
-      $('mainView').classList.remove('hidden');
-      $('bottomNav').classList.remove('hidden');
-
-      const p = state.profile, cfg = state.config || {}, goal = Number(cfg.expertCost || 60);
-      if (state.justRegistered) {
-        $('regSuccessDetail').textContent = state.receiptSent
-          ? `รหัสผู้เข้าร่วมของคุณคือ ${p.shadeCode} ส่งบัตรเข้าแชต LINE OA @152rmnfm ให้แล้ว`
-          : `รหัสผู้เข้าร่วมของคุณคือ ${p.shadeCode} แคปหน้าจอเก็บไว้ หรือเปิดดูซ้ำผ่าน LINE OA @152rmnfm ได้ตลอด`;
-        $('regSuccessBanner').classList.remove('hidden');
-      }
-
-      $('pNickname').textContent = p.nickname || p.fullName;
-      $('pFaculty').textContent = p.faculty || '-';
-      $('pCode').textContent = p.shadeCode;
-      $('pCheckinBadge').innerHTML = p.checkedIn
-        ? '<span class="badge-status checked">เช็กอินแล้ว</span>'
-        : '<span class="badge-status pending">รอเช็กอิน</span>';
-      $('pCurrentRays').textContent = p.currentRays;
-      $('pStage').textContent = resolveStage(p.totalEarned);
-      $('pGoalHint').textContent = `จอง Expert ใช้ ${goal} แต้ม`;
-      $('pProgress').style.width = Math.min(100, Math.round((Number(p.totalEarned || 0) / 100) * 100)) + '%';
-      $('pEarned').textContent = p.totalEarned;
-      $('pConnects').textContent = p.connectCount;
-
-      const sm = SHADE_META[p.identityShade];
-      $('pShadeText').innerHTML = sm ? `<span class="shade-chip" style="background:${sm.color};"></span>${esc(sm.label)}` : 'รอผล';
-      renderBadgeAccent(p.identityShade);
-
-      $('qrCanvas').innerHTML = '';
-      new QRCode($('qrCanvas'), {
-        text: 'SYS:' + p.shadeCode,
-        width: 172,
-        height: 172,
-        colorDark: '#0e0e10',
-        colorLight: '#ffffff',
-        correctLevel: QRCode.CorrectLevel.M
-      });
-      $('btnSendReceipt').classList.toggle('hidden', !canSendToChat());
-
-      const lit = p.litActs || {};
-      let litCount = 0;
-      $('spectrumBar').innerHTML = SPECTRUM_ITEMS.map(item => {
-        const isLit = item.acts.some(a => lit[a]);
-        if (isLit) litCount++;
-        const stylePill = isLit ? `border-color:${item.color};background:${item.tint};` : '';
-        const styleDot = isLit ? `background:${item.color};border-color:${item.color};` : '';
-        return `<div class="spec-pill ${isLit ? 'lit' : ''}" style="${stylePill}"><div class="spec-dot" style="${styleDot}"></div><div>${esc(item.label)}</div></div>`;
+    function renderShadePicker() {
+      const wrap = document.getElementById('shadePicker');
+      wrap.innerHTML = Object.keys(SHADE_COLORS).map((name) => {
+        const cls = name === state.selectedShade ? 'shade-opt selected' : 'shade-opt';
+        return `<button type="button" class="${cls}" data-shade="${name}">
+          <span class="shade-dot" style="background:${SHADE_COLORS[name]}"></span>${name}
+        </button>`;
       }).join('');
-      $('pLitCount').textContent = `${litCount} / 7`;
 
-      $('cPtsInfo').textContent = `+${cfg.connectPoints || 10} แต้มทั้งสองฝ่าย`;
-      $('cBonusInfo').textContent = cfg.diffShadeBonus || 5;
-      $('cCapInfo').textContent = cfg.connectPaidCap || 10;
-      const friends = p.friends || [];
-      $('netCountBadge').textContent = friends.length + ' คน';
-      $('friendsList').innerHTML = friends.length === 0
-        ? '<p class="muted" style="text-align:center;padding:16px 0;margin:0;">ยังไม่มีรายชื่อที่ Connect กัน</p>'
-        : friends.map(f => {
-            const fsm = SHADE_META[f.identityShade];
-            const dot = fsm ? `<span class="shade-chip" style="background:${fsm.color};"></span>${esc(fsm.label)}` : '';
-            return `<div class="list-item"><div class="info"><div class="title">${esc(f.nickname)} <span class="caption num">${esc(f.shadeCode)}</span></div><div class="sub">${esc(f.faculty)}${f.yearLevel && f.yearLevel !== '-' ? ' · ' + esc(f.yearLevel) : ''}${dot ? ' · ' + dot : ''}</div>${f.igContact ? `<div class="sub" style="color:var(--text-soft);font-weight:500;">${esc(f.igContact)}</div>` : ''}</div></div>`;
-          }).join('');
-
-      $('expertRuleText').textContent = `ใช้ ${goal} แต้ม และ Connect อย่างน้อย ${cfg.expertMinConnect || 0} คน เพื่อแลกรอบพูดคุย`;
-      const reds = p.redemptions || [];
-      $('myTickets').innerHTML = reds.length === 0
-        ? '<p class="muted" style="margin:0;">ยังไม่มีรอบที่จองไว้</p>'
-        : reds.map(r => `<div class="redeem-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><strong style="font-size:14.5px;">บ้าน ${esc(r.houseCode)} (${esc(r.slotId)})</strong><span class="pill ${r.status === 'ENTERED' ? 'ok' : ''}">${r.status === 'ENTERED' ? 'เข้าคุยแล้ว' : 'พร้อมแสดง'}</span></div><div class="caption num" style="margin-top:4px;">รหัสสิทธิ์ <strong style="color:var(--text);">${esc(r.redeemId)}</strong> · ใช้ไป ${r.cost} แต้ม</div></div>`).join('');
+      wrap.querySelectorAll('.shade-opt').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.selectedShade = btn.dataset.shade;
+          renderShadePicker();
+        });
+      });
     }
 
-    function switchTab(name) {
-      ['Pass', 'Connect', 'Expert'].forEach(t => $('tab' + t).classList.toggle('hidden', t !== name));
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
-      window.scrollTo({ top: 0 });
-      if (name === 'Expert') loadSlots();
+    function renderProfile() {
+      const u = state.user;
+      if (!u) return;
+
+      const color = SHADE_COLORS[u.Shade_Color] || SHADE_COLORS.Blue;
+      document.documentElement.style.setProperty('--accent', color);
+
+      document.getElementById('userName').textContent = u.Display_Name;
+      document.getElementById('shadeLabel').textContent = u.Shade_Color || 'Blue';
+      document.getElementById('shadeDot').style.background = color;
+      document.getElementById('raysVal').textContent = Number(u.Total_Rays || 0);
+      document.getElementById('staticCode').textContent = u.Shade_Code;
+      document.getElementById('connQuota').textContent =
+        `${Number(u.Paid_Connections || 0)} / ${state.config.maxPaidConnections || 10} คู่`;
+
+      // Logs
+      const logsEl = document.getElementById('logsList');
+      if (!state.logs || state.logs.length === 0) {
+        logsEl.innerHTML = '<div style="font-size:0.82rem;color:var(--muted);">ยังไม่มีรายการแต้ม</div>';
+      } else {
+        logsEl.innerHTML = state.logs.map((l) => {
+          const pts = Number(l.Points || 0);
+          const cls = pts >= 0 ? 'plus' : 'minus';
+          const prefix = pts >= 0 ? '+' : '';
+          return `<div class="log-item">
+            <div>
+              <div>${escapeHtml(l.Note || l.Source_Type)}</div>
+              <div class="log-meta">${escapeHtml(l.Timestamp || '')}</div>
+            </div>
+            <div class="log-pts ${cls}">${prefix}${pts} แต้ม</div>
+          </div>`;
+        }).join('');
+      }
+
+      // Activities dropdown for Staff Check-in
+      const actSel = document.getElementById('staffActivity');
+      actSel.innerHTML = (state.activities || []).map((a) =>
+        `<option value="${escapeHtml(a.Activity_ID)}">${escapeHtml(a.Activity_Name)} (+${Number(a.Points || 0)} แต้ม)</option>`
+      ).join('');
+
+      // Mock hint for testing Connect tab
+      const hint = document.getElementById('mockFriendHint');
+      if (APP_CONFIG.MOCK_MODE) {
+        const fPass = mockBuildPass(mockDb.friend.Shade_Code);
+        hint.classList.remove('hidden');
+        hint.innerHTML =
+          `<b>โหมดทดสอบ:</b> ลองกรอกรหัสเพื่อนจำลอง <code>${fPass.tokenDisplay}</code> เพื่อทดสอบ Connect ` +
+          `หรือลองกรอก <code>${mockDb.friend.Shade_Code}</code> เพื่อดูว่าระบบบล็อกรหัสคงที่ยังไง (Staff PIN จำลอง: <code>2026</code>)`;
+      }
+
+      renderRotatingPass();
     }
-    function openIdentityTest() {
-      const url = (state.config && state.config.identityTestUrl) || '';
-      if (!url) return showToast('แบบทดสอบนี้จะเปิดให้ทำพร้อมกันภายในงาน', '');
-      const target = `${url}${url.includes('?') ? '&' : '?'}userId=${encodeURIComponent(state.userId)}&shadeCode=${encodeURIComponent(state.profile.shadeCode)}`;
-      if (typeof liff !== 'undefined' && liff.isInClient()) liff.openWindow({ url: target, external: false });
-      else window.open(target, '_blank');
+
+    function renderRotatingPass() {
+      if (!state.pass) return;
+      document.getElementById('rotatingCode').textContent = state.pass.tokenDisplay;
+
+      const qrEl = document.getElementById('qrContainer');
+      qrEl.innerHTML = '';
+      if (typeof QRCode !== 'undefined') {
+        new QRCode(qrEl, {
+          text: state.pass.qrPayload,
+          width: 170,
+          height: 170,
+          colorDark: '#0e0e10',
+          colorLight: '#ffffff',
+          correctLevel: QRCode.CorrectLevel.M,
+        });
+      }
+
+      state.ttlSec = Number(state.pass.ttlSec) || 120;
+      state.remainingSec = Number(state.pass.expiresInSec) || state.ttlSec;
+      updateTimerUi();
+      startCountdown();
     }
-    function openBooklet() {
-      const url = (state.config && state.config.bookletUrl) || '';
-      if (!url) return showToast('Digital Booklet ยังไม่เปิดให้ใช้งาน', '');
-      if (typeof liff !== 'undefined' && liff.isInClient()) liff.openWindow({ url: url, external: true });
-      else window.open(url, '_blank');
+
+    function updateTimerUi() {
+      const pct = Math.max(0, Math.min(100, (state.remainingSec / state.ttlSec) * 100));
+      document.getElementById('timerFill').style.width = pct + '%';
+      document.getElementById('timerText').textContent =
+        `เปลี่ยนรหัสใน ${Math.max(0, state.remainingSec)} วินาที`;
     }
-    async function startScanConnect() {
-      if (state.preview) return showToast('โหมด Preview ไม่สามารถเปิดกล้องได้', '');
-      try {
-        if (!liff.isInClient() || typeof liff.scanCodeV2 !== 'function') {
-          return showToast('เปิดผ่านแอป LINE เพื่อสแกน หรือกรอกรหัส SS0xx ด้านล่างแทนได้เลย', '');
+
+    function startCountdown() {
+      clearInterval(state.timerId);
+      state.timerId = setInterval(() => {
+        state.remainingSec -= 1;
+        if (state.remainingSec <= 0) {
+          // รีเฟรชเฉพาะตอนเปิดแท็บบัตรและหน้าจอยังแสดงอยู่ (ประหยัด Quota GAS)
+          if (document.visibilityState === 'visible' && state.activeTab === 'pass') {
+            refreshToken();
+          } else {
+            state.remainingSec = 0;
+          }
         }
-        const res = await liff.scanCodeV2();
-        if (res && res.value) await doConnect(res.value);
-      } catch (e) {
-        showToast('ยกเลิกการสแกน กรอกรหัสเพื่อนแทนได้ด้านล่าง', '');
-      }
+        updateTimerUi();
+      }, 1000);
     }
-    async function submitManualConnect() {
-      const val = $('manualCodeInput').value.trim();
-      if (!val) return showToast('กรุณากรอกรหัส เช่น SS012', 'err');
-      await doConnect(val);
-    }
-    async function doConnect(targetCode) {
-      if (state.preview) return showToast('โหมด Preview ไม่มีการบันทึกข้อมูลจริง', '');
-      setBusy(true, 'กำลังเชื่อมต่อ...');
+
+    async function refreshToken() {
+      if (!state.user || state.refreshing) return;
+      state.refreshing = true;
       try {
-        const res = await apiPost({ action: 'connect', userId: state.userId, targetCode });
-        if (!res.ok) return showToast(res.message || 'Connect ไม่สำเร็จ', 'err');
-        $('manualCodeInput').value = '';
-        state.profile = res.profile;
-        renderMainApp();
-        showToast(res.raysEarned > 0 ? `Connect กับ ${res.friend.nickname} แล้ว (+${res.raysEarned} แต้ม)` : `เพิ่ม ${res.friend.nickname} ในรายชื่อแล้ว`, 'ok');
-      } catch (e) {
-        showToast(e.message || 'เกิดข้อผิดพลาด', 'err');
-      } finally {
-        setBusy(false);
-      }
-    }
-    async function loadSlots() {
-      if (state.preview) {
-        $('slotsList').innerHTML = `<div class="list-item"><div class="info"><div class="title">บ้าน A (ตัวอย่างรอบพูดคุย)</div><div class="sub num">13:30 - 14:00 · ใช้ 60 แต้ม · ว่าง 4/6 ที่</div></div><button type="button" class="btn btn-primary btn-sm" onclick="showToast('โหมด Preview ไม่มีการจองจริง','')">จองรอบนี้</button></div>`;
-        return;
-      }
-      $('slotsList').innerHTML = '<div class="muted">กำลังอัปเดตที่นั่งว่าง...</div>';
-      try {
-        const res = await apiPost({ action: 'get_slots' });
-        if (!res.ok) throw new Error();
-        const slots = res.slots || [];
-        $('slotsList').innerHTML = slots.length === 0
-          ? '<div class="muted">ยังไม่มีรอบที่เปิดให้จองในขณะนี้</div>'
-          : slots.map(s => `<div class="list-item"><div class="info"><div class="title">${esc(s.houseName)}</div><div class="sub num">${esc(s.roundLabel)} · ใช้ ${s.costRays} แต้ม · ว่าง <strong>${s.seatsLeft}/${s.capacity}</strong> ที่</div></div><button type="button" class="btn ${s.seatsLeft <= 0 ? 'btn-secondary' : 'btn-primary'} btn-sm" ${s.seatsLeft <= 0 ? 'disabled' : ''} onclick="redeemSlot('${esc(s.slotId)}','${esc(s.houseName)}','${esc(s.roundLabel)}',${s.costRays})">${s.seatsLeft <= 0 ? 'เต็มแล้ว' : 'จองรอบนี้'}</button></div>`).join('');
-      } catch (e) {
-        $('slotsList').innerHTML = '<div class="muted">โหลดรอบว่างไม่สำเร็จ กดอัปเดตใหม่อีกครั้ง</div>';
-      }
-    }
-    async function redeemSlot(slotId, name, round, cost) {
-      const ok = await askConfirm('ยืนยันการจองรอบ', `ใช้ ${cost} แต้ม เพื่อจอง ${name} รอบ ${round} ใช่ไหม?`, 'ยืนยันจอง');
-      if (!ok) return;
-      setBusy(true, 'กำลังจองรอบพูดคุย...');
-      try {
-        const res = await apiPost({ action: 'redeem_expert', userId: state.userId, slotId });
-        if (!res.ok) { showToast(res.message || 'จองสิทธิ์ไม่สำเร็จ', 'err'); return loadSlots(); }
-        state.profile = res.profile;
-        renderMainApp();
-        loadSlots();
-        showToast(`จองสิทธิ์สำเร็จ รหัส ${res.redeemId}`, 'ok');
-      } catch (e) {
-        showToast(e.message || 'เกิดข้อผิดพลาด', 'err');
-      } finally {
-        setBusy(false);
-      }
-    }
-
-    async function bootstrap() {
-      initStaticForm();
-      renderSocialFooters();
-      state.regMode = getParam('mode').toLowerCase() === 'walkin' ? 'WALK_IN' : '';
-
-      if (getParam('preview')) {
-        state.preview = true;
-        buildPreviewShadeChips();
-        $('previewBar').classList.remove('hidden');
-        return openPreviewReg('PRE');
-      }
-
-      try {
-        $('bootText').textContent = 'กำลังยืนยันบัญชี LINE...';
-        await liff.init({ liffId: LIFF_ID });
-        if (!liff.isLoggedIn()) return liff.login({ redirectUri: window.location.href });
-        const lp = await liff.getProfile();
-        state.userId = lp.userId;
-        state.displayName = lp.displayName || '';
-
-        $('bootText').textContent = 'กำลังโหลดข้อมูล...';
-        const [cfgRes, profRes] = await Promise.all([
-          apiPost({ action: 'get_public_config', regMode: state.regMode }),
-          apiPost({ action: 'get_profile', userId: state.userId })
-        ]);
-        if (!cfgRes.ok) throw new Error('ไม่สามารถโหลดข้อมูลโครงการได้');
-        state.config = cfgRes.config;
-        $('pdpaVerText').textContent = `เวอร์ชันเอกสาร ${state.config.pdpaVersion || 'v1.0'} · อัปเดต 30 ธันวาคม 2569`;
-
-        if (profRes.ok && profRes.registered && profRes.profile) {
-          state.profile = profRes.profile;
-          return renderMainApp();
+        const res = await callApi('refreshConnectToken', { shadeCode: state.user.Shade_Code });
+        if (res.ok && res.pass) {
+          state.pass = res.pass;
+          renderRotatingPass();
         }
-        if (!state.config.regOpen) {
-          return showNotice('ปิดรับลงทะเบียน', state.config.regStatusMessage || 'ขณะนี้ยังไม่เปิดรับลงทะเบียน');
-        }
-
-        $('grpOtherUni').classList.toggle('hidden', !state.config.allowNonTu);
-        $('grpGeneral').classList.toggle('hidden', !state.config.allowNonTu);
-        const isWalkin = state.config.regType === 'WALK_IN';
-        $('regModeBadge').textContent = isWalkin ? 'Walk-in' : 'Pre-register';
-        $('regModeBadge').className = 'pill ' + (isWalkin ? 'warn' : 'accent');
-
-        $('bootView').classList.add('hidden');
-        $('regView').classList.remove('hidden');
       } catch (err) {
-        showNotice('เชื่อมต่อระบบไม่สำเร็จ', err.message || 'กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่อีกครั้ง');
+        showToast('รีเฟรชรหัสไม่สำเร็จ ลองกดรีเฟรชอีกครั้ง', 'error');
+      } finally {
+        state.refreshing = false;
       }
     }
 
-    bootstrap();
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      document.querySelectorAll('.tab-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.tab === tabName);
+      });
+      ['pass', 'connect', 'history'].forEach((t) => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== tabName);
+      });
+      if (tabName !== 'connect' && state.scanning) stopScanner();
+      if (tabName === 'pass' && state.remainingSec <= 0) refreshToken();
+      if (tabName === 'connect' && APP_CONFIG.MOCK_MODE) renderProfile();
+    }
+
+    // Optional Camera QR Scanner
+    async function toggleScanner() {
+      if (state.scanning) return stopScanner();
+      const box = document.getElementById('qrReader');
+      if (typeof Html5Qrcode === 'undefined') {
+        return showToast('โหลดตัวสแกนไม่ได้ กรุณาพิมพ์รหัส 6 ตัวแทน', 'error');
+      }
+      box.classList.remove('hidden');
+      state.scanner = new Html5Qrcode('qrReader');
+      try {
+        await state.scanner.start(
+          { facingMode: 'environment' },
+          { fps: 10, qrbox: { width: 220, height: 220 } },
+          async (decodedText) => {
+            await stopScanner();
+            document.getElementById('connectInput').value = decodedText;
+            submitConnect();
+          },
+          () => {}
+        );
+        state.scanning = true;
+        document.getElementById('toggleScanBtn').textContent = 'ปิดกล้อง';
+      } catch (err) {
+        box.classList.add('hidden');
+        showToast('เปิดกล้องไม่ได้ กรุณาพิมพ์รหัส 6 ตัวแทน', 'error');
+      }
+    }
+
+    async function stopScanner() {
+      if (state.scanner && state.scanning) {
+        try { await state.scanner.stop(); } catch (e) {}
+        state.scanning = false;
+      }
+      document.getElementById('qrReader').classList.add('hidden');
+      document.getElementById('toggleScanBtn').textContent = 'เปิดกล้องสแกน QR ของเพื่อน';
+    }
+
+    // ======================================================
+    // LINE AUTO-REPLY TRIGGER (ฟรี 0 บาท ไม่ต้องให้ผู้ใช้พิมพ์ส่งเอง)
+    // ======================================================
+    async function sendRegistrationToLineChat(shadeCode) {
+      if (APP_CONFIG.MOCK_MODE || !APP_CONFIG.LIFF_ID) return false;
+      if (typeof liff === 'undefined' || !liff.isInClient()) return false;
+      try {
+        const ctx = liff.getContext();
+        if (!ctx || ['utou', 'room', 'group'].indexOf(ctx.type) === -1) return false;
+        await liff.sendMessages([
+          { type: 'text', text: 'ยืนยันลงทะเบียน ' + shadeCode },
+        ]);
+        return true;
+      } catch (err) {
+        // กรณีหลุดบริบทแชท 1-on-1 หรือไม่ได้เปิดสิทธิ์ chat_message.write ให้โชว์บัตรหน้าเว็บต่อได้ปกติ
+        return false;
+      }
+    }
+
+    // ======================================================
+    // ACTIONS
+    // ======================================================
+    async function submitRegister() {
+      const displayName = document.getElementById('regName').value.trim();
+      const email = document.getElementById('regEmail').value.trim();
+      if (!displayName) return showToast('กรุณากรอกชื่อก่อนนะ', 'error');
+
+      const btn = document.getElementById('regSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = 'กำลังสร้างบัตร...';
+      try {
+        const res = await callApi('register', {
+          displayName,
+          email,
+          lineUserId: state.lineUserId || '',
+          shadeColor: state.selectedShade,
+        });
+        if (!res.ok) return showToast(res.error || 'ลงทะเบียนไม่สำเร็จ', 'error');
+
+        localStorage.setItem(APP_CONFIG.STORAGE_KEY, res.user.Shade_Code);
+        applyProfileRes(res);
+
+        // ยิงเข้าแชท LINE อัตโนมัติเพื่อให้บอท Reply การ์ด Flex (เฉพาะลงทะเบียนใหม่)
+        if (res.isNew !== false) {
+          const sent = await sendRegistrationToLineChat(res.user.Shade_Code);
+          showToast(
+            sent
+              ? 'ลงทะเบียนเสร็จแล้ว! ส่งบัตรเข้าแชท LINE ให้แล้ว'
+              : 'สร้างบัตรเสร็จแล้ว! รหัสผู้เข้าร่วม: ' + res.user.Shade_Code,
+            'success'
+          );
+        } else {
+          showToast('โหลดบัตรเดิมของคุณแล้ว: ' + res.user.Shade_Code, 'success');
+        }
+      } catch (err) {
+        showToast(err.message || 'เกิดข้อผิดพลาด', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'ออกบัตร Digital Pass';
+      }
+    }
+
+    async function submitConnect() {
+      const input = document.getElementById('connectInput').value.trim();
+      if (!input) return showToast('กรุณากรอกรหัส Connect 6 ตัวก่อน', 'error');
+
+      const btn = document.getElementById('connectBtn');
+      btn.disabled = true;
+      btn.textContent = 'กำลังตรวจสอบ...';
+      try {
+        const res = await callApi('connect', {
+          actorCode: state.user.Shade_Code,
+          input,
+        });
+        if (!res.ok) return showToast(res.error || 'Connect ไม่สำเร็จ', 'error');
+
+        document.getElementById('connectInput').value = '';
+        if (res.user) state.user = res.user;
+        if (res.logs) state.logs = res.logs;
+        renderProfile();
+        showToast(res.message, 'success');
+      } catch (err) {
+        showToast(err.message || 'เกิดข้อผิดพลาด', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'ยืนยัน Connect';
+      }
+    }
+
+    async function submitStaffCheckIn() {
+      const staffPin = document.getElementById('staffPin').value.trim();
+      const participantCode = document.getElementById('staffTargetCode').value.trim();
+      const activityId = document.getElementById('staffActivity').value;
+
+      try {
+        const res = await callApi('staffCheckIn', { staffPin, participantCode, activityId });
+        if (!res.ok) return showToast(res.error || 'เช็กอินไม่สำเร็จ', 'error');
+        showToast(res.message, 'success');
+        document.getElementById('staffTargetCode').value = '';
+        // รีโหลดโปรไฟล์ถ้าเช็กอินให้ตัวเอง
+        if (participantCode.toUpperCase() === state.user.Shade_Code) {
+          const prof = await callApi('getProfile', { shadeCode: state.user.Shade_Code });
+          if (prof.ok) applyProfileRes(prof);
+        }
+      } catch (err) {
+        showToast(err.message || 'เกิดข้อผิดพลาด', 'error');
+      }
+    }
+
+    function applyProfileRes(res) {
+      state.user = res.user;
+      state.pass = res.pass;
+      state.logs = res.logs || [];
+      state.activities = res.activities || [];
+      if (res.config) state.config = res.config;
+
+      document.getElementById('lineGateView').classList.add('hidden');
+      document.getElementById('registerView').classList.add('hidden');
+      document.getElementById('mainView').classList.remove('hidden');
+      renderProfile();
+    }
+
+    async function init() {
+      document.getElementById('eventTitle').textContent = APP_CONFIG.EVENT_NAME;
+      if (APP_CONFIG.MOCK_MODE) {
+        document.getElementById('mockBadge').classList.remove('hidden');
+      }
+      renderShadePicker();
+
+      // Bind events
+      document.getElementById('regSubmitBtn').addEventListener('click', submitRegister);
+      document.getElementById('copyStaticBtn').addEventListener('click', (e) => {
+        if (state.user) copyText(state.user.Shade_Code, e.currentTarget);
+      });
+      document.getElementById('manualRefreshBtn').addEventListener('click', refreshToken);
+      document.getElementById('connectBtn').addEventListener('click', submitConnect);
+      document.getElementById('toggleScanBtn').addEventListener('click', toggleScanner);
+      document.getElementById('staffCheckInBtn').addEventListener('click', submitStaffCheckIn);
+      document.getElementById('logoutBtn').addEventListener('click', () => {
+        localStorage.removeItem(APP_CONFIG.STORAGE_KEY);
+        clearInterval(state.timerId);
+        state.user = null;
+        document.getElementById('mainView').classList.add('hidden');
+        document.getElementById('registerView').classList.remove('hidden');
+      });
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && state.activeTab === 'pass' && state.remainingSec <= 5) {
+          refreshToken();
+        }
+      });
+
+      // LINE LIFF init + กันเปิดนอกแอป LINE (ทำงานเมื่อตั้งค่า LIFF_ID และปิด MOCK_MODE)
+      if (!APP_CONFIG.MOCK_MODE && APP_CONFIG.LIFF_ID && typeof liff !== 'undefined') {
+        try {
+          await liff.init({ liffId: APP_CONFIG.LIFF_ID });
+          if (!liff.isInClient()) {
+            const gateUrl = APP_CONFIG.LINE_OA_URL || ('https://liff.line.me/' + APP_CONFIG.LIFF_ID);
+            document.getElementById('openInLineBtn').href = gateUrl;
+            document.getElementById('lineGateView').classList.remove('hidden');
+            return;
+          }
+          if (liff.isLoggedIn()) {
+            try {
+              const profile = await liff.getProfile();
+              state.lineUserId = profile.userId || '';
+              const nameInput = document.getElementById('regName');
+              if (nameInput && !nameInput.value && profile.displayName) {
+                nameInput.value = profile.displayName;
+              }
+            } catch (e) {}
+          }
+        } catch (err) {
+          showToast('เชื่อมต่อ LINE LIFF ไม่สำเร็จ', 'error');
+        }
+      }
+
+      // Auto load saved session (เช็กทั้ง localStorage และ lineUserId)
+      const savedCode = localStorage.getItem(APP_CONFIG.STORAGE_KEY);
+      if (savedCode || state.lineUserId) {
+        try {
+          const res = await callApi('getProfile', {
+            shadeCode: savedCode || '',
+            lineUserId: state.lineUserId || '',
+          });
+          if (res.ok) {
+            localStorage.setItem(APP_CONFIG.STORAGE_KEY, res.user.Shade_Code);
+            return applyProfileRes(res);
+          }
+        } catch (e) {}
+      }
+      document.getElementById('registerView').classList.remove('hidden');
+    }
+
+    init();
   </script>
 </body>
 </html>
