@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#080a0f" />
-  <title>Shift Your Shade | COT x TUIPI</title>
+  <title>Shift Your Shade | COT</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -111,10 +111,10 @@
       letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px;
     }
     .page-head h1 {
-      margin: 0; font-size: 27px; font-weight: 700; line-height: 1.22; letter-spacing: -0.02em;
+      margin: 0; font-size: 25px; font-weight: 700; line-height: 1.25; letter-spacing: -0.02em;
     }
-    .prism-text {
-      background: linear-gradient(95deg, #f8fafc 10%, #fda4af 40%, #c4b5fd 72%, #93c5fd 100%);
+    .accent-text {
+      background: linear-gradient(95deg, #f8fafc 12%, #fda4af 42%, #c4b5fd 74%, #93c5fd 100%);
       -webkit-background-clip: text; background-clip: text; color: transparent;
     }
     .meta-row { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); }
@@ -127,7 +127,7 @@
     .badge.accent { background: rgba(190, 18, 60, 0.18); border-color: rgba(190, 18, 60, 0.45); color: #fda4af; }
     .badge.ok { background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.42); color: #6ee7b7; }
     .badge.warn { background: rgba(249, 115, 22, 0.16); border-color: rgba(249, 115, 22, 0.42); color: #fdba74; }
-    .badge.prism-pill {
+    .badge.stage-pill {
       background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(139, 92, 246, 0.5);
       color: #f8fafc; box-shadow: 0 0 14px rgba(139, 92, 246, 0.25);
     }
@@ -303,7 +303,7 @@
 
     .pts-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; }
     .pts-big { font-family: var(--font-num); font-size: 32px; font-weight: 700; line-height: 1.05; }
-    .pts-unit { font-family: var(--font-num); font-size: 13px; font-weight: 600; color: var(--muted); margin-left: 4px; }
+    .pts-unit { font-family: var(--font-th); font-size: 13px; font-weight: 600; color: var(--muted); margin-left: 4px; }
     .progress-track { height: 8px; border-radius: 99px; background: rgba(255, 255, 255, 0.08); overflow: hidden; margin-top: 12px; }
     .progress-fill { height: 100%; border-radius: 99px; background: var(--prism); transition: width 0.45s ease; }
     .stage-scale { display: flex; justify-content: space-between; margin-top: 6px; font-family: var(--font-num); font-size: 10px; color: var(--muted-dim); }
@@ -373,8 +373,6 @@
     .modal-head h3 { margin: 0; font-size: 16.5px; font-weight: 700; }
     .modal-close { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; font-size: 18px; color: var(--text); cursor: pointer; }
     .modal-box p, .modal-box li { font-size: 13px; color: #cbd5e1; line-height: 1.6; }
-    .modal-box ul { padding-left: 18px; margin: 8px 0 12px; }
-    .modal-box li { margin-bottom: 6px; }
   </style>
 </head>
 <body>
@@ -387,7 +385,7 @@
   <header class="topbar">
     <div class="topbar-accent"></div>
     <div class="topbar-inner">
-      <div class="brand-mark"><span class="brand-gem"></span><span>COT · TUIPI</span></div>
+      <div class="brand-mark"><span class="brand-gem"></span><span>COT</span></div>
       <button type="button" class="topbar-faq" onclick="toggleFaq(true)">FAQ</button>
     </div>
   </header>
@@ -400,10 +398,10 @@
       </div>
       <div class="preview-chips" id="pvStageChips">
         <button type="button" class="pv-chip" data-pv="reg" onclick="openPreviewReg()">ฟอร์ม</button>
-        <button type="button" class="pv-chip" data-pv="white" onclick="applyPreviewPreset('white')">0/7 White Light</button>
-        <button type="button" class="pv-chip" data-pv="mid" onclick="applyPreviewPreset('mid')">3/7 Refracting</button>
-        <button type="button" class="pv-chip" data-pv="vivid" onclick="applyPreviewPreset('vivid')">5/7 Vivid Prism</button>
-        <button type="button" class="pv-chip" data-pv="full" onclick="applyPreviewPreset('full')">7/7 Full Spectrum</button>
+        <button type="button" class="pv-chip" data-pv="white" onclick="applyPreviewPreset('white')">0/7 เริ่มต้น</button>
+        <button type="button" class="pv-chip" data-pv="mid" onclick="applyPreviewPreset('mid')">3/7 กำลังสำรวจ</button>
+        <button type="button" class="pv-chip" data-pv="vivid" onclick="applyPreviewPreset('vivid')">5/7 ปลดล็อกสิทธิ์</button>
+        <button type="button" class="pv-chip" data-pv="full" onclick="applyPreviewPreset('full')">7/7 ครบทุกเฉด</button>
       </div>
       <div class="preview-chips" id="pvShadeChips" style="margin-top:7px;"></div>
     </div>
@@ -415,7 +413,7 @@
         <h3>นโยบายความเป็นส่วนตัว (PDPA)</h3>
         <button type="button" class="modal-close" onclick="togglePdpa(false)">×</button>
       </div>
-      <p>โครงการ <strong>Shift Your Shade</strong> โดย <strong>COT และ TUIPI</strong> เก็บข้อมูลส่วนบุคคลของคุณเท่าที่จำเป็น เพื่อการลงทะเบียน คำนวณ Prism Rays แลกสิทธิ์ Expert และสรุปแบบสอบถามภาพรวม (Q1-Q6) แบบไม่ระบุชื่อ รวมถึงบันทึกภาพและวิดีโอบรรยากาศงานเพื่อประชาสัมพันธ์และสรุปผลโครงการ</p>
+      <p>โครงการ <strong>Shift Your Shade</strong> โดย <strong>Case of Thammasat (COT)</strong> เก็บข้อมูลส่วนบุคคลของคุณเท่าที่จำเป็น เพื่อการลงทะเบียน คำนวณแต้มสะสมในกิจกรรม แลกสิทธิ์คุยกับ Expert และสรุปแบบสอบถามภาพรวม (Q1-Q6) แบบไม่ระบุชื่อ รวมถึงบันทึกภาพและวิดีโอบรรยากาศงานเพื่อประชาสัมพันธ์และสรุปผลโครงการ</p>
       <p>หากต้องการตรวจสอบ แก้ไข หรือขอลบข้อมูล ติดต่อได้ที่ LINE OA <strong>@152rmnfm</strong></p>
       <p class="caption" id="pdpaVerText">เวอร์ชันเอกสาร: v1.0</p>
       <button type="button" class="btn btn-primary" onclick="togglePdpa(false)">ปิดหน้าต่าง</button>
@@ -441,8 +439,8 @@
 
     <div id="noticeView" class="hidden">
       <div class="page-head">
-        <div class="eyebrow">30 Jan 2027 · Shift Your Shade</div>
-        <h1 class="prism-text">Shift Your Shade</h1>
+        <div class="eyebrow">30 Jan 2027 · COT</div>
+        <h1 class="accent-text">Shift Your Shade</h1>
       </div>
       <div class="card">
         <h2 id="noticeTitle" style="margin:0 0 8px;font-size:18px;">ยังไม่สามารถดำเนินการได้</h2>
@@ -453,8 +451,8 @@
 
     <div id="regView" class="hidden">
       <div class="page-head">
-        <div class="eyebrow">30 Jan 2027 · Event Registration</div>
-        <h1 class="prism-text">Shift Your Shade</h1>
+        <div class="eyebrow">30 Jan 2027 · COT</div>
+        <h1 class="accent-text">Shift Your Shade - Registration</h1>
         <div class="meta-row"><span id="regModeBadge" class="badge accent">ลงทะเบียนล่วงหน้า (Pre-Reg)</span></div>
       </div>
 
@@ -479,7 +477,7 @@
           </div>
           <label class="check-row">
             <input id="cPdpa" type="checkbox" />
-            <span><span class="req">*</span> ยินยอมให้เก็บข้อมูลเพื่อลงทะเบียน คำนวณ Prism Rays และสรุปแบบสอบถามเป็นภาพรวมโดยไม่ระบุชื่อ</span>
+            <span><span class="req">*</span> ยินยอมให้เก็บข้อมูลเพื่อลงทะเบียน คำนวณแต้มสะสมในกิจกรรม และสรุปแบบสอบถามเป็นภาพรวมโดยไม่ระบุชื่อ</span>
           </label>
           <label class="check-row">
             <input id="cPhoto" type="checkbox" />
@@ -667,7 +665,7 @@
           <div class="ticket-metrics">
             <div class="metric-cell">
               <div class="metric-val" id="pEarned">0</div>
-              <div class="metric-lbl">Rays สะสม</div>
+              <div class="metric-lbl">แต้มสะสมรวม</div>
             </div>
             <div class="metric-cell">
               <div class="metric-val" id="pConnects">0</div>
@@ -675,7 +673,7 @@
             </div>
             <div class="metric-cell">
               <div class="metric-val th" id="pShadeText">รอผล</div>
-              <div class="metric-lbl">Identity Shade</div>
+              <div class="metric-lbl">เฉดสีของคุณ</div>
             </div>
           </div>
         </div>
@@ -683,21 +681,21 @@
         <div class="card">
           <div class="pts-row">
             <div>
-              <div class="caption">Prism Rays คงเหลือ</div>
-              <div><span class="pts-big" id="pCurrentRays">0</span><span class="pts-unit">Rays</span></div>
+              <div class="caption">แต้มคงเหลือ</div>
+              <div><span class="pts-big" id="pCurrentRays">0</span><span class="pts-unit">แต้ม</span></div>
             </div>
             <div style="text-align:right;">
-              <span class="badge prism-pill" id="pStage">White Light</span>
-              <div class="caption" style="margin-top:6px;" id="pGoalHint">แลก Expert: 60 Rays</div>
+              <span class="badge stage-pill" id="pStage">เริ่มต้น</span>
+              <div class="caption" style="margin-top:6px;" id="pGoalHint">แลก Expert: 60 แต้ม</div>
             </div>
           </div>
           <div class="progress-track"><div id="pProgress" class="progress-fill" style="width:0%;"></div></div>
-          <div class="stage-scale"><span>White Light</span><span>30</span><span>60</span><span>100+</span></div>
+          <div class="stage-scale"><span>0</span><span>30</span><span>60</span><span>100+</span></div>
         </div>
 
         <div class="card">
           <div class="card-head" style="margin-bottom:12px;padding-bottom:10px;">
-            <h2 class="card-title" style="font-size:15px;">Spectrum Bar</h2>
+            <h2 class="card-title" style="font-size:15px;">ความคืบหน้ากิจกรรม</h2>
             <span class="caption num" id="pLitCount">0 / 7</span>
           </div>
           <div class="spectrum-grid" id="spectrumBar"></div>
@@ -717,11 +715,11 @@
       <div id="tabConnect" class="hidden">
         <div class="page-head" style="margin-bottom:16px;">
           <div class="eyebrow">Networking</div>
-          <h1 class="prism-text" style="font-size:24px;">Connect</h1>
+          <h1 class="accent-text" style="font-size:24px;">Connect</h1>
         </div>
         <div class="card">
           <p class="muted" style="margin:0 0 14px;">
-            สแกน QR รับ <strong id="cPtsInfo" style="color:var(--text);">+10 Rays ทั้งสองฝ่าย</strong> (คนละเฉดสี +<span id="cBonusInfo">5</span> Rays, สูงสุด <span id="cCapInfo">10</span> คนแรก)
+            สแกน QR รับ <strong id="cPtsInfo" style="color:var(--text);">+10 แต้มทั้งสองฝ่าย</strong> (คนละเฉดสี +<span id="cBonusInfo">5</span> แต้ม, สูงสุด <span id="cCapInfo">10</span> คนแรก)
           </p>
           <button type="button" class="btn btn-primary" onclick="startScanConnect()">สแกน QR ด้วยกล้อง LINE</button>
           <div class="input-inline">
@@ -741,7 +739,7 @@
       <div id="tabExpert" class="hidden">
         <div class="page-head" style="margin-bottom:16px;">
           <div class="eyebrow">Zone 4</div>
-          <h1 class="prism-text" style="font-size:24px;">Expert</h1>
+          <h1 class="accent-text" style="font-size:24px;">Expert</h1>
         </div>
         <div class="card">
           <div class="card-head" style="margin-bottom:10px;padding-bottom:10px;">
@@ -754,7 +752,7 @@
             <h2 class="card-title" style="font-size:15.5px;">รอบที่เปิดจอง</h2>
             <button type="button" class="link-btn" onclick="loadSlots()">รีเฟรช</button>
           </div>
-          <p class="muted" style="margin:0 0 12px;" id="expertRuleText">ใช้ 60 Rays เพื่อแลกสิทธิ์เข้าคุยกับ Expert</p>
+          <p class="muted" style="margin:0 0 12px;" id="expertRuleText">ใช้ 60 แต้ม เพื่อแลกสิทธิ์เข้าคุยกับ Expert</p>
           <div id="slotsList"><div class="muted">กำลังโหลดรอบว่าง...</div></div>
         </div>
       </div>
@@ -836,13 +834,12 @@
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    function resolveStage(raw, earned) {
-      if (raw && raw !== 'เริ่มต้น') return raw;
+    function resolveStage(earned) {
       const pts = Number(earned || 0);
-      if (pts >= 100) return 'Full Spectrum';
-      if (pts >= 60) return 'Vivid Prism';
-      if (pts >= 30) return 'Refracting';
-      return 'White Light';
+      if (pts >= 100) return 'ครบทุกเฉด';
+      if (pts >= 60) return 'ปลดล็อกสิทธิ์แล้ว';
+      if (pts >= 30) return 'กำลังสำรวจ';
+      return 'เริ่มต้น';
     }
 
     let toastTimer;
@@ -934,9 +931,9 @@
       const cfg = state.config || {};
       const items = [
         ['ลงทะเบียนเสร็จแล้วต้องทำยังไงต่อ?', 'เปิดดูบัตรเข้างานและ QR Code ได้ตลอดเวลาในแชต LINE OA @152rmnfm แล้วโชว์ให้สตาฟเช็กอินหน้างาน'],
-        ['เก็บ Prism Rays ยังไงบ้าง?', `เช็กอินเข้าโซนกิจกรรม และสแกน QR Connect (+${cfg.connectPoints || 10} Rays ทั้งสองฝ่าย, คนละสี +${cfg.diffShadeBonus || 5} Rays, สูงสุด ${cfg.connectPaidCap || 10} คนแรก)`],
-        ['Stage ของ Prism มีอะไรบ้าง?', 'White Light (0 ถึง 29 Rays), Refracting (30 ถึง 59 Rays), Vivid Prism (60 ถึง 99 Rays) และ Full Spectrum (100+ Rays)'],
-        ['จองรอบ Expert ต้องมีกี่ Rays?', `ใช้ ${cfg.expertCost || 60} Rays และ Connect อย่างน้อย ${cfg.expertMinConnect || 0} คน`],
+        ['สะสมแต้มในงานยังไงบ้าง?', `เช็กอินเข้าโซนกิจกรรม และสแกน QR Connect กับเพื่อน (+${cfg.connectPoints || 10} แต้มทั้งสองฝ่าย, คนละสี +${cfg.diffShadeBonus || 5} แต้ม, สูงสุด ${cfg.connectPaidCap || 10} คนแรก)`],
+        ['ระดับความคืบหน้ามีอะไรบ้าง?', 'เริ่มต้น (0-29 แต้ม), กำลังสำรวจ (30-59 แต้ม), ปลดล็อกสิทธิ์แล้ว (60-99 แต้ม) และครบทุกเฉด (100+ แต้ม)'],
+        ['จองรอบ Expert ต้องใช้กี่แต้ม?', `ใช้ ${cfg.expertCost || 60} แต้ม และ Connect อย่างน้อย ${cfg.expertMinConnect || 0} คน`],
         ['พบปัญหาการใช้งาน?', 'ทักแชต LINE OA @152rmnfm หรือติดต่อสตาฟจุดลงทะเบียนหน้างาน']
       ];
       $('faqBody').innerHTML = items.map(([q, a]) => `<div class="faq-item"><p class="faq-q">${esc(q)}</p><p class="faq-a">${esc(a)}</p></div>`).join('');
@@ -986,10 +983,10 @@
     function applyPreviewPreset(key) {
       state.previewPreset = key;
       const presets = {
-        white: { checkedIn: false, currentRays: 10, totalEarned: 10, stage: 'White Light', identityShade: '', connectCount: 0, litActs: {}, friends: [], redemptions: [] },
-        mid:   { checkedIn: true, currentRays: 40, totalEarned: 40, stage: 'Refracting', identityShade: state.previewShade, connectCount: 2, litActs: { CHECKIN: true, IDENTITY: true, GAME_PITCH: true }, friends: [{ nickname: 'มิ้นท์', shadeCode: 'SS014', faculty: 'คณะพาณิชยศาสตร์และการบัญชี', yearLevel: 'ชั้นปี 3', identityShade: 'BLUE', igContact: 'IG: @mint.tbs' }], redemptions: [] },
-        vivid: { checkedIn: true, currentRays: 70, totalEarned: 70, stage: 'Vivid Prism', identityShade: state.previewShade, connectCount: 3, litActs: { CHECKIN: true, IDENTITY: true, GAME_PITCH: true, GAME_PERSONA: true, GAME_FAILFIX: true }, friends: [{ nickname: 'มิ้นท์', shadeCode: 'SS014', faculty: 'คณะพาณิชยศาสตร์และการบัญชี', yearLevel: 'ชั้นปี 3', identityShade: 'BLUE', igContact: 'IG: @mint.tbs' }], redemptions: [{ houseCode: 'B', slotId: 'R2', redeemId: 'EX-104', cost: 60, status: 'READY' }] },
-        full:  { checkedIn: true, currentRays: 55, totalEarned: 115, stage: 'Full Spectrum', identityShade: state.previewShade, connectCount: 5, litActs: { CHECKIN: true, IDENTITY: true, GAME_PITCH: true, GAME_PERSONA: true, GAME_FAILFIX: true, SELF_MAILBOX: true, SPONSOR_1: true }, friends: [{ nickname: 'มิ้นท์', shadeCode: 'SS014', faculty: 'คณะพาณิชยศาสตร์และการบัญชี', yearLevel: 'ชั้นปี 3', identityShade: 'BLUE', igContact: 'IG: @mint.tbs' }], redemptions: [{ houseCode: 'A', slotId: 'R1', redeemId: 'EX-209', cost: 60, status: 'ENTERED' }] }
+        white: { checkedIn: false, currentRays: 10, totalEarned: 10, identityShade: '', connectCount: 0, litActs: {}, friends: [], redemptions: [] },
+        mid:   { checkedIn: true, currentRays: 40, totalEarned: 40, identityShade: state.previewShade, connectCount: 2, litActs: { CHECKIN: true, IDENTITY: true, GAME_PITCH: true }, friends: [{ nickname: 'มิ้นท์', shadeCode: 'SS014', faculty: 'คณะพาณิชยศาสตร์และการบัญชี', yearLevel: 'ชั้นปี 3', identityShade: 'BLUE', igContact: 'IG: @mint.tbs' }], redemptions: [] },
+        vivid: { checkedIn: true, currentRays: 70, totalEarned: 70, identityShade: state.previewShade, connectCount: 3, litActs: { CHECKIN: true, IDENTITY: true, GAME_PITCH: true, GAME_PERSONA: true, GAME_FAILFIX: true }, friends: [{ nickname: 'มิ้นท์', shadeCode: 'SS014', faculty: 'คณะพาณิชยศาสตร์และการบัญชี', yearLevel: 'ชั้นปี 3', identityShade: 'BLUE', igContact: 'IG: @mint.tbs' }], redemptions: [{ houseCode: 'B', slotId: 'R2', redeemId: 'EX-104', cost: 60, status: 'READY' }] },
+        full:  { checkedIn: true, currentRays: 55, totalEarned: 115, identityShade: state.previewShade, connectCount: 5, litActs: { CHECKIN: true, IDENTITY: true, GAME_PITCH: true, GAME_PERSONA: true, GAME_FAILFIX: true, SELF_MAILBOX: true, SPONSOR_1: true }, friends: [{ nickname: 'มิ้นท์', shadeCode: 'SS014', faculty: 'คณะพาณิชยศาสตร์และการบัญชี', yearLevel: 'ชั้นปี 3', identityShade: 'BLUE', igContact: 'IG: @mint.tbs' }], redemptions: [{ houseCode: 'A', slotId: 'R1', redeemId: 'EX-209', cost: 60, status: 'ENTERED' }] }
       };
       const p = presets[key] || presets.full;
       state.profile = { nickname: 'ดอร่า (Preview)', fullName: 'ตัวอย่าง ผู้เข้าร่วม', faculty: 'คณะพาณิชยศาสตร์และการบัญชี', shadeCode: 'SS001', ...p };
@@ -1071,7 +1068,7 @@
         return 'กรุณาระบุหน่วยงานที่สังกัด';
       }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('fEmail').value.trim())) return 'กรุณากรอกอีเมลให้ถูกต้อง';
-      if (!/^0\d{8,9}$/.test($('fPhone').value.replace(/\D/g, ''))) return 'กรุณากรอกเบอร์โทรศัพท์ 9 ถึง 10 หลัก (ขึ้นต้นด้วย 0)';
+      if (!/^0\d{8,9}$/.test($('fPhone').value.replace(/\D/g, ''))) return 'กรุณากรอกเบอร์โทรศัพท์ 9-10 หลัก (ขึ้นต้นด้วย 0)';
       return '';
     }
     function renderStep3Summary() {
@@ -1167,8 +1164,8 @@
         ? '<span class="ticket-status checked">เช็กอินแล้ว</span>'
         : '<span class="ticket-status pending">รอเช็กอิน</span>';
       $('pCurrentRays').textContent = p.currentRays;
-      $('pStage').textContent = resolveStage(p.stage, p.totalEarned);
-      $('pGoalHint').textContent = `แลก Expert: ${goal} Rays`;
+      $('pStage').textContent = resolveStage(p.totalEarned);
+      $('pGoalHint').textContent = `แลก Expert: ${goal} แต้ม`;
       $('pProgress').style.width = Math.min(100, Math.round((Number(p.totalEarned || 0) / 100) * 100)) + '%';
       $('pEarned').textContent = p.totalEarned;
       $('pConnects').textContent = p.connectCount;
@@ -1192,7 +1189,7 @@
       }).join('');
       $('pLitCount').textContent = `${litCount} / 7`;
 
-      $('cPtsInfo').textContent = `+${cfg.connectPoints || 10} Rays ทั้งสองฝ่าย`;
+      $('cPtsInfo').textContent = `+${cfg.connectPoints || 10} แต้มทั้งสองฝ่าย`;
       $('cBonusInfo').textContent = cfg.diffShadeBonus || 5;
       $('cCapInfo').textContent = cfg.connectPaidCap || 10;
       const friends = p.friends || [];
@@ -1205,11 +1202,11 @@
             return `<div class="list-item"><div class="info"><div class="title">${esc(f.nickname)} <span class="caption num">${esc(f.shadeCode)}</span></div><div class="sub">${esc(f.faculty)}${f.yearLevel && f.yearLevel !== '-' ? ' · ' + esc(f.yearLevel) : ''}${dot ? ' · ' + dot : ''}</div>${f.igContact ? `<div class="sub" style="color:var(--text);font-weight:500;">${esc(f.igContact)}</div>` : ''}</div></div>`;
           }).join('');
 
-      $('expertRuleText').textContent = `ใช้ ${goal} Rays และ Connect อย่างน้อย ${cfg.expertMinConnect || 0} คน เพื่อแลกสิทธิ์เข้าคุยกับ Expert`;
+      $('expertRuleText').textContent = `ใช้ ${goal} แต้ม และ Connect อย่างน้อย ${cfg.expertMinConnect || 0} คน เพื่อแลกสิทธิ์เข้าคุยกับ Expert`;
       const reds = p.redemptions || [];
       $('myTickets').innerHTML = reds.length === 0
         ? '<p class="muted" style="margin:0;">ยังไม่มีรายการจอง</p>'
-        : reds.map(r => `<div class="redeem-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><strong style="font-size:15px;">บ้าน ${esc(r.houseCode)} (${esc(r.slotId)})</strong><span class="badge ${r.status === 'ENTERED' ? 'ok' : ''}">${r.status === 'ENTERED' ? 'เข้าคุยแล้ว' : 'พร้อมแสดง'}</span></div><div class="caption num" style="margin-top:4px;">รหัสสิทธิ์: <strong style="color:var(--text);">${esc(r.redeemId)}</strong> · ใช้ไป ${r.cost} Rays</div></div>`).join('');
+        : reds.map(r => `<div class="redeem-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><strong style="font-size:15px;">บ้าน ${esc(r.houseCode)} (${esc(r.slotId)})</strong><span class="badge ${r.status === 'ENTERED' ? 'ok' : ''}">${r.status === 'ENTERED' ? 'เข้าคุยแล้ว' : 'พร้อมแสดง'}</span></div><div class="caption num" style="margin-top:4px;">รหัสสิทธิ์: <strong style="color:var(--text);">${esc(r.redeemId)}</strong> · ใช้ไป ${r.cost} แต้ม</div></div>`).join('');
     }
 
     function switchTab(name) {
@@ -1253,12 +1250,12 @@
         $('manualCodeInput').value = '';
         state.profile = res.profile;
         renderMainApp();
-        showToast(res.raysEarned > 0 ? `Connect กับ ${res.friend.nickname} สำเร็จ (+${res.raysEarned} Rays)` : `เพิ่ม ${res.friend.nickname} ในรายชื่อแล้ว`, 'ok');
+        showToast(res.raysEarned > 0 ? `Connect กับ ${res.friend.nickname} สำเร็จ (+${res.raysEarned} แต้ม)` : `เพิ่ม ${res.friend.nickname} ในรายชื่อแล้ว`, 'ok');
       } catch (e) { showToast(e.message || 'เกิดข้อผิดพลาด', 'err'); } finally { setBusy(false); }
     }
     async function loadSlots() {
       if (state.preview) {
-        $('slotsList').innerHTML = `<div class="list-item"><div class="info"><div class="title">บ้าน A (ตัวอย่าง)</div><div class="sub num">13:30 - 14:00 · ใช้ 60 Rays · ว่าง 4/6 ที่</div></div><button type="button" class="btn btn-primary btn-sm" onclick="showToast('โหมด Preview','')">แลกสิทธิ์</button></div>`;
+        $('slotsList').innerHTML = `<div class="list-item"><div class="info"><div class="title">บ้าน A (ตัวอย่าง)</div><div class="sub num">13:30 - 14:00 · ใช้ 60 แต้ม · ว่าง 4/6 ที่</div></div><button type="button" class="btn btn-primary btn-sm" onclick="showToast('โหมด Preview','')">แลกสิทธิ์</button></div>`;
         return;
       }
       $('slotsList').innerHTML = '<div class="muted">กำลังอัปเดตที่นั่งว่าง...</div>';
@@ -1268,11 +1265,11 @@
         const slots = res.slots || [];
         $('slotsList').innerHTML = slots.length === 0
           ? '<div class="muted">ยังไม่มีรอบที่เปิดให้จองในขณะนี้</div>'
-          : slots.map(s => `<div class="list-item"><div class="info"><div class="title">${esc(s.houseName)}</div><div class="sub num">${esc(s.roundLabel)} · ใช้ ${s.costRays} Rays · ว่าง <strong>${s.seatsLeft}/${s.capacity}</strong> ที่</div></div><button type="button" class="btn ${s.seatsLeft <= 0 ? 'btn-secondary' : 'btn-primary'} btn-sm" ${s.seatsLeft <= 0 ? 'disabled' : ''} onclick="redeemSlot('${esc(s.slotId)}','${esc(s.houseName)}','${esc(s.roundLabel)}',${s.costRays})">${s.seatsLeft <= 0 ? 'เต็มแล้ว' : 'แลกสิทธิ์'}</button></div>`).join('');
+          : slots.map(s => `<div class="list-item"><div class="info"><div class="title">${esc(s.houseName)}</div><div class="sub num">${esc(s.roundLabel)} · ใช้ ${s.costRays} แต้ม · ว่าง <strong>${s.seatsLeft}/${s.capacity}</strong> ที่</div></div><button type="button" class="btn ${s.seatsLeft <= 0 ? 'btn-secondary' : 'btn-primary'} btn-sm" ${s.seatsLeft <= 0 ? 'disabled' : ''} onclick="redeemSlot('${esc(s.slotId)}','${esc(s.houseName)}','${esc(s.roundLabel)}',${s.costRays})">${s.seatsLeft <= 0 ? 'เต็มแล้ว' : 'แลกสิทธิ์'}</button></div>`).join('');
       } catch (e) { $('slotsList').innerHTML = '<div class="muted">โหลดรอบว่างไม่สำเร็จ กดรีเฟรชใหม่อีกครั้ง</div>'; }
     }
     async function redeemSlot(slotId, name, round, cost) {
-      if (!confirm(`ยืนยันใช้ ${cost} Rays จองรอบ ${name} (${round})?`)) return;
+      if (!confirm(`ยืนยันใช้ ${cost} แต้ม จองรอบ ${name} (${round})?`)) return;
       setBusy(true, 'กำลังจองรอบคุยกับ Expert...');
       try {
         const res = await apiPost({ action: 'redeem_expert', userId: state.userId, slotId });
@@ -1334,4 +1331,3 @@
   </script>
 </body>
 </html>
-<!-- === END OF FILE === -->
